@@ -196,9 +196,20 @@
   };
 
   function getStepSpec(id, stepIdx, stepMeta) {
+    const isEn = document.documentElement.lang === 'en';
     const list = CURATED[id];
+    const cleanT = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
+    const cleanS = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 44);
     if (list && list.length) {
-      return list[Math.min(stepIdx, list.length - 1)];
+      const base = list[Math.min(stepIdx, list.length - 1)];
+      if (!isEn) return base;
+      // İngilizce sayfalarda Türkçe etiket sızmasın; kamera ve pin koordinatları korunur
+      const first = (base.p && base.p[0]) || { u: base.f[0], v: base.f[1], lx: 0.27, ly: 0.25 };
+      return {
+        f: base.f,
+        z: base.z,
+        p: cleanT ? [{ u: first.u, v: first.v, lx: first.lx, ly: first.ly, t: cleanT, s: cleanS }] : []
+      };
     }
     // Diğer konular için SAHNE_METIN'den deterministik sinematik odak & etiket
     const angles = [
@@ -208,12 +219,10 @@
       { f: [0.54, 0.54], z: 1.09, u: 0.56, v: 0.58, lx: 0.73, ly: 0.74 }
     ];
     const a = angles[stepIdx % angles.length];
-    const title = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
-    const sub = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 42);
     return {
       f: a.f,
       z: a.z,
-      p: title ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: title, s: sub }] : []
+      p: cleanT ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: cleanT, s: cleanS }] : []
     };
   }
 
@@ -471,15 +480,17 @@
     // Stage kabuğu
     const stage = document.createElement('div');
     stage.className = 'dio-stage' + (isSacred ? '' : ' is-loading');
+    const isEn = document.documentElement.lang === 'en';
+    const kmRoot = window.KM_ROOT || './';
     const imgSrc = (!isSacred && KRESIM[id]) ? KRESIM[id] : '';
-    const depthSrc = (!isSacred && imgSrc) ? `./gorseller/depth/${id}.webp` : '';
+    const depthSrc = (!isSacred && imgSrc) ? `${kmRoot}gorseller/depth/${id}.webp` : '';
 
     let glCanvas = null, glRenderer = null, fallbackImg = null;
     if (isSacred) {
       const arWord = (S.ayet[s.hero[0]] && S.ayet[s.hero[0]].ar.split(' ')[0]) || '';
       stage.innerHTML = `<div class="dio-sacred">${buildSacredSvg()}<div class="dio-sacred-emblem"><span class="dio-ar" lang="ar" dir="rtl">${esc(arWord)}</span><small>${esc(refOf(s.hero))}</small></div></div><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div>`;
     } else {
-      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">Temsilî 2.5B bilimsel kesit</div>`;
+      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">${isEn ? 'Illustrative 2.5D scientific cutaway' : 'Temsilî 2.5B bilimsel kesit'}</div>`;
     }
     sahne.insertBefore(stage, sahne.firstChild);
 

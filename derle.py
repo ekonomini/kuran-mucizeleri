@@ -1,18 +1,38 @@
 """
-derle.py — seriferoglu60/kuran-mucizeleri tek dosyalık derleyici (4 site).
-Tüm 4 sitede eski 220x220 kucuk-resim.json tuval çizimleri yerine Nano Banana ile
-üretilen fotogerçekçi ./gorseller/konu/<id>.webp fotoğraflarını bağlar.
-(tebbet ve kevser dini hassasiyet gereği fotoğrafsız, hat/ayet yazılı kalır.)
+derle.py — Tekil "Gökten Yere" sinematik Kur'an Mucizeleri sitesi (TR + EN çok sayfalı üretim).
+Çıktılar:
+  - assets/ (yazı tipleri, site.css, tema.js, simge.svg, kart/**, tasarim-tr.*, tasarim-en.*)
+  - index.html, hakkinda/index.html, <id>/index.html (41 Türkçe konu sayfası)
+  - en/index.html, en/hakkinda/index.html, en/<id>/index.html (41 İngilizce konu sayfası)
+  - 404.html, sitemap.xml
+Metinler, ayetler, mealler, hadisler, alıntılar ve ANLATIM verisi seriferoglu60/kuran-mucizeleri
+kaynak reposundan birebir korunur.
 """
-import base64
+import hashlib
+import html as html_mod
 import json
 import os
 import re
+import shutil
 
 OUT_ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_ROOT = os.environ.get("KM_KAYNAK_REPO", os.path.join(OUT_ROOT, "_kaynak_repo"))
 TAS_ROOT = os.path.join(OUT_ROOT, "tasarimlar")
 KONU_IMG_DIR = os.path.join(OUT_ROOT, "gorseller", "konu")
+ASSETS_DIR = os.path.join(OUT_ROOT, "assets")
+SITE_URL = "https://ekonomini.github.io/kuran-mucizeleri/"
+
+CSP = (
+    "default-src 'none'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "font-src 'self' data:; "
+    "img-src 'self' data: blob:; "
+    "media-src https://everyayah.com; "
+    "connect-src 'self'; "
+    "base-uri 'none'; "
+    "form-action 'none'"
+)
 
 
 def oku(path):
@@ -20,9 +40,17 @@ def oku(path):
         return f.read()
 
 
-def b64(path):
+def yaz(path, content):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def surum(path):
+    h = hashlib.sha1()
     with open(path, "rb") as f:
-        return base64.b64encode(f.read()).decode("ascii")
+        h.update(f.read())
+    return h.hexdigest()[:8]
 
 
 def degis(s, old, new):
@@ -31,219 +59,540 @@ def degis(s, old, new):
     return s.replace(old, new, 1)
 
 
-def build_kresim_foto():
-    kr = {}
+def esc(s):
+    return html_mod.escape(str(s if s is not None else ""), quote=True)
+
+
+def kisalt(t):
+    t = str(t or "")
+    if len(t) <= 160:
+        return t
+    return re.sub(r"[\s,;:.]+\S*$", "", t[:158]) + "…"
+
+
+def copy_static_assets():
+    os.makedirs(ASSETS_DIR, exist_ok=True)
+    # Temel dosyalar
+    for fn in ("site.css", "tema.js", "simge.svg"):
+        src = os.path.join(CACHE_ROOT, "assets", fn)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(ASSETS_DIR, fn))
+
+    # assets/yazi
+    yazi_dst = os.path.join(ASSETS_DIR, "yazi")
+    shutil.copytree(os.path.join(CACHE_ROOT, "assets", "yazi"), yazi_dst, dirs_exist_ok=True)
+    # Tasarım yazı tipleri (Gentium Book Plus, Schibsted Grotesk, Familjen Grotesk)
+    tyazi_src = os.path.join(CACHE_ROOT, "tasarimlar", "yazi")
+    for fn in sorted(os.listdir(tyazi_src)):
+        if any(fn.startswith(p) for p in ("gentium-book-plus-", "schibsted-grotesk-", "familjen-grotesk-", "LISANS-")):
+            shutil.copy2(os.path.join(tyazi_src, fn), os.path.join(yazi_dst, fn))
+
+    # assets/kart
+    kart_src = os.path.join(CACHE_ROOT, "assets", "kart")
+    if os.path.isdir(kart_src):
+        shutil.copytree(kart_src, os.path.join(ASSETS_DIR, "kart"), dirs_exist_ok=True)
+
+
+def build_font_faces():
+    yazi_css = oku(os.path.join(CACHE_ROOT, "assets", "yazi", "yazi.css"))
+    araliklar = re.findall(r"unicode-range:([^}]+)}", yazi_css)
+    LATIN = next(a for a in araliklar if a.startswith("U+0000"))
+    EXT = next(a for a in araliklar if a.startswith("U+0100"))
+
+    def face(ad, dosya_kalip, agirlik, stil="normal"):
+        parts = []
+        for k in ("latin", "latin-ext"):
+            fn = dosya_kalip.replace("*", k) + ".woff2"
+            ur = LATIN if k == "latin" else EXT
+            parts.append(
+                f"@font-face{{font-family:'{ad}';font-style:{stil};font-weight:{agirlik};"
+                f"font-display:swap;src:url(yazi/{fn}) format('woff2');unicode-range:{ur}}}"
+            )
+        return "\n".join(parts)
+
+    return "\n".join([
+        face("Gentium Book Plus", "gentium-book-plus-*-400-normal", "400"),
+        face("Gentium Book Plus", "gentium-book-plus-*-700-normal", "700"),
+        face("Gentium Book Plus", "gentium-book-plus-*-400-italic", "400", "italic"),
+        face("Schibsted Grotesk", "schibsted-grotesk-*-wght-normal", "400 900"),
+        face("Familjen Grotesk", "familjen-grotesk-*-wght-normal", "400 700"),
+    ])
+
+
+def get_konu_ids():
+    ids = []
     if os.path.isdir(KONU_IMG_DIR):
         for fn in sorted(os.listdir(KONU_IMG_DIR)):
             if fn.endswith(".webp"):
                 tid = fn[:-5]
                 if tid in ("tebbet", "kevser"):
                     continue
-                kr[tid] = f"./gorseller/konu/{fn}"
-    return kr
+                ids.append(tid)
+    return ids
 
 
-def main():
-    yazi_css = oku(os.path.join(CACHE_ROOT, "assets", "yazi", "yazi.css"))
-    araliklar = re.findall(r"unicode-range:([^}]+)}", yazi_css)
-    LATIN = next(a for a in araliklar if a.startswith("U+0000"))
-    EXT = next(a for a in araliklar if a.startswith("U+0100"))
+def load_sections_meta(lang):
+    js = oku(os.path.join(CACHE_ROOT, "assets", f"app-{lang}.js"))
+    line = next(x for x in js.splitlines() if x.startswith("const S={"))
+    S = json.loads(line[8:].rstrip().rstrip(";"))
+    sure_map = {}
+    for m in re.finditer(r"^(?:const SURE=|Object\.assign\(SURE,)(\{[\s\S]*?\})\);", js, re.M):
+        raw = m.group(1)
+        for km in re.finditer(r"(\d+)\s*:\s*['\"]([^'\"]+)['\"]", raw):
+            sure_map[int(km.group(1))] = km.group(2)
 
-    def embed_yazi_url(m):
-        fname = m.group(1).strip().strip("'\"")
-        full = os.path.join(CACHE_ROOT, "assets", "yazi", fname)
-        return f"url(data:font/woff2;base64,{b64(full)})"
-
-    temel_yazi = re.sub(r"url\(([^)]+)\)", embed_yazi_url, yazi_css)
-
-    def yazi_face(ad, dosya_kalip, agirlik, stil="normal"):
+    def ref_of(hero):
         parts = []
-        for k in ("latin", "latin-ext"):
-            fn = dosya_kalip.replace("*", k) + ".woff2"
-            fp = os.path.join(CACHE_ROOT, "tasarimlar", "yazi", fn)
-            ur = LATIN if k == "latin" else EXT
-            parts.append(
-                f"@font-face{{font-family:'{ad}';font-style:{stil};font-weight:{agirlik};"
-                f"font-display:swap;src:url(data:font/woff2;base64,{b64(fp)}) format('woff2');"
-                f"unicode-range:{ur}}}"
-            )
-        return "\n".join(parts)
+        by_sur = {}
+        for k in hero:
+            s_no, v_no = k.split(":")
+            by_sur.setdefault(int(s_no), []).append(int(v_no))
+        for s_no, vs in by_sur.items():
+            name = sure_map.get(s_no, str(s_no))
+            if len(vs) == 1:
+                parts.append(f"{name} {s_no}:{vs[0]}")
+            else:
+                parts.append(f"{name} {s_no}:{vs[0]}-{vs[-1]}")
+        return " · ".join(parts)
 
-    gentium = (
-        yazi_face("Gentium Book Plus", "gentium-book-plus-*-400-normal", "400")
-        + "\n"
-        + yazi_face("Gentium Book Plus", "gentium-book-plus-*-700-normal", "700")
-        + "\n"
-        + yazi_face("Gentium Book Plus", "gentium-book-plus-*-400-italic", "400", "italic")
+    return S, ref_of
+
+
+def parse_ingilizce_pairs():
+    src = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ingilizce.mjs"))
+    # Evaluate JS arrays cleanly via regex for [old, new] single/double quoted literals
+    def grab_list(export_name):
+        m = re.search(rf"export const {export_name}=\[([\s\S]*?)\];", src)
+        if not m:
+            return []
+        block = m.group(1)
+        # Match simple ["...", "..."] or ['...', '...']
+        # Parse with small stateful scanner handling escapes
+        pairs = []
+        i = 0
+        n = len(block)
+
+        def read_str(pos):
+            q = block[pos]
+            pos += 1
+            out = []
+            while pos < n:
+                ch = block[pos]
+                if ch == "\\" and pos + 1 < n:
+                    nxt = block[pos + 1]
+                    if nxt == "n":
+                        out.append("\n")
+                    else:
+                        out.append(nxt)
+                    pos += 2
+                    continue
+                if ch == q:
+                    return "".join(out), pos + 1
+                out.append(ch)
+                pos += 1
+            raise RuntimeError("Unterminated string in ingilizce.mjs")
+
+        while i < n:
+            if block[i] == "/" and i + 1 < n and block[i + 1] == "/":
+                nl = block.find("\n", i)
+                i = n if nl < 0 else nl + 1
+                continue
+            if block[i] == "[":
+                i += 1
+                while i < n and block[i] in " \t\r\n":
+                    i += 1
+                a, i = read_str(i)
+                while i < n and block[i] in " \t\r\n,":
+                    i += 1
+                b, i = read_str(i)
+                pairs.append((a, b))
+                while i < n and block[i] != "]":
+                    i += 1
+                i += 1
+            else:
+                i += 1
+        return pairs
+
+    return grab_list("ORTAK")
+
+
+EN_TASARIM_JS = [
+    ("ad:'Temeller', irtifa:'ÖLÇÜ & USÛL'", "ad:'Foundations', irtifa:'CRITERIA & METHOD'"),
+    ("ad:'Uzay', irtifa:'+13.8 MRY IY'", "ad:'Space', irtifa:'+13.8B LY'"),
+    ("ad:'Atmosfer', irtifa:'+100 KM'", "ad:'Atmosphere', irtifa:'+100 KM'"),
+    ("ad:'Dağlar', irtifa:'+8.848 M'", "ad:'Mountains', irtifa:'+8,848 M'"),
+    ("ad:'Canlılar', irtifa:'0 M · BİYOSFER'", "ad:'Living things', irtifa:'0 M · BIOSPHERE'"),
+    ("ad:'İnsan', irtifa:'MİKRO EVREN'", "ad:'Human being', irtifa:'MICRO UNIVERSE'"),
+    ("ad:'Deniz', irtifa:'-200 M'", "ad:'Sea', irtifa:'-200 M'"),
+    ("ad:'Yerin altı', irtifa:'-6.371 KM'", "ad:'Underground', irtifa:'-6,371 KM'"),
+    ("ad:'Tarih ve gaybden haberler', irtifa:'ZAMAN & MUSHAF'", "ad:'History and news of the Unseen', irtifa:'TIME & MANUSCRIPTS'"),
+    ("['Teoriye dayanmama', 'Metinde açık atıf', 'Metinlerin karşılaştırılması']", "['Not based on theory', 'Explicit reference in the text', 'Comparing the texts']"),
+    ("<h1>Kur'an <span>Mucizeleri</span></h1><p>Önce temel: mucize nedir, bir iddia nasıl tartılır? Sonra gökten yere inerek ${S.sections.length - k.ids.length} konu.</p>",
+     "<h1>Qur'an <span>Miracles</span></h1><p>Foundations first: what is a miracle, and how is a claim weighed? Then ${S.sections.length - k.ids.length} topics, descending from sky to earth.</p>"),
+    (">Temelden Başla<", ">Start with Foundations<"),
+    (">İnişe Geç: ${esc(KAT[1].ad)} ↓<", ">Begin Descent: ${esc(KAT[1].ad)} ↓<"),
+    ("<h2>Önce temel</h2>", "<h2>Foundations first</h2>"),
+    ("Bu sitede her konuya şu üç ölçüyle bakılır:", "On this site every topic is weighed with these three criteria:"),
+    ("}, s. ${", "}, p. ${"),
+    ("Yolculuğa Başla: ${esc(KAT[1].ad)} ↓", "Begin the Journey: ${esc(KAT[1].ad)} ↓"),
+    ('aria-label="Katman altimetresi"', 'aria-label="Layer altimeter"'),
+    ("'Bir durak aşağı'", "'One stop down'"),
+    ("'Bir durak yukarı'", "'One stop up'"),
+    ("'Yolun sonu'", "'End of the path'"),
+    ("'Yolun başı'", "'Start of the path'"),
+    ("<b>Yolculuğa Dön</b>", "<b>Back to Journey</b>"),
+    ("← Yolculuğa dön", "← Back to Journey"),
+    ("Bulunduğunuz bölüm: ", "You are in: "),
+    ("Meal: Türkiye Diyanet Vakfı", "Translation: Saheeh International"),
+    ("Bu konuda geçen ayetler", "Verses mentioned in this topic"),
+    ("Çizimler temsilîdir.", "The visuals are illustrative."),
+    ("Kitaplardan, birebir", "From the books, word for word"),
+    ("Kaynak kitaplar (", "Source books ("),
+    ("Sorular ve itirazlar", "Questions and objections"),
+    ("Neyin kesin, neyin yorum ya da aktarma olduğunu ayırmak anlatılanı güçlendirir.", "Separating what is certain from what is interpretation or report makes the account stronger."),
+    ('aria-label="Komşu duraklar"', 'aria-label="Neighbouring stops"'),
+    ("<span>Kur'an Mucizeleri</span>", "<span>Qur'an Miracles</span>"),
+]
+
+EN_TASARIM_CSS = [
+    ("content: 'Katman seç'", "content: 'Select layer'"),
+]
+
+
+DARK_CSS_HELPER = (
+    "const css=n=>({'--ink':'#F4F1EA','--soft':'#C8C3B8','--faint':'#9E988C',"
+    "'--line':'rgba(244,241,234,0.22)','--bg':'#090B10','--panel':'#11141D',"
+    "'--panel2':'#181C28','--gold':'#E5B664','--green':'#E5B664','--sea':'#E5B664',"
+    "'--coral':'#E5955A','--fresh':'#5EC8B8','--deep':'#1F6FA3','--deep2':'#0B1826'}[n]"
+    "||getComputedStyle(document.documentElement).getPropertyValue(n).trim())"
+)
+
+
+def patch_app(lang):
+    s = oku(os.path.join(CACHE_ROOT, "assets", f"app-{lang}.js"))
+    if lang == "tr":
+        s = degis(
+            s,
+            "klasik tefsir yorumları kaynaklarımızda yer almıyor; bu yüzden sunumda yalnızca bir kaynağın yorumu aktarılır.",
+            "klasik tefsir yorumları bu kitaplarda yer almıyor; onlar “Ayrıntılı anlatım” bölümünde veriliyor.",
+        )
+        s = degis(
+            s,
+            "Bu yüzden yorum tek bir kaynağa dayanıyor.",
+            "Yani taradığımız kitaplar içinde yorum tek bir kitaba dayanıyor; başka tefsirlerin ne dediği “Ayrıntılı anlatım” bölümünde.",
+        )
+
+    # Çok sayfalı menü bağlantıları
+    s = degis(
+        s,
+        "document.querySelectorAll('header.bar a:not([data-kok])')",
+        "document.querySelectorAll('.ust a:not([data-kok])')",
     )
-    schibsted = yazi_face("Schibsted Grotesk", "schibsted-grotesk-*-wght-normal", "400 900")
-    familjen = yazi_face("Familjen Grotesk", "familjen-grotesk-*-wght-normal", "400 700")
-    bricolage = yazi_face("Bricolage Grotesque", "bricolage-grotesque-*-wght-normal", "200 800")
-
-    kr_foto = build_kresim_foto()
-    kr_raw = json.dumps(kr_foto, ensure_ascii=False, separators=(",", ":"))
-    print(f"Bağlanan fotogerçekçi konu görseli: {len(kr_foto)}")
-
-    idx_html = oku(os.path.join(CACHE_ROOT, "index.html"))
-    alt_match = re.search(r'<footer class="ft">[\s\S]*?</footer>', idx_html)
-    if not alt_match:
-        raise RuntimeError("index.html içinde footer.ft bulunamadı")
-    alt_html = alt_match.group(0)
-
-    anl_dir = os.path.join(CACHE_ROOT, "tasarimlar", "anlatim")
-    anl_dict = {}
-    for fn in sorted(os.listdir(anl_dir)):
-        if fn.endswith(".json"):
-            anl_dict[fn[:-5]] = json.loads(oku(os.path.join(anl_dir, fn)))
-    anl_json = json.dumps(anl_dict, ensure_ascii=False, separators=(",", ":"))
-    print(f"Yüklenen anlatım sayısı: {len(anl_dict)}")
-
-    app_base = oku(os.path.join(CACHE_ROOT, "assets", "app-tr.js"))
-    app_base = degis(
-        app_base,
-        "klasik tefsir yorumları kaynaklarımızda yer almıyor; bu yüzden sunumda yalnızca bir kaynağın yorumu aktarılır.",
-        "klasik tefsir yorumları bu kitaplarda yer almıyor; onlar “Ayrıntılı anlatım” bölümünde veriliyor.",
-    )
-    app_base = degis(
-        app_base,
-        "Bu yüzden yorum tek bir kaynağa dayanıyor.",
-        "Yani taradığımız kitaplar içinde yorum tek bir kitaba dayanıyor; başka tefsirlerin ne dediği “Ayrıntılı anlatım” bölümünde.",
-    )
-    app_base = degis(app_base, "YEREL=location.protocol==='file:'", "YEREL=true")
-    app_base = degis(
-        app_base,
+    # Sahne her ekranda dokunarak/oklarla ilerler
+    s = degis(
+        s,
         "const KMQ=matchMedia('(max-width:640px),(max-width:1100px) and (max-aspect-ratio:9/10)');",
-        "const KMQ={matches:true,addEventListener(){},removeEventListener(){}}; // tasarımlarda sahneler her ekranda dokunarak ilerler\n",
+        "const KMQ={matches:true,addEventListener(){},removeEventListener(){}};\n",
     )
-    app_base = degis(
-        app_base,
-        "if(KMQ.matches){const k=8;",
-        "if(this.canvas.height>this.canvas.width){const k=8;",
-    )
-    app_base = degis(app_base, "if(!h)return null;const id=", "if(!h)return '';const id=")
-    app_base = degis(
-        app_base,
+    s = degis(s, "if(KMQ.matches){const k=8;", "if(this.canvas.height>this.canvas.width){const k=8;")
+    # Koyu enstrüman renk yardımcısı (açık parşömen temada koyu kanvas yazıları kaybolmasın!)
+    s = degis(s, "const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()", DARK_CSS_HELPER)
+    s = degis(
+        s,
         "css:n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()",
         "css:n=>{const c=getComputedStyle(document.documentElement);return (c.getPropertyValue('--sh'+n.slice(1))||c.getPropertyValue(n)).trim()}",
     )
-    app_base = app_base.replace(
+    s = s.replace(
         "ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--green')",
         "ACC=()=>{const h=(getComputedStyle(document.documentElement).getPropertyValue('--sh-green')||getComputedStyle(document.documentElement).getPropertyValue('--green')",
     )
-    app_base = degis(
-        app_base,
-        "x.fillText=function(s,px,py,mw){const m=",
-        "x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=",
+    s = s.replace(
+        "const accOf=()=>rgbOf(getComputedStyle(document.documentElement).getPropertyValue('--green'))",
+        "const accOf=()=>rgbOf('#E5B664')",
     )
-    app_base = degis(app_base, "const T=62,B=H*.6-8;", "const T=window.SAHNEUST||62,B=H*.6-8;")
-    app_base = degis(
-        app_base,
-        "function demirPage(s,i){",
-        "function demirPage(s,i,$=id=>document.getElementById(id)){",
-    )
-    if "if(!gor()){" not in app_base:
-        raise RuntimeError("if(!gor()){ bulunamadı")
-    app_base = app_base.replace("if(!gor()){", "if(!gor()||!cv.width||!cv.height){")
+    s = degis(s, "x.fillText=function(s,px,py,mw){const m=", "x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=")
+    s = degis(s, "const T=62,B=H*.6-8;", "const T=window.SAHNEUST||62,B=H*.6-8;")
+    s = degis(s, "function demirPage(s,i){", "function demirPage(s,i,$=id=>document.getElementById(id)){")
+    if "if(!gor()){" not in s:
+        raise RuntimeError(f"if(!gor()){{ bulunamadı ({lang})")
+    s = s.replace("if(!gor()){", "if(!gor()||!cv.width||!cv.height){")
+    return s
 
-    site_css = oku(os.path.join(CACHE_ROOT, "assets", "site.css")).replace("Figtree,", "var(--yz),")
+
+def apply_pairs(text, pairs, label):
+    for old, new in pairs:
+        if old not in text:
+            raise RuntimeError(f"{label} eşleşmedi: {old[:100]}")
+        text = text.replace(old, new)
+    return text
+
+
+def build_anlatim_json():
+    anl_dir = os.path.join(CACHE_ROOT, "tasarimlar", "anlatim")
+    anl = {}
+    for fn in sorted(os.listdir(anl_dir)):
+        if fn.endswith(".json"):
+            anl[fn[:-5]] = json.loads(oku(os.path.join(anl_dir, fn)))
+    return anl
+
+
+def anlatim_static_html(anl_dict, tid):
+    a = anl_dict.get(tid)
+    if not a:
+        return ""
+    parts = ["<h2>Ayrıntılı anlatım</h2>"]
+    for b in a.get("bolumler", []):
+        parts.append(f"<h3>{esc(b['baslik'])}</h3>")
+        for p in b.get("paragraflar", []):
+            ayet_txt = f" «{esc(p['parca'])}»" if p.get("ayet") else ""
+            parts.append(f"<p>{esc(p['m'])}{ayet_txt}</p>")
+    parts.append("<ol>")
+    for k in a.get("kaynaklar", []):
+        if k.get("url"):
+            parts.append(f'<li><a href="{esc(k["url"])}">{esc(k["ad"])}</a></li>')
+        else:
+            parts.append(f"<li>{esc(k['ad'])}</li>")
+    parts.append("</ol>")
+    return "".join(parts)
+
+
+def main():
+    copy_static_assets()
+    fonts_css = build_font_faces()
+    konu_ids = get_konu_ids()
+    print(f"Konu görseli: {len(konu_ids)} (tebbet & kevser fotoğrafsız)")
+
+    anl_dict = build_anlatim_json()
+    anl_json = json.dumps(anl_dict, ensure_ascii=False, separators=(",", ":"))
+    print(f"Ayrıntılı anlatım: {len(anl_dict)}")
+
+    site_css = oku(os.path.join(ASSETS_DIR, "site.css")).replace("Figtree,", "var(--yz),")
     ortak_css = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.css"))
     ortak_yama_css = oku(os.path.join(TAS_ROOT, "ortak-yama.css"))
+    tcss_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.css"))
     ortak_diorama_css = oku(os.path.join(TAS_ROOT, "ortak-diorama.css"))
-    ortak_js = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
+    ortak_moduller_css = oku(os.path.join(TAS_ROOT, "ortak-moduller.css"))
+
+    ortak_js_tr = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
+    tjs_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.js"))
     ortak_diorama_js = oku(os.path.join(TAS_ROOT, "ortak-diorama.js"))
+    ortak_moduller_js = oku(os.path.join(TAS_ROOT, "ortak-moduller.js"))
 
-    variants = [
-        {
-            "src": "6-sinematik-inis",
-            "out": "ornek-1-sinematik-inis.html",
-            "title": "Kur'an Mucizeleri — Örnek 1: Gökten Yere (Fotogerçekçi Sinematik İniş)",
-            "default_palet": "gece",
-            "pal_key": "km_palet_6",
-            "fonts": "\n".join([gentium, schibsted, familjen]),
-        },
-        {
-            "src": "7-bento-kesif",
-            "out": "ornek-2-bento-kesif.html",
-            "title": "Kur'an Mucizeleri — Örnek 2: Bento Koyu Cam Vitrin (Fotogerçekçi)",
-            "default_palet": "gece",
-            "pal_key": "km_palet_7",
-            "fonts": "\n".join([bricolage, gentium, schibsted]),
-        },
-        {
-            "src": "8-editoryal-mushaf",
-            "out": "ornek-3-editoryal-mushaf.html",
-            "title": "Kur'an Mucizeleri — Örnek 3: Kil & Kor (Fotogerçekçi Editoryal Mushaf)",
-            "default_palet": "parsomen",
-            "pal_key": "km_palet_8",
-            "fonts": "\n".join([gentium, schibsted]),
-        },
-        {
-            "src": "9-scrollcraft-sinema",
-            "out": "ornek-4-scrollcraft-sinema.html",
-            "title": "Kur'an Mucizeleri — Örnek 4: Scroll-Craft Sinema & Fotogerçekçi Sergi",
-            "default_palet": "parsomen",
-            "pal_key": "km_palet_9",
-            "fonts": "\n".join([gentium, schibsted]),
-        },
-    ]
+    en_ortak_pairs = parse_ingilizce_pairs()
+    ortak_js_en = apply_pairs(ortak_js_tr, en_ortak_pairs, "ORTAK_EN")
+    tjs_en = apply_pairs(tjs_tr, EN_TASARIM_JS, "TASARIM_EN")
+    tcss_en = apply_pairs(tcss_tr, EN_TASARIM_CSS, "CSS_EN")
 
-    for v in variants:
-        vdir = os.path.join(TAS_ROOT, v["src"])
-        ust = oku(os.path.join(vdir, "ust.html"))
-        tcss = oku(os.path.join(vdir, "tasarim.css"))
-        tjs = oku(os.path.join(vdir, "tasarim.js"))
-        tjs = tjs.replace(
-            "Çizimler temsilîdir.",
-            "Etkileşimli 2.5B bilimsel kesit sahnesi · Temsilî görselleştirme — fare/dokunma ve adımlarla inceleyin.",
-        )
+    kresim_bootstrap = (
+        "const KM_ROOT=(()=>{const d=document.documentElement.dataset.gorsel;"
+        "return d?new URL(d,location.href).href:new URL('./',location.href).href})();"
+        "window.KM_ROOT=KM_ROOT;"
+        f"const KM_IDS={json.dumps(konu_ids, ensure_ascii=False, separators=(',', ':'))};"
+        "const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));"
+    )
 
-        app_v = degis(
-            app_base,
-            "localStorage.setItem('palet',p)",
-            f"localStorage.setItem('{v['pal_key']}',p)",
-        )
-        app_v = degis(
-            app_v,
-            "{let p=null;try{p=localStorage.getItem('palet')}catch(e){}setPal(p||'gece')}",
-            f"{{let p=null;try{{p=localStorage.getItem('{v['pal_key']}')}}catch(e){{}}setPal(p||'{v['default_palet']}')}}",
-        )
+    for lang, ojs, tjs, tcss, anl_raw in [
+        ("tr", ortak_js_tr, tjs_tr, tcss_tr, anl_json),
+        ("en", ortak_js_en, tjs_en, tcss_en, "{}"),
+    ]:
+        app_js = patch_app(lang)
         inject = (
-            f"const KRESIM={kr_raw};\n"
-            f"const ANLATIM={anl_json};\n"
+            f"{kresim_bootstrap}\n"
+            f"const ANLATIM={anl_raw};\n"
             f"const TEMELBASTA=true;\n"
-            f"{ortak_js}\n"
+            f"{ojs}\n"
             f"{tjs}\n"
             f"{ortak_diorama_js}\n"
+            f"{ortak_moduller_js}\n"
             f"hashGel();route();"
         )
-        js = degis(app_v, "hashGel();route();", inject).replace("</script", "<\\/script")
+        final_js = degis(app_js, "hashGel();route();", inject)
+        final_css = "\n".join([
+            "/* derle.py tarafından üretilir */",
+            fonts_css,
+            site_css,
+            ortak_css,
+            ortak_yama_css,
+            tcss,
+            ortak_diorama_css,
+            ortak_moduller_css,
+        ])
+        yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.js"), final_js)
+        yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.css"), final_css)
+        print(f"OK assets/tasarim-{lang}.js ({len(final_js)/1e6:.2f} MB) & .css ({len(final_css)/1024:.1f} KB)")
 
-        css_all = "\n".join([temel_yazi, v["fonts"], site_css, ortak_css, ortak_yama_css, tcss, ortak_diorama_css])
+    V = {
+        "yazi": surum(os.path.join(ASSETS_DIR, "yazi", "yazi.css")),
+        "site": surum(os.path.join(ASSETS_DIR, "site.css")),
+        "tema": surum(os.path.join(ASSETS_DIR, "tema.js")),
+        "tr_css": surum(os.path.join(ASSETS_DIR, "tasarim-tr.css")),
+        "tr_js": surum(os.path.join(ASSETS_DIR, "tasarim-tr.js")),
+        "en_css": surum(os.path.join(ASSETS_DIR, "tasarim-en.css")),
+        "en_js": surum(os.path.join(ASSETS_DIR, "tasarim-en.js")),
+    }
+
+    en_idx_html = oku(os.path.join(CACHE_ROOT, "en", "index.html"))
+    m_en_ft = re.search(r'<footer class="ft"><div class="wrap"><p>([\s\S]*?)</p>', en_idx_html)
+    alt_en = m_en_ft.group(1) if m_en_ft else "Verses: Uthmani text and Saheeh International translation."
+
+    D = {
+        "tr": {
+            "on": "", "ad": "Kur'an Mucizeleri", "menu": "Ana menü", "yol": "Yolculuk", "ara": "Konu ara",
+            "h": "Hakkında", "ses": "Site sesleri", "tema": "Okuma temasını değiştir", "atla": "İçeriğe geç",
+            "soru": "Sorular ve itirazlar", "tum": "Bütün konular", "locale": "tr_TR",
+            "acik": "Kur'an'daki 41 konu: gökten yere sinematik iniş, 2.5B etkileşimli kesitler, kaynaklar ve itirazlar.",
+            "hak": "Bu sunum nasıl hazırlandı, hangi kaynaklar kullanıldı?",
+            "alt": esc("Ayetler: Arapça Uthmani metin ve Türkiye Diyanet Vakfı meali (alquran.cloud). Alıntılar verilen kaynak kitaplardan birebir alınmıştır; İngilizce alıntıların Türkçe çevirileri bize aittir. Sayfa numaraları PDF sayfa sırasıdır. Klavyede ← → ile konular arasında geçebilirsiniz."),
+        },
+        "en": {
+            "on": "en/", "ad": "Qur'an Miracles", "menu": "Main menu", "yol": "Journey", "ara": "Search",
+            "h": "About", "ses": "Site sounds", "tema": "Switch reading theme", "atla": "Skip to content",
+            "soru": "Questions and objections", "tum": "All topics", "locale": "en_US",
+            "acik": "41 topics from the Qur'an: cinematic sky-to-earth descent, 2.5D interactive cutaways, sources and objections.",
+            "hak": "How was this presentation prepared, and which sources were used?",
+            "alt": alt_en,
+        },
+    }
+
+    def render_page(lang, tid, baslik, aciklama, govde):
+        d = D[lang]
+        aciklama = kisalt(aciklama)
+        derin = (1 if tid else 0) + (1 if lang == "en" else 0)
+        r = "../" * derin or "./"
+        dk = "../" if tid else "./"
+        u = f"{tid}/" if tid else ""
+        adres_tr = SITE_URL + D["tr"]["on"] + u
+        adres_en = SITE_URL + D["en"]["on"] + u
+        adres = adres_tr if lang == "tr" else adres_en
+        kart = f"{SITE_URL}assets/kart/{lang}/{'ana' if (not tid or tid == 'hakkinda') else tid}.jpg"
+        dl, dad = ("tr", "Türkçe") if lang == "en" else ("en", "English")
+        other_href = f"{r}{'en/' if dl == 'en' else ''}{u}"
+        other_kok = "en/" if dl == "en" else "../"
+
+        ust = (
+            f'<header class="ust">'
+            f'<a class="ad" href="{dk}">{esc(d["ad"])}</a>'
+            f'<nav aria-label="{d["menu"]}">'
+            f'<a href="{dk}" id="nM">{d["yol"]}</a>'
+            f'<button type="button" id="tumu">{d["ara"]}</button>'
+            f'<a href="{dk}hakkinda/" id="nH">{d["h"]}</a>'
+            f'</nav>'
+            f'<div class="ust-sag">'
+            f'<div class="langsw"><a href="{other_href}" data-kok="{other_kok}" lang="{dl}" hreflang="{dl}" title="{dad}">{dl.upper()}</a></div>'
+            f'<button type="button" id="sesG" aria-pressed="false" aria-label="{d["ses"]}" hidden></button>'
+            f'<button type="button" id="tema" aria-label="{d["tema"]}" hidden></button>'
+            f'</div>'
+            f'</header>'
+        )
+
         html = f"""<!DOCTYPE html>
-<html lang="tr" data-kok="./" data-sayfa="" data-palet="{v['default_palet']}" data-tasarim="{v['src']}">
+<html lang="{lang}" data-palet="gece" data-kok="{dk}" data-gorsel="{r}" data-sayfa="{tid}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{v['title']}</title>
-<style>
-{css_all}
-</style>
+<title>{esc(baslik)}</title>
+<meta name="description" content="{esc(aciklama)}">
+<link rel="canonical" href="{adres}">
+<link rel="alternate" hreflang="tr" href="{adres_tr}">
+<link rel="alternate" hreflang="en" href="{adres_en}">
+<link rel="alternate" hreflang="x-default" href="{adres_tr}">
+<meta property="og:type" content="{'article' if (tid and tid != 'hakkinda') else 'website'}">
+<meta property="og:site_name" content="{esc(d['ad'])}">
+<meta property="og:locale" content="{d['locale']}">
+<meta property="og:title" content="{esc(baslik)}">
+<meta property="og:description" content="{esc(aciklama)}">
+<meta property="og:url" content="{adres}">
+<meta property="og:image" content="{kart}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{r}assets/simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{r}assets/yazi/yazi.css?v={V['yazi']}">
+<link rel="stylesheet" href="{r}assets/tasarim-{lang}.css?v={V[lang + '_css']}">
 </head>
 <body>
-<a class="atla" href="#app">İçeriğe geç</a>
+<a class="atla" href="#app">{d['atla']}</a>
 <div id="prog" aria-hidden="true"></div>
 {ust}
-<main id="app" tabindex="-1"></main>
-{alt_html}
-<script>{js}</script>
+<main id="app" tabindex="-1">{govde}</main>
+<footer class="ft"><div class="wrap"><p>{d['alt']}</p></div></footer>
+<script src="{r}assets/tasarim-{lang}.js?v={V[lang + '_js']}"></script>
 </body>
 </html>
 """
-        out_path = os.path.join(OUT_ROOT, v["out"])
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(html)
-        size_mb = os.path.getsize(out_path) / (1024 * 1024)
-        print(f"OK -> {v['out']} ({size_mb:.2f} MB)")
+        out_path = os.path.join(OUT_ROOT, d["on"], u, "index.html")
+        yaz(out_path, html)
+
+    adresler = []
+    page_count = 0
+    for lang in ("tr", "en"):
+        S, ref_of = load_sections_meta(lang)
+        d = D[lang]
+        liste = lambda prefix: (
+            f"<h2>{d['tum']}</h2><ul>"
+            + "".join(f'<li><a href="{prefix}{s["id"]}/">{esc(s["baslik"])}</a> ({esc(ref_of(s["hero"]))})</li>' for s in S["sections"])
+            + "</ul>"
+        )
+        render_page(lang, "", d["ad"], d["acik"], f'<div class="narrow"><h1>{esc(d["ad"])}</h1><p>{esc(d["acik"])}</p>{liste("./")}</div>')
+        render_page(lang, "hakkinda", f"{d['h']} | {d['ad']}", d["hak"], f'<div class="narrow"><h1>{d["h"]}</h1><p>{esc(d["hak"])}</p></div>')
+        page_count += 2
+        for s in S["sections"]:
+            ref = ref_of(s["hero"])
+            ay = "".join(
+                f'<p class="ar" lang="ar" dir="rtl">{esc(S["ayet"][k]["ar"])}</p><p>{esc(S["ayet"][k]["tr"])}</p>'
+                for k in s["hero"]
+            )
+            soru_html = "".join(f"<h3>{esc(q[0])}</h3><p>{esc(q[1])}</p>" for q in s["sorular"])
+            anl_html = anlatim_static_html(anl_dict, s["id"]) if lang == "tr" else ""
+            govde = f'<article class="narrow"><h1>{esc(s["baslik"])}</h1><p>{esc(ref)}</p>{ay}<p>{esc(s["lead"])}</p>{anl_html}<h2>{d["soru"]}</h2>{soru_html}{liste("../")}</article>'
+            render_page(lang, s["id"], f"{s['baslik']} ({ref}) | {d['ad']}", s["kisa"], govde)
+            page_count += 1
+            if lang == "tr":
+                adresler.append(f"{s['id']}/")
+
+    # 404.html
+    yaz(
+        os.path.join(OUT_ROOT, "404.html"),
+        f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sayfa bulunamadı | Kur'an Mucizeleri</title>
+<link rel="icon" href="/kuran-mucizeleri/assets/simge.svg" type="image/svg+xml">
+<script src="/kuran-mucizeleri/assets/tema.js?v={V['tema']}"></script>
+<link rel="stylesheet" href="/kuran-mucizeleri/assets/yazi/yazi.css?v={V['yazi']}">
+<link rel="stylesheet" href="/kuran-mucizeleri/assets/site.css?v={V['site']}">
+</head>
+<body><main><div class="narrow" style="padding-block:18vh"><h1>Sayfa bulunamadı</h1><p>Bu adreste bir sayfa yok. <a href="/kuran-mucizeleri/">Bütün mucizelere dönün</a>.</p><p lang="en">Page not found. <a href="/kuran-mucizeleri/en/">Go to all miracles</a>.</p></div></main></body>
+</html>
+""",
+    )
+
+    # sitemap.xml
+    hepsi = ["", "hakkinda/"] + adresler
+    urls = []
+    for u in hepsi:
+        for lang in ("tr", "en"):
+            loc = SITE_URL + D[lang]["on"] + u
+            alt_tr = SITE_URL + D["tr"]["on"] + u
+            alt_en = SITE_URL + D["en"]["on"] + u
+            urls.append(
+                f'<url><loc>{loc}</loc>'
+                f'<xhtml:link rel="alternate" hreflang="tr" href="{alt_tr}"/>'
+                f'<xhtml:link rel="alternate" hreflang="en" href="{alt_en}"/></url>'
+            )
+    yaz(
+        os.path.join(OUT_ROOT, "sitemap.xml"),
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(urls)
+        + "\n</urlset>\n",
+    )
+    print(f"OK: Toplam {page_count} HTML sayfası + 404.html + sitemap.xml üretildi!")
 
 
 if __name__ == "__main__":

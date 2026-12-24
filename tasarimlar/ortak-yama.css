@@ -155,11 +155,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 3. 2D SVG metin konturunu yumuşat & Range kaydırıcılarını rafine et */
+/* 3. 2D SVG metin konturunu koyu enstrüman için jilet gibi yap & Range kaydırıcılarını rafine et */
 .fig svg text {
-  paint-order: stroke;
-  stroke: color-mix(in srgb, var(--bg) 82%, transparent) !important;
-  stroke-width: 2.5px !important;
+  paint-order: stroke fill;
+  stroke: rgba(6, 8, 13, 0.86) !important;
+  stroke-width: 2.2px !important;
   stroke-linejoin: round !important;
 }
 .ctrl input[type=range], input[type=range] {

@@ -1,6 +1,6 @@
 /* ================= 6 · GÖKTEN YERE — SİNEMATİK İNİŞ & CANLI ALTIMETRE =================
-   Editoryal tasarım: Sıcak Obsidyen (#111113), 5x dik Gentium Book Plus, sıfır clip-art,
-   neal.fun/deep-sea + Kil & Kor irtifa altimetresi, 1px specular kenarlıklı Bento durak kartları. */
+   Tam ekran yapışkan (sticky) fotogerçekçi katman sahneleri, katmana özel atmosfer
+   parçacıkları, buzlu obsidyen durak kartları, altın iz küresi ve 5x dik Gentium Book Plus. */
 
 :root {
   --yz: 'Figtree', system-ui, sans-serif;
@@ -10,7 +10,7 @@
   --coral: #E08B4F;
 }
 :root[data-palet=gece] {
-  --line: rgba(244, 241, 234, 0.09);
+  --line: rgba(244, 241, 234, 0.11);
   --fos: color-mix(in srgb, var(--gold) 26%, transparent);
 }
 :root[data-palet=parsomen] {
@@ -52,9 +52,9 @@ h1, h2, h3 {
   margin: 12px auto 0;
   padding: 0 20px;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--panel) 84%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--line);
   box-shadow: var(--sh-card);
   transition: background 0.5s var(--ease-on), border-color 0.3s;
@@ -93,22 +93,86 @@ h1, h2, h3 {
   align-items: center;
   gap: 8px;
 }
+.ust .langsw {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px;
+  background: color-mix(in srgb, var(--panel2) 70%, transparent) !important;
+  border: 1px solid var(--line) !important;
+}
+.ust .langsw a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 700 0.78rem var(--yz-sayi);
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+.ust .langsw a:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+}
 
-/* Ana yolculuk */
+/* Ana yolculuk — CRITICAL: overflow: visible so sticky .kat-sahne pins smoothly! */
+.yol-atmos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
 .yol {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   background: var(--bg);
   margin-top: -66px;
   padding-top: 66px;
+  z-index: 2;
 }
 .kat {
   position: relative;
-  padding: 128px 0 138px;
+  overflow: visible;
+  padding: 0 0 148px;
   scroll-margin-top: 60px;
 }
 .kat.temel {
-  padding: 0 0 110px;
+  padding: 0 0 120px;
+}
+
+/* Tam ekran YAPIŞKAN (sticky) fotogerçekçi çevre sahnesi — her bölümün altı ASLA boş kalmaz */
+.kat-sahne {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.kat-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.56;
+  transform: scale(1.06);
+  transform-origin: center center;
+  will-change: transform;
+  filter: saturate(0.95) contrast(1.06);
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+:root[data-palet=parsomen] .kat-bg {
+  opacity: 0.16;
+  filter: sepia(0.32) saturate(0.65) contrast(0.92);
 }
 .mz {
   position: absolute;
@@ -117,29 +181,56 @@ h1, h2, h3 {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  contain: strict;
+  z-index: 1;
+}
+.kat-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 78%, var(--bg) 100%),
+    radial-gradient(ellipse 88% 82% at 50% 48%, rgba(8, 10, 15, 0.18) 0%, rgba(8, 10, 15, 0.72) 100%);
+}
+:root[data-palet=parsomen] .kat-mask {
+  background:
+    linear-gradient(180deg, var(--bg) 0%, transparent 16%, transparent 82%, var(--bg) 100%),
+    radial-gradient(ellipse 90% 84% at 50% 48%, rgba(244, 239, 230, 0.28) 0%, rgba(244, 239, 230, 0.78) 100%);
+}
+
+/* Ön plan katman içeriği .kat-sahne ve .iz çizgisinin ÜSTÜNDE akar (altın yol kartların arkasından geçer!) */
+.kat-ic {
+  position: relative;
+  z-index: 6;
+  padding-top: 128px;
+}
+.kat.temel .kat-ic {
+  padding-top: 0;
 }
 
 /* Hero — Sıfır AI rozeti, 5x dik serif başlık, tek kelime vurgu */
 .bas {
   position: relative;
   z-index: 2;
-  min-height: min(84svh, 760px);
+  min-height: min(86svh, 780px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: clamp(56px, 9vh, 108px) 22px 48px;
+  padding: clamp(68px, 10vh, 118px) 22px 48px;
 }
 .bas h1 {
-  font-size: clamp(3.3rem, 7.8vw, 6.8rem);
+  font-size: clamp(3.3rem, 8.2vw, 7rem);
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.025em;
   margin: 0 0 24px;
   color: var(--ink);
   max-width: 14ch;
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
+}
+:root[data-palet=parsomen] .bas h1 {
+  text-shadow: none;
 }
 .bas h1 span {
   color: var(--gold);
@@ -147,7 +238,8 @@ h1, h2, h3 {
 .bas p {
   font-size: clamp(1.06rem, 1.55vw, 1.28rem);
   line-height: 1.58;
-  color: var(--soft);
+  color: var(--ink);
+  opacity: 0.88;
   max-width: 38em;
   margin: 0 0 34px;
   text-wrap: balance;
@@ -168,19 +260,21 @@ h1, h2, h3 {
   color: var(--onacc);
   font: 700 1.02rem var(--yz);
   cursor: pointer;
-  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--gold) 52%, transparent), inset 0 1px 0 rgba(255,255,255,0.35);
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--gold) 55%, transparent), inset 0 1px 0 rgba(255,255,255,0.35);
   transition: transform 0.2s var(--ease-on), box-shadow 0.2s var(--ease-on);
 }
 .btn-gold:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--gold) 68%, transparent), inset 0 1px 0 rgba(255,255,255,0.45);
+  box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--gold) 70%, transparent), inset 0 1px 0 rgba(255,255,255,0.45);
 }
 .btn-glass {
   min-height: 52px;
   padding: 0 24px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--ink);
   font: 600 1rem var(--yz);
   cursor: pointer;
@@ -188,7 +282,7 @@ h1, h2, h3 {
   transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
 }
 .btn-glass:hover {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   background: var(--panel2);
 }
 
@@ -196,9 +290,9 @@ h1, h2, h3 {
 .tml {
   position: relative;
   z-index: 2;
-  max-width: 1040px;
+  max-width: 1060px;
   margin: 0 auto;
-  padding: 36px 22px 0;
+  padding: 40px 22px 0;
   color: var(--ink);
   text-align: left;
   scroll-margin-top: 84px;
@@ -224,9 +318,11 @@ h1, h2, h3 {
   gap: 14px;
 }
 .tml-o li {
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--line);
-  border-top: 2px solid color-mix(in srgb, var(--gold) 65%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
   border-radius: 16px;
   padding: 18px 20px;
   box-shadow: var(--sh-card);
@@ -248,7 +344,8 @@ h1, h2, h3 {
   margin: 28px 0 26px;
   padding: 18px 22px;
   border-left: 3px solid var(--gold);
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  background: color-mix(in srgb, var(--panel) 76%, transparent);
+  backdrop-filter: blur(14px);
   border-radius: 0 12px 12px 0;
   font-family: var(--yz-baslik);
   font-style: italic;
@@ -270,53 +367,75 @@ h1, h2, h3 {
   gap: 14px;
 }
 .tml-k a {
-  display: block;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 3%, var(--panel)), var(--panel));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px 22px;
+  border-radius: 18px;
+  padding: 14px 18px 14px 14px;
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--sh-card);
   transition: transform 0.22s var(--ease-on), border-color 0.22s var(--ease-on), box-shadow 0.22s var(--ease-on);
   scroll-margin-top: 110px;
 }
+.tml-im {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #06070B;
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, rgba(255,255,255,0.1));
+}
+.tml-im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-on);
+}
+.tml-k a:hover .tml-im img { transform: scale(1.07); }
+.tml-tx { flex: 1; min-width: 0; }
 .tml-k a:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--gold) 44%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   box-shadow: var(--sh-card-hover);
 }
 .tml-k small {
   display: block;
   color: var(--gold);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .tml-k b {
   display: block;
   font-family: var(--yz-baslik);
-  font-size: 1.42rem;
+  font-size: 1.32rem;
   line-height: 1.18;
-  margin: 0 0 6px;
+  margin: 0 0 5px;
 }
-.tml-k span {
+.tml-k span span, .tml-tx > span {
   display: block;
   color: var(--soft);
-  font-size: 0.96rem;
-  line-height: 1.48;
+  font-size: 0.92rem;
+  line-height: 1.44;
 }
 .tml-b {
   display: block;
-  margin: 42px auto 0;
+  margin: 44px auto 0;
 }
 
 /* Katman başlıkları */
 .kat-bas {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   max-width: 980px;
-  margin: 0 auto 62px;
+  margin: 0 auto 68px;
   padding: 0 24px;
   text-align: center;
 }
@@ -325,47 +444,64 @@ h1, h2, h3 {
   font-family: var(--yz-sayi);
   font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   color: var(--gold);
-  margin-bottom: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--line));
+  backdrop-filter: blur(12px);
+  margin-bottom: 14px;
 }
 .kat-ad {
   margin: 0;
-  font-size: clamp(2.5rem, 5.8vw, 4.8rem);
-  line-height: 1.02;
+  font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+  line-height: 1.0;
   letter-spacing: -0.025em;
   color: var(--ink);
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.52);
+}
+:root[data-palet=parsomen] .kat-ad {
+  text-shadow: none;
 }
 
-/* Zarif iniş yolu (svg#iz) */
+/* Zarif iniş yolu (svg#iz) + parlayan altın iz küresi */
 .iz {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
 }
 .iz path { fill: none; }
 .iz .i0 {
   stroke: var(--ink);
   stroke-width: 1.5;
-  stroke-opacity: 0.16;
+  stroke-opacity: 0.18;
   stroke-dasharray: 4 10;
   stroke-linecap: round;
 }
 .iz .i1 {
   stroke: var(--gold);
-  stroke-width: 2.2;
+  stroke-width: 2.6;
   stroke-linecap: round;
-  opacity: 0.88;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 55%, transparent));
+}
+.iz-orb {
+  fill: #FFF3D4;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 10px var(--gold));
+  transition: opacity 0.25s ease;
 }
 
-/* Bento Durak Kartları — sağ altimetreye çarpmaması için max-width: 1040px içine kilitli */
+/* Buzlu Cam Durak Kartları — 144px mücevher çerçeveli diorama madalyonları */
 .kat-yol {
   position: relative;
-  z-index: 2;
-  max-width: 1040px;
+  z-index: 5;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -374,37 +510,45 @@ h1, h2, h3 {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 20px;
-  width: min(560px, 64%);
-  margin: 0 0 42px;
-  padding: 14px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 3.5%, var(--panel)), color-mix(in srgb, var(--panel) 92%, transparent));
+  gap: 22px;
+  width: min(610px, 68%);
+  margin: 0 0 54px;
+  padding: 16px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--line);
-  box-shadow: var(--sh-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 20px 50px -18px rgba(0, 0, 0, 0.72);
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.24s var(--ease-on), border-color 0.24s var(--ease-on), box-shadow 0.24s var(--ease-on);
+  transition: transform 0.28s var(--ease-on), border-color 0.24s var(--ease-on), box-shadow 0.28s var(--ease-on);
   scroll-margin-top: 110px;
 }
 .dur.sol { margin-right: auto; }
 .dur.sag { margin-left: auto; flex-direction: row-reverse; text-align: right; }
 .dur:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  box-shadow: var(--sh-card-hover);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 56%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 60px -18px rgba(0, 0, 0, 0.85),
+    0 0 36px -14px color-mix(in srgb, var(--gold) 38%, transparent);
 }
 .dur.gec {
-  border-color: color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-color: color-mix(in srgb, var(--gold) 34%, var(--line));
 }
 .lom {
   flex: none;
-  width: 116px;
-  height: 116px;
-  border-radius: 13px;
+  width: 144px;
+  height: 144px;
+  border-radius: 17px;
   overflow: hidden;
   background: #06070B;
-  border: 1px solid color-mix(in srgb, var(--gold) 22%, rgba(255,255,255,0.1));
+  border: 1px solid color-mix(in srgb, var(--gold) 36%, rgba(255,255,255,0.12));
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.78);
   display: grid;
   place-items: center;
   position: relative;
@@ -414,50 +558,51 @@ h1, h2, h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s var(--ease-on);
+  transition: transform 0.5s var(--ease-on);
 }
 .dur:hover .lom img {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 .lom-y {
-  font: 1.75rem/1.5 'Amiri Quran', serif;
+  font: 2.05rem/1.5 'Amiri Quran', serif;
   color: var(--sh-green);
 }
 .dur-y {
   flex: 1;
   min-width: 0;
-  padding: 2px 6px;
+  padding: 2px 8px;
 }
 .dur-y small {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--gold);
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .dur-y b {
   display: block;
   font-family: var(--yz-baslik);
-  font-size: clamp(1.32rem, 1.85vw, 1.68rem);
+  font-size: clamp(1.38rem, 1.95vw, 1.78rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: var(--ink);
+  text-wrap: balance;
 }
 .dur-y > span {
   display: block;
-  font-size: 0.94rem;
-  line-height: 1.46;
+  font-size: 0.96rem;
+  line-height: 1.48;
   color: var(--soft);
 }
 
-/* Sağ kenar canlı İrtifa & Katman Altimetresi (1440px ekranda kartlardan tamamen uzak) */
+/* Sağ kenar canlı İrtifa & Katman Altimetresi */
 .der {
   position: fixed;
   right: clamp(12px, 1.8vw, 26px);
   top: 50%;
   transform: translateY(-50%);
-  z-index: 15;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -474,7 +619,8 @@ h1, h2, h3 {
   margin-bottom: 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--panel) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--line));
   white-space: nowrap;
 }
 .der ol {
@@ -528,11 +674,31 @@ h1, h2, h3 {
 }
 @media (max-width: 1380px) and (min-width: 900px) {
   .kat-yol { padding-right: 170px; }
-  .dur { width: min(520px, 76%); }
+  .dur { width: min(550px, 78%); }
 }
 
-/* Durak (konu) sayfası: kompakt sabit 3D sahne + önde interaktif simülasyon */
+/* Konu sayfası (.durakta) — hafif atmosferik katman fonu */
+.drk-atmos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.drk-atmos img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 62vh;
+  object-fit: cover;
+  opacity: 0.14;
+  filter: blur(18px) saturate(1.1);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, transparent 100%);
+}
 .drk {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   grid-template-areas: "u u" "s b" "s a" "s m";
@@ -643,7 +809,7 @@ h1, h2, h3 {
 .ayt .dig .ar { font-size: 1.45rem; text-align: right; }
 .ayt .dig .tr { text-align: left; font-size: 0.98rem; }
 
-/* Sabit sol 3D sahne — 600px boş çöl tamamen silindi */
+/* Sabit sol 2.5B WebGL sahne */
 .drk-s {
   grid-area: s;
   position: sticky;
@@ -652,13 +818,13 @@ h1, h2, h3 {
   max-height: calc(100svh - 100px);
   overflow: auto;
   border-radius: 22px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
   background: #06070B;
-  box-shadow: var(--sh-card);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   scrollbar-width: none;
 }
-.dz {
-  --h: clamp(490px, 68svh, 640px);
+.drk-s .dz {
+  --h: clamp(520px, 72svh, 660px);
 }
 .dz .sahne, .rum-yer .rs-g {
   border-radius: 21px 21px 0 0;
@@ -673,21 +839,19 @@ h1, h2, h3 {
 .dz-alan {
   min-height: 0 !important;
   height: auto !important;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+:root[data-palet=gece] .dz-alan {
   background: linear-gradient(180deg, #090B10 0%, var(--panel) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.dz-yazi {
-  padding: 16px 20px 8px;
-}
+.dz-yazi { padding: 16px 20px 8px; }
 .dz-k, .dz-k h3 { color: var(--ink); }
 .dz-k > .ylab, .dz-k .rs-ey { font: 700 1.08rem var(--yz-baslik); color: var(--gold); }
 .dz-k > p { font-size: 0.98rem; line-height: 1.5; }
 .dz-k > .kq, .dz-k .ref, .dz-o { color: var(--soft); font-size: 0.88rem; }
-.dz-tus {
-  position: static;
-  background: var(--panel);
-  padding: 8px 18px 16px;
-}
+.dz-tus { position: static; background: var(--panel); padding: 8px 18px 16px; }
 .dz-tus button {
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -696,16 +860,14 @@ h1, h2, h3 {
   min-height: 44px;
   padding: 0 18px;
 }
-.dz-tum {
-  border: 0;
-  background: var(--panel);
-  color: var(--soft);
-  padding: 0 18px;
-}
+.dz-tum { border: 0; background: var(--panel); color: var(--soft); padding: 0 18px; }
 .dz-tum summary { min-height: 44px; font-size: 0.92rem; }
 .drk-s .note {
   margin: 0;
-  padding: 0 18px 14px;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 18px 16px;
   font-size: 0.84rem;
   color: var(--faint);
   background: var(--panel);
@@ -714,7 +876,8 @@ h1, h2, h3 {
 /* Sağ sütun içerik bölümleri */
 .drk-m { grid-area: m; min-width: 0; }
 .intro { font-size: 1.12rem; line-height: 1.65; color: var(--ink); margin: 4px 0 0; }
-.blm { padding: 40px 0 0; }
+.blm { padding: 40px 0 0; scroll-margin-top: 90px; }
+#mod { scroll-margin-top: 90px; }
 .blm h2 {
   font-size: clamp(1.65rem, 2.5vw, 2.25rem);
   line-height: 1.08;
@@ -745,10 +908,7 @@ h1, h2, h3 {
   font-family: var(--yz-baslik);
   font-style: italic;
 }
-.blm > details {
-  border-top: 1px solid var(--line);
-  padding: 4px 0;
-}
+.blm > details { border-top: 1px solid var(--line); padding: 4px 0; }
 .blm > details > summary {
   list-style: none;
   display: flex;
@@ -771,6 +931,8 @@ h1, h2, h3 {
 
 /* Alt komşu durak Bento geçiş kartları */
 .koml {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
@@ -799,11 +961,11 @@ h1, h2, h3 {
 }
 .kom.alt { justify-content: flex-end; text-align: right; flex-direction: row-reverse; }
 .kom img {
-  width: 78px;
-  height: 78px;
-  border-radius: 12px;
+  width: 84px;
+  height: 84px;
+  border-radius: 13px;
   object-fit: cover;
-  border: 1px solid color-mix(in srgb, var(--gold) 25%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
   flex: none;
 }
 .kom small { display: block; font-size: 0.84rem; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
@@ -818,23 +980,25 @@ h1, h2, h3 {
     margin: 0;
     border-radius: 0;
     border-inline: 0;
-    padding: 0 14px;
-    gap: 10px;
+    padding: 0 12px;
+    gap: 8px;
   }
   .yol { margin-top: 0; padding-top: 0; }
   .bas { min-height: 68svh; padding-top: 56px; }
   .tml-o, .tml-k { grid-template-columns: 1fr; }
-  .kat { padding: 86px 0 96px; }
+  .tml-im { width: 76px; height: 76px; }
+  .kat { padding: 0 0 96px; }
+  .kat-ic { padding-top: 96px; }
   .kat-yol { padding: 0 16px; }
   .dur, .dur.sol, .dur.sag {
     width: 100%;
-    margin: 0 0 18px;
+    margin: 0 0 22px;
     gap: 14px;
     padding: 12px;
     flex-direction: row;
     text-align: left;
   }
-  .lom { width: 88px; height: 88px; border-radius: 11px; }
+  .lom { width: 92px; height: 92px; border-radius: 12px; }
   .der {
     top: 54px;
     left: 0;
@@ -879,15 +1043,16 @@ h1, h2, h3 {
     margin: 0 16px 16px;
     border-radius: 18px;
   }
-  .dz { --h: clamp(420px, 56svh, 500px); }
+  .drk-s .dz { --h: clamp(420px, 56svh, 500px); }
   .koml { grid-template-columns: 1fr; }
   .kom.alt { justify-content: flex-start; text-align: left; flex-direction: row; }
 }
-@media (max-width: 440px) {
+@media (max-width: 480px) {
   .ust nav #nM { display: none; }
-  .ust nav { gap: 12px; }
-  .ust .ad { font-size: 1rem; }
+  .ust nav { gap: 10px; }
+  .ust .ad { font-size: 0.96rem; }
+  .ust .langsw a { min-width: 28px; height: 26px; font-size: 0.72rem; padding: 0 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body, .ust, .dur, .lom img, .kom { transition: none; }
+  body, .ust, .dur, .lom img, .kom, .kat-bg { transition: none; }
 }
