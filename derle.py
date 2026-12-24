@@ -148,7 +148,9 @@ def main():
     site_css = oku(os.path.join(CACHE_ROOT, "assets", "site.css")).replace("Figtree,", "var(--yz),")
     ortak_css = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.css"))
     ortak_yama_css = oku(os.path.join(TAS_ROOT, "ortak-yama.css"))
+    ortak_diorama_css = oku(os.path.join(TAS_ROOT, "ortak-diorama.css"))
     ortak_js = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
+    ortak_diorama_js = oku(os.path.join(TAS_ROOT, "ortak-diorama.js"))
 
     variants = [
         {
@@ -190,6 +192,10 @@ def main():
         ust = oku(os.path.join(vdir, "ust.html"))
         tcss = oku(os.path.join(vdir, "tasarim.css"))
         tjs = oku(os.path.join(vdir, "tasarim.js"))
+        tjs = tjs.replace(
+            "Çizimler temsilîdir.",
+            "Etkileşimli 2.5B bilimsel kesit sahnesi · Temsilî görselleştirme — fare/dokunma ve adımlarla inceleyin.",
+        )
 
         app_v = degis(
             app_base,
@@ -207,11 +213,12 @@ def main():
             f"const TEMELBASTA=true;\n"
             f"{ortak_js}\n"
             f"{tjs}\n"
+            f"{ortak_diorama_js}\n"
             f"hashGel();route();"
         )
         js = degis(app_v, "hashGel();route();", inject).replace("</script", "<\\/script")
 
-        css_all = "\n".join([temel_yazi, v["fonts"], site_css, ortak_css, ortak_yama_css, tcss])
+        css_all = "\n".join([temel_yazi, v["fonts"], site_css, ortak_css, ortak_yama_css, tcss, ortak_diorama_css])
         html = f"""<!DOCTYPE html>
 <html lang="tr" data-kok="./" data-sayfa="" data-palet="{v['default_palet']}" data-tasarim="{v['src']}">
 <head>

@@ -13,8 +13,8 @@
 ## Öne Çıkanlar
 
 - **Örnek 4 (`9-scrollcraft-sinema`):** 3 sahneli değişen Iris-Portal Hero (`I · II · III`), `0.14` lerp'li 60fps kaydırmalı 8 katmanlı IMAX film şeridi, sağda dairesel SVG yörünge ilerleme göstergesi (`1/8`–`8/8`), `#F5F1E8` Sıcak Alabaster galeri kırılması ve `3:4` Triptik vitrin.
-- **Fotogerçekçi Görsel Seti (`gorseller/`):** Eski `220×220` tuval çizimleri kaldırıldı; 11 ana sinema plakası (`1600×900`) ve 39 konu fotoğrafı (`800×500`) `.webp` olarak eklendi.
-- **Metin & Hassasiyet:** Kur'an Arapçası (`Amiri Quran`), Diyanet mealleri, hadisler ve alıntılar birebir korunmuştur; görsellerde yapay zeka tarafından çizilmiş Arapça yazı yoktur; `tebbet` ve `kevser` fotoğrafsız hat/ayet görünümünde kalır.
+- **Fotogerçekçi Diorama & 2.5B WebGL Motoru (`gorseller/`, `tasarimlar/ortak-diorama.*`):** Eski 2B tuval çizimleri ve tekrarlı küçük önizlemeler kaldırıldı; 24 ana bilimsel kesit/makro plakası `1280×720` (`kat-8.webp` `1600×900`) `.webp` olarak yenilendi, 50 gri tonlamalı derinlik haritası (`gorseller/depth/*.webp`) üretildi ve tüm 4 sitede WebGL2 2.5B paralaks + atmosferik parçacık + SVG callout etiket motoru devreye alındı.
+- **Metin & Hassasiyet:** Kur'an Arapçası (`Amiri Quran`), Diyanet mealleri, hadisler ve alıntılar birebir korunmuştur; görsellerde yapay zeka tarafından çizilmiş Arapça yazı, metin veya insan yüzü yoktur; `tebbet` ve `kevser` fotoğrafsız kutsal geometrik ışık ve hat görünümünde kalır.
 
 ## Yeniden Derleme
 
