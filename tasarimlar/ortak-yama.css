@@ -1,0 +1,405 @@
+/* ================= ORTAK BİLEŞEN & MODS YAMASI (Onur Naci Standardı) =================
+   site.css içindeki eski turuncu sızıntılarını, ters köşe yuvarlaklıklarını, tırtıklı SVG konturlarını,
+   range kaydırıcılarını ve MODS.tehaddi 4. basamak taşma hatasını tek merkezde düzeltir. */
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+:root {
+  --r-xl: 24px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 9px;
+  --r-pill: 999px;
+  --ease-on: cubic-bezier(0.22, 1, 0.36, 1);
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.065), 0 8px 28px -10px rgba(0, 0, 0, 0.62);
+  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 40px -12px rgba(0, 0, 0, 0.78), 0 0 28px -14px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+:root[data-palet=parsomen] {
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 8px 24px -12px rgba(24, 20, 14, 0.12);
+  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 32px -14px rgba(24, 20, 14, 0.2), 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
+}
+
+/* 1. Sabit balkabağı turuncusu sızıntılarını var(--gold) ile temizle */
+.dz-k > .ylab { color: var(--gold) !important; }
+.dz-tus .dz-i {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  border-color: transparent !important;
+}
+.langsw {
+  background: var(--panel2) !important;
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent) !important;
+}
+.langsw a[aria-current] {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 35%, transparent) !important;
+}
+.fs-sin span.on {
+  color: var(--gold) !important;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--gold) 50%, transparent) !important;
+}
+@keyframes fsW {
+  0%, 100% { text-shadow: 0 0 6px color-mix(in srgb, var(--gold) 24%, transparent); }
+  50% { text-shadow: 0 0 22px color-mix(in srgb, var(--gold) 65%, transparent); }
+}
+.mo-dn {
+  border-color: color-mix(in srgb, var(--gold) 30%, var(--line)) !important;
+  border-radius: var(--r-lg) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, var(--panel)), var(--panel)) !important;
+  box-shadow: var(--sh-card) !important;
+}
+.mo-play {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--gold) 55%, transparent) !important;
+}
+.mo-ay[aria-current=true] {
+  background: color-mix(in srgb, var(--gold) 15%, var(--panel2)) !important;
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent) !important;
+}
+.mo-blk, .mo-cmp, .mo-ex, .mo-pane, .sart-i {
+  border-radius: var(--r-md) !important;
+  border-color: var(--line) !important;
+}
+.sart-i[aria-pressed=true] {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent) !important;
+  background: color-mix(in srgb, var(--gold) 10%, var(--panel)) !important;
+}
+.sart-i .n {
+  border-color: var(--gold) !important;
+  color: var(--gold) !important;
+}
+.sart-i[aria-pressed=true] .n {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+}
+.pay {
+  border-top: 1px solid var(--line) !important;
+}
+.pay .btn-p {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  border: 0 !important;
+  border-radius: var(--r-pill) !important;
+}
+.pay .btn-s {
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent) !important;
+  color: var(--ink) !important;
+  border-radius: var(--r-pill) !important;
+}
+.pay-v img {
+  border-radius: var(--r-lg) !important;
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--gold) 40%, transparent), 0 0 0 1px var(--line) !important;
+}
+
+/* 2. Eşmerkezli köşe yuvarlaklığı & Specular Rim-Light (MODS & Kartlar) */
+.fig {
+  border-radius: var(--r-lg) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  box-shadow: var(--sh-card) !important;
+  overflow: hidden;
+}
+.card, .olcuDetay.card, .cmp {
+  border-radius: var(--r-lg) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  box-shadow: var(--sh-card) !important;
+}
+.card .pq, .olcuDetay .pq, .an-a, .read > div, .note, .vnote {
+  border-radius: var(--r-md) !important;
+}
+.pq {
+  border-radius: var(--r-md) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--gold) !important;
+  background: var(--panel) !important;
+  box-shadow: var(--sh-card) !important;
+}
+.ctrl {
+  gap: 10px 14px;
+  align-items: center;
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px !important;
+  border-radius: var(--r-md) !important;
+  background: var(--panel2) !important;
+  border: 1px solid var(--line) !important;
+}
+.seg button {
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  background: transparent;
+  color: var(--soft);
+  font-weight: 600;
+  transition: background 0.2s var(--ease-on), color 0.2s var(--ease-on);
+}
+.seg button[aria-pressed=true] {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--gold) 50%, transparent);
+}
+.read > div {
+  background: var(--panel2) !important;
+  border: 1px solid var(--line) !important;
+  padding: 12px 14px !important;
+}
+.read strong {
+  font-family: var(--yz-sayi, var(--yz)), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. 2D SVG metin konturunu yumuşat & Range kaydırıcılarını rafine et */
+.fig svg text {
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--bg) 82%, transparent) !important;
+  stroke-width: 2.5px !important;
+  stroke-linejoin: round !important;
+}
+.ctrl input[type=range], input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent), 0 2px 8px rgba(0,0,0,0.4);
+  cursor: grab;
+  transition: transform 0.15s var(--ease-on), box-shadow 0.15s var(--ease-on);
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 30%, transparent), 0 2px 10px rgba(0,0,0,0.5);
+}
+input[type=range]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+  cursor: grab;
+}
+
+/* 4. MODS.tehaddi (.steps) 4. basamak sarılma/boy hatası düzeltmesi */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end !important;
+}
+.steps button {
+  border-radius: var(--r-md) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--panel) !important;
+  color: var(--ink) !important;
+  padding: 12px 10px !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  text-align: left;
+  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on), transform 0.2s var(--ease-on);
+}
+.steps button b {
+  font-size: 0.9rem !important;
+  line-height: 1.24 !important;
+  overflow-wrap: break-word !important;
+}
+.steps button small {
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  color: var(--soft);
+}
+.steps button[aria-pressed=true] {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+  border-color: transparent !important;
+}
+.steps button[aria-pressed=true] small {
+  color: inherit !important;
+  opacity: 0.85;
+}
+@media (min-width: 760px) {
+  .steps button:nth-child(1) { min-height: 224px !important; height: 224px !important; }
+  .steps button:nth-child(2) { min-height: 186px !important; height: 186px !important; }
+  .steps button:nth-child(3) { min-height: 148px !important; height: 148px !important; }
+  .steps button:nth-child(4) { min-height: 112px !important; height: 112px !important; }
+}
+@media (max-width: 759px) {
+  .steps {
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+  }
+  .steps button {
+    min-height: 0 !important;
+    height: auto !important;
+    position: relative;
+    padding-left: 16px !important;
+  }
+  .steps button:nth-child(1) { border-left: 10px solid var(--gold) !important; }
+  .steps button:nth-child(2) { border-left: 7px solid var(--gold) !important; }
+  .steps button:nth-child(3) { border-left: 4px solid var(--gold) !important; }
+  .steps button:nth-child(4) { border-left: 2px solid var(--gold) !important; }
+}
+
+/* 5. Rafine üslü (superscript) dipnot rozetleri & Mushaf cetveli */
+.ank a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: super;
+  min-width: 1.5em !important;
+  height: 1.5em;
+  margin-left: 3px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel2)) !important;
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent) !important;
+  color: var(--gold) !important;
+  font: 600 0.72rem/1 var(--yz-sayi, var(--yz)), sans-serif !important;
+  text-decoration: none !important;
+  transition: background 0.18s, color 0.18s;
+}
+.ank a:hover {
+  background: var(--gold) !important;
+  color: var(--onacc) !important;
+}
+.mushaf-kutu {
+  position: relative;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 72%),
+    var(--panel);
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line));
+  box-shadow:
+    inset 0 0 0 5px var(--panel),
+    inset 0 0 0 6px color-mix(in srgb, var(--gold) 14%, var(--line)),
+    var(--sh-card);
+  padding: clamp(22px, 3vw, 38px) clamp(20px, 3vw, 36px);
+}
+.mushaf-kutu .ar {
+  font-family: 'Amiri Quran', serif !important;
+  font-style: normal !important;
+  line-height: 2.18 !important;
+  color: var(--ink);
+  text-align: center;
+  margin: 0 0 18px;
+}
+.mushaf-kutu .tr {
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--soft);
+  text-align: center;
+  max-width: 44em;
+  margin: 0 auto 10px;
+}
+.mushaf-kutu .ref {
+  text-align: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* 6. Kaydırmalı başlık üstünde AI rozeti yok; tüm serif başlıklar kesinlikle DİK */
+h1, h2, h3, h4 {
+  font-style: normal !important;
+}
+.zm {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--sh-card);
+  padding: clamp(20px, 3vw, 32px);
+}
+.zm-b b {
+  font-family: var(--yz-sayi, var(--yz)), sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--gold);
+}
+.imza-ft {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(44px, 7vw, 88px) 16px clamp(16px, 3vw, 28px);
+  border-top: 1px solid var(--line);
+  user-select: none;
+}
+.imza-ft span {
+  display: block;
+  font-family: var(--yz-baslik, Georgia, serif);
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(2.6rem, 9.6vw, 8.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.olcu button, .olcu a {
+  border-radius: var(--r-md) !important;
+}
+.tk {
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.85) !important;
+}
+#tema {
+  display: grid !important;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel2) 70%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
+}
+#tema:hover {
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  background: var(--panel2);
+}
+#tema svg { width: 17px; height: 17px; }
+#sesG {
+  display: grid !important;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel2) 70%, transparent) !important;
+  color: var(--ink);
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
+}
+#sesG:hover {
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+}
+#sesG svg { width: 18px; height: 18px; }
+.ft {
+  border-top: 1px solid var(--line);
+  padding: 24px max(16px, calc(50vw - 640px)) 40px;
+}
+.ft .wrap { max-width: 1280px; margin: 0 auto; padding: 0; }
+.ft p { color: var(--faint); font-size: 0.9rem; line-height: 1.55; margin: 0; max-width: 72ch; }
