@@ -1,4 +1,4 @@
-/* ================= 7 · SPUNKRAM STUDIO — KOYU CAM BENTO & CANLI 3D VİTRİN =================
+/* ================= 7 · KOYU CAM BENTO & CANLI 3D VİTRİN =================
    Asimetrik Hero Bento (canlı SCN.genisleme kozmik tuvali + 3 kartlı sağ ray), filtreli 16:10
    görsel Bento vitrini ve konu sayfalarında sıfır boşluklu yatay 62/38 çalışma tezgahı. */
 

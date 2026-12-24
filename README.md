@@ -1,14 +1,14 @@
-# Kur'an Mucizeleri — Fotogerçekçi & Scroll-Craft Tasarımlar
+# Kur'an Mucizeleri
 
 [seriferoglu60/kuran-mucizeleri](https://github.com/seriferoglu60/kuran-mucizeleri) projesindeki tüm **41 konu**, ayetler, Diyanet mealleri, hadisler, `ANLATIM` metinleri, kitap alıntıları ve 2B/3B etkileşimli bilimsel incelemeler birebir korunarak **Nano Banana 3** fotogerçekçi görselleri ve modern kaydırma animasyonlarıyla yeniden tasarlandı.
 
 ## Canlı Önizleme (GitHub Pages)
 
-- **Karşılaştırma Merkezi (Hub):** https://ekonomini.github.io/kuran-mucizeleri-onur-naci/
-- **Örnek 4 · Scroll-Craft Sinema & Sergi (Amiral Gemisi):** https://ekonomini.github.io/kuran-mucizeleri-onur-naci/ornek-4-scrollcraft-sinema.html
-- **Örnek 1 · Gökten Yere Sinematik İniş:** https://ekonomini.github.io/kuran-mucizeleri-onur-naci/ornek-1-sinematik-inis.html
-- **Örnek 2 · Spunkram Bento Koyu Cam:** https://ekonomini.github.io/kuran-mucizeleri-onur-naci/ornek-2-bento-kesif.html
-- **Örnek 3 · Kil & Kor Editoryal Mushaf:** https://ekonomini.github.io/kuran-mucizeleri-onur-naci/ornek-3-editoryal-mushaf.html
+- **Karşılaştırma Merkezi (Hub):** https://ekonomini.github.io/kuran-mucizeleri/
+- **Örnek 4 · Scroll-Craft Sinema & Sergi (Amiral Gemisi):** https://ekonomini.github.io/kuran-mucizeleri/ornek-4-scrollcraft-sinema.html
+- **Örnek 1 · Gökten Yere Sinematik İniş:** https://ekonomini.github.io/kuran-mucizeleri/ornek-1-sinematik-inis.html
+- **Örnek 2 · Bento Koyu Cam Vitrin:** https://ekonomini.github.io/kuran-mucizeleri/ornek-2-bento-kesif.html
+- **Örnek 3 · Kil & Kor Editoryal Mushaf:** https://ekonomini.github.io/kuran-mucizeleri/ornek-3-editoryal-mushaf.html
 
 ## Öne Çıkanlar
 

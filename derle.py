@@ -162,7 +162,7 @@ def main():
         {
             "src": "7-bento-kesif",
             "out": "ornek-2-bento-kesif.html",
-            "title": "Kur'an Mucizeleri — Örnek 2: Spunkram Bento (Fotogerçekçi Koyu Cam Vitrin)",
+            "title": "Kur'an Mucizeleri — Örnek 2: Bento Koyu Cam Vitrin (Fotogerçekçi)",
             "default_palet": "gece",
             "pal_key": "km_palet_7",
             "fonts": "\n".join([bricolage, gentium, schibsted]),

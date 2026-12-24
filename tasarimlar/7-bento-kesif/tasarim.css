@@ -1,5 +1,5 @@
-/* ================= 7 · SPUNKRAM STUDIO — KOYU CAM BENTO & CANLI 3D VİTRİN =================
-   spunkram.motionflow.pro 4 katmanlı Specular Rim-Light Bento sisteminin Kur'an Mucizeleri'ne
+/* ================= 7 · KOYU CAM BENTO & CANLI 3D VİTRİN =================
+   4 katmanlı Specular Rim-Light Bento sisteminin Kur'an Mucizeleri'ne
    kozmik altın/obsidyen uyarlaması: 72px blueprint ızgara, yüzen cam üst bar, canlı Hero Bento,
    16:10 görsel ağırlıklı 3 sütunlu kart vitrini ve yatay 62/38 3D çalışma tezgahı. */
 
@@ -74,7 +74,7 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
-/* Yüzen cam ada üst bar (Spunkram Library birebir ritmi) */
+/* Yüzen cam ada üst bar */
 .ust {
   position: sticky;
   top: 12px;
