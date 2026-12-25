@@ -2095,7 +2095,9 @@ h1, h2, h3 {
 }
 
 .dio-gl,
-.dio-mote {
+.dio-mote,
+.dio-fx,
+.dio-sacred-cv {
   position: absolute !important;
   inset: 0 !important;
   left: 0 !important;
@@ -2112,8 +2114,18 @@ h1, h2, h3 {
   z-index: 1;
 }
 
-.dio-mote {
+.dio-sacred-cv {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dio-fx {
   z-index: 2;
+  pointer-events: none;
+}
+
+.dio-mote {
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -2126,8 +2138,8 @@ h1, h2, h3 {
   object-fit: cover;
   z-index: 1;
   transform-origin: center center;
-  will-change: transform;
-  transition: opacity 0.45s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.55s ease;
 }
 
 /* Hafif sinematik kenar vinyeti ve üst/alt kontrast koruması */
@@ -2139,6 +2151,101 @@ h1, h2, h3 {
   background:
     radial-gradient(ellipse 92% 84% at 50% 52%, transparent 52%, rgba(5, 6, 10, 0.56) 100%),
     linear-gradient(180deg, rgba(5, 6, 10, 0.52) 0%, transparent 18%, transparent 80%, rgba(5, 6, 10, 0.58) 100%);
+}
+
+/* === Çoklu Adım Film Şeridi (.dio-strip) === */
+.dio-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.dio-strip::-webkit-scrollbar {
+  display: none;
+}
+.dio-thumb {
+  position: relative;
+  flex: 1 0 56px;
+  min-width: 56px;
+  max-width: 96px;
+  height: 42px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid rgba(244, 241, 234, 0.16);
+  background: #0c0e14;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  opacity: 0.62;
+}
+.dio-thumb:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  border-color: rgba(224, 178, 98, 0.55);
+}
+.dio-thumb.is-on {
+  opacity: 1;
+  border-color: #E5B664;
+  box-shadow: 0 0 0 2px rgba(229, 182, 100, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
+}
+.dio-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.dio-thumb-n {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(6, 8, 13, 0.82);
+  color: #F4E7CE;
+  font: 700 9px/14px var(--yz, sans-serif);
+  text-align: center;
+  pointer-events: none;
+}
+.dio-thumb.is-on .dio-thumb-n {
+  background: #E5B664;
+  color: #140f04;
+}
+.dio-thumb.is-sacred {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgba(224, 178, 98, 0.18), #0d0e13 78%);
+}
+.dio-thumb.is-sacred .dio-thumb-n {
+  position: static;
+  background: none;
+  font-size: 12px;
+  line-height: 1;
+  color: #E5B664;
+}
+.dio-thumb.is-sacred.is-on {
+  background: radial-gradient(circle at 50% 50%, rgba(229, 182, 100, 0.34), #18130a 78%);
+}
+.dio-thumb.is-sacred.is-on .dio-thumb-n {
+  background: none;
+  color: #FFF3D4;
+}
+@media (max-width: 640px) {
+  .dio-strip {
+    padding: 10px 12px 0;
+    gap: 5px;
+  }
+  .dio-thumb {
+    flex: 1 0 44px;
+    min-width: 44px;
+    height: 30px;
+    border-radius: 6px;
+  }
 }
 
 /* WebGL hazır değilken veya fotoğraf yüklenirken zarif açılış */
@@ -2391,22 +2498,39 @@ h1, h2, h3 {
   box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 70%, transparent);
 }
 
-/* ================= ETKİLEŞİMLİ BİLİMSEL MODÜLLER — KOYU OPTİK CİHAZ KABUĞU =================
-   Tüm 39 #mod etkileşimli şemasını ilkel düz kutulardan çıkarıp yüksek kontrastlı,
-   arkada hafif bulanık konu dioraması olan, altın ince kenarlıklı bilimsel
-   gözlem penceresine dönüştürür. */
+/* ================= ETKİLEŞİMLİ BİLİMSEL MODÜLLER — TAM KOYU OPTİK CİHAZ SİSTEMİ =================
+   41 konunun tüm etkileşimli araçlarını (#mod) yüksek kontrastlı, altın kenarlıklı,
+   arkada hafif bulanık konu dioramalı müze gözlem pencerelerine dönüştürür. */
 
 #mod .fig:not(.rum-fig) {
   position: relative;
   border-radius: 18px !important;
-  border: 1px solid rgba(224, 178, 98, 0.28) !important;
-  background: radial-gradient(ellipse 85% 78% at 50% 48%, #131722 0%, #07080D 82%) !important;
+  border: 1px solid rgba(224, 178, 98, 0.30) !important;
+  background: radial-gradient(ellipse 85% 78% at 50% 48%, #121724 0%, #07080D 84%) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 36px rgba(0, 0, 0, 0.65),
-    0 18px 44px -16px rgba(0, 0, 0, 0.78) !important;
+    inset 0 0 38px rgba(0, 0, 0, 0.68),
+    0 18px 46px -16px rgba(0, 0, 0, 0.80) !important;
   overflow: hidden !important;
   isolation: isolate;
+}
+
+/* Özel enjekte edilmiş görselleştirme sahneleri (ciftler, giris, meydan-okuma vb.) */
+.mod-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 28vw, 290px);
+  margin: 0 0 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(224, 178, 98, 0.30);
+  background: radial-gradient(ellipse 85% 78% at 50% 48%, #121724 0%, #07080D 84%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 44px -16px rgba(0,0,0,0.8);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mod-stage-wrap.is-compact {
+  height: clamp(110px, 14vw, 136px);
+  margin-top: 12px;
 }
 
 /* İnce bulanık diorama alt katmanı */
@@ -2417,7 +2541,7 @@ h1, h2, h3 {
   height: 112%;
   object-fit: cover;
   opacity: 0.16;
-  filter: blur(8px) saturate(1.05);
+  filter: blur(8px) saturate(1.06);
   pointer-events: none;
   z-index: 0;
 }
@@ -2433,7 +2557,7 @@ h1, h2, h3 {
   position: absolute;
   width: 12px;
   height: 12px;
-  border-color: rgba(224, 178, 98, 0.42);
+  border-color: rgba(224, 178, 98, 0.44);
   border-style: solid;
   border-width: 0;
 }
@@ -2442,7 +2566,6 @@ h1, h2, h3 {
 .mod-inst-reticle i:nth-child(3) { bottom: 9px; left: 9px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 3px; }
 .mod-inst-reticle i:nth-child(4) { bottom: 9px; right: 9px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 3px; }
 
-/* Hafif karanlık vinyet — ön plan çizimleri her zaman jilet gibi okunur */
 .mod-inst-vig {
   position: absolute;
   inset: 0;
@@ -2474,36 +2597,42 @@ h1, h2, h3 {
   pointer-events: none !important;
 }
 
-/* Koyu enstrüman içi SVG yazıları: temiz okunabilirlik, çamurlu siyah hale yok */
+/* Koyu enstrüman içi SVG yazıları */
 #mod .fig svg text {
   paint-order: stroke fill;
   stroke: rgba(6, 8, 13, 0.86) !important;
   stroke-width: 2.2px !important;
   stroke-linejoin: round !important;
 }
-#mod .fig svg text.no-stroke {
-  stroke: none !important;
-}
+#mod .fig svg text.no-stroke { stroke: none !important; }
 
-/* #mod kontrolleri ve bilgi kartları için rafine cilalama */
-#mod .ctrl {
-  margin-top: 16px;
-}
-#mod .read {
-  margin-top: 14px;
-  gap: 10px;
-}
-#mod .read > div {
-  border-radius: 12px !important;
-  border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--panel) 88%, transparent) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
+/* Kontroller & Bilgi Kartları */
+#mod .ctrl { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+#mod .ctrl > label { flex: 1 1 240px; min-width: min(240px, 100%); max-width: 100%; }
+#mod .ctrl input[type=range] { width: 100%; box-sizing: border-box; }
+#mod .ctrl .seg { max-width: 100%; flex-wrap: wrap; }
+#mod .read { margin-top: 14px; gap: 10px; }
+#mod .read > div,
 #mod .card {
   border-radius: 14px !important;
+  border: 1px solid var(--line) !important;
+  background: color-mix(in srgb, var(--panel) 90%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+#mod .seg button,
+#mod .ib,
+#mod .olcu button {
+  border-radius: 11px !important;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s ease;
+}
+#mod .seg button[aria-pressed=true],
+#mod .ib[aria-pressed=true],
+#mod .olcu button[aria-expanded=true] {
+  border-color: color-mix(in srgb, var(--gold) 68%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent);
 }
 
-/* Embriyo özel cam optik sahnesi */
+/* Embriyo 5-plakalı cam optik sahne */
 .mod-emb-wrap {
   position: relative;
   border-radius: 18px !important;
@@ -2516,7 +2645,7 @@ h1, h2, h3 {
   height: 100%;
   object-fit: cover;
   z-index: 1;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 }
 
 /* Kevser kart düğmeleri yüksek kontrast */
@@ -2529,11 +2658,42 @@ h1, h2, h3 {
 }
 #mod .kv-c:hover,
 #mod .kv-c[aria-expanded=true] {
-  border-color: color-mix(in srgb, var(--gold) 58%, transparent) !important;
-  background: color-mix(in srgb, var(--gold) 10%, var(--panel)) !important;
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent) !important;
+  background: color-mix(in srgb, var(--gold) 12%, var(--panel)) !important;
 }
 
-/* Rûm tarihsel haritası — kör edici beyaz kutu yerine antik lacivert deniz & sıcak bronz-parşömen harita */
+/* Hiyeroglif (Rosetta Taşı & Papirüs) müze estetiği */
+#mod #hyVis {
+  border-radius: 16px !important;
+  border: 1px solid rgba(224, 178, 98, 0.28) !important;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #171512 0%, #090a0e 86%) !important;
+  overflow: hidden !important;
+}
+#mod #hyTl {
+  border-radius: 14px !important;
+  border: 1px solid var(--line) !important;
+  padding: 10px 12px !important;
+  background: color-mix(in srgb, var(--panel) 88%, transparent) !important;
+}
+
+/* Karbon testi bar grafiği (Korunmuşluk) */
+#mod .bars {
+  border-radius: 16px !important;
+  border: 1px solid var(--line) !important;
+  background: color-mix(in srgb, var(--panel) 90%, transparent) !important;
+  padding: 14px !important;
+}
+
+/* Çiftler temiz altın sembol ikonları */
+.mod-pair-emblem {
+  width: 34px;
+  height: 34px;
+  display: block;
+  margin: 0 auto 4px;
+  color: var(--gold);
+}
+
+/* Rûm tarihsel haritası — antik lacivert deniz & sıcak bronz-parşömen harita */
 .rs-map {
   border-radius: 16px !important;
   overflow: hidden !important;
@@ -2552,9 +2712,14 @@ h1, h2, h3 {
   color: var(--ink) !important;
 }
 
-/* Mobil ve dar ekran */
+/* Firavun & İrem & Sayısal müze kart cilası */
+#mod .tl li {
+  border-left-color: color-mix(in srgb, var(--gold) 52%, var(--line)) !important;
+}
+
 @media (max-width: 640px) {
-  #mod .fig:not(.rum-fig) {
+  #mod .fig:not(.rum-fig),
+  .mod-stage-wrap {
     border-radius: 14px !important;
   }
 }
