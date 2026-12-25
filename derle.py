@@ -371,6 +371,15 @@ def patch_app(lang):
     if "if(!gor()){" not in s:
         raise RuntimeError(f"if(!gor()){{ bulunamadı ({lang})")
     s = s.replace("if(!gor()){", "if(!gor()||!cv.width||!cv.height){")
+    # Geçiş animasyonu sürelerini yarı yarıya kısalt (tüm alt sayfalar ve modüller)
+    s = degis(s, "(t-t0)/1100", "(t-t0)/480")
+    s = s.replace("(now-t0)/1300", "(now-t0)/580")
+    s = s.replace("*(rm?1:0.12)", "*(rm?1:0.26)")
+    s = s.replace("*(rm?1:.06)", "*(rm?1:.16)")
+    s = s.replace("vis[i]=lerp(vis[i],i===sel?1:0,.12)", "vis[i]=lerp(vis[i],i===sel?1:0,.26)")
+    s = s.replace("act[i]=lerp(act[i],i===sel?1:0,.14)", "act[i]=lerp(act[i],i===sel?1:0,.28)")
+    s = s.replace("cur=lerp(cur,ST[lvl][2],.1)", "cur=lerp(cur,ST[lvl][2],.24)")
+    s = s.replace("Math.min(k,4)*70+'ms'", "Math.min(k,4)*30+'ms'")
     s = s.replace("style=\"font:500 15px Figtree,sans-serif", "style=\"font:500 15px 'Instrument Sans',sans-serif")
     s = s.replace("style=\"font:600 16px Figtree,sans-serif", "style=\"font:600 16px 'Instrument Sans',sans-serif")
     s = s.replace("document.fonts.load('italic 400 30px Figtree')", "document.fonts.load('400 30px \"Instrument Sans\"')")
@@ -454,12 +463,16 @@ def main():
     tcss_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.css"))
     ortak_diorama_css = oku(os.path.join(TAS_ROOT, "ortak-diorama.css"))
     ortak_moduller_css = oku(os.path.join(TAS_ROOT, "ortak-moduller.css"))
+    kat8_madalyon_css = oku(os.path.join(TAS_ROOT, "kat8-madalyon.css"))
 
     ortak_js_tr = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
     tjs_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.js"))
     km_steps_data_js = oku(os.path.join(TAS_ROOT, "km_steps_data.js"))
+    sahne_kutsal_js = oku(os.path.join(TAS_ROOT, "sahne-kutsal.js"))
+    sahne_tarih_js = oku(os.path.join(TAS_ROOT, "sahne-tarih.js"))
     ortak_diorama_js = oku(os.path.join(TAS_ROOT, "ortak-diorama.js"))
     ortak_moduller_js = oku(os.path.join(TAS_ROOT, "ortak-moduller.js"))
+    kat8_madalyon_js = oku(os.path.join(TAS_ROOT, "kat8-madalyon.js"))
 
     en_ortak_pairs = parse_ingilizce_pairs()
     ortak_js_en = apply_pairs(ortak_js_tr, en_ortak_pairs, "ORTAK_EN")
@@ -484,11 +497,15 @@ def main():
             f"{kresim_bootstrap}\n"
             f"const ANLATIM={anl_raw};\n"
             f"const TEMELBASTA=true;\n"
+            f"{{const _ic=document.querySelector('link[rel=\"icon\"]');if(_ic)_ic.href=_ic.href;}}\n"
             f"{ojs}\n"
             f"{tjs}\n"
             f"{km_steps_data_js}\n"
+            f"{sahne_kutsal_js}\n"
+            f"{sahne_tarih_js}\n"
             f"{ortak_diorama_js}\n"
             f"{ortak_moduller_js}\n"
+            f"{kat8_madalyon_js}\n"
             f"hashGel();route();"
         )
         final_js = degis(app_js, "hashGel();route();", inject)
@@ -501,6 +518,7 @@ def main():
             tcss,
             ortak_diorama_css,
             ortak_moduller_css,
+            kat8_madalyon_css,
         ])
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.js"), final_js)
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.css"), final_css)

@@ -7,18 +7,20 @@ body {
   overflow-x: clip;
 }
 :root {
-  --r-xl: 24px;
+  --r-xl: 22px;
   --r-lg: 16px;
   --r-md: 12px;
-  --r-sm: 9px;
+  --r-sm: 8px;
   --r-pill: 999px;
-  --ease-on: cubic-bezier(0.22, 1, 0.36, 1);
-  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.065), 0 8px 28px -10px rgba(0, 0, 0, 0.62);
-  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 40px -12px rgba(0, 0, 0, 0.78), 0 0 28px -14px color-mix(in srgb, var(--gold) 30%, transparent);
+  --ease-on: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px -14px rgba(0, 0, 0, 0.68);
+  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px -16px rgba(0, 0, 0, 0.82);
 }
 :root[data-palet=parsomen] {
-  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 8px 24px -12px rgba(24, 20, 14, 0.12);
-  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 32px -14px rgba(24, 20, 14, 0.2), 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
+  --sh-card: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 22px -14px rgba(25, 22, 19, 0.14);
+  --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 28px -14px rgba(25, 22, 19, 0.22);
 }
 
 /* 1. Sabit balkabağı turuncusu sızıntılarını var(--gold) ile temizle */
@@ -95,19 +97,24 @@ body {
   box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--gold) 40%, transparent), 0 0 0 1px var(--line) !important;
 }
 
-/* 2. Eşmerkezli köşe yuvarlaklığı & Specular Rim-Light (MODS & Kartlar) */
+/* 2. Eşmerkezli köşe yuvarlaklığı & Tok Mat Specular Rim-Light (MODS & Kartlar) */
 .fig {
   border-radius: var(--r-lg) !important;
   border: 1px solid var(--line) !important;
-  background: var(--panel) !important;
+  background: #0B0D12 !important;
   box-shadow: var(--sh-card) !important;
   overflow: hidden;
 }
 .card, .olcuDetay.card, .cmp {
   border-radius: var(--r-lg) !important;
   border: 1px solid var(--line) !important;
-  background: var(--panel) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 34%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
   box-shadow: var(--sh-card) !important;
+}
+:root[data-palet=parsomen] .card,
+:root[data-palet=parsomen] .olcuDetay.card,
+:root[data-palet=parsomen] .cmp {
+  background: #FBF8F1 !important;
 }
 .card .pq, .olcuDetay .pq, .an-a, .read > div, .note, .vnote {
   border-radius: var(--r-md) !important;
@@ -116,8 +123,11 @@ body {
   border-radius: var(--r-md) !important;
   border: 1px solid var(--line) !important;
   border-left: 3px solid var(--gold) !important;
-  background: var(--panel) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 28%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
   box-shadow: var(--sh-card) !important;
+}
+:root[data-palet=parsomen] .pq {
+  background: #FBF8F1 !important;
 }
 .ctrl {
   gap: 10px 14px;
@@ -138,7 +148,7 @@ body {
   background: transparent;
   color: var(--soft);
   font-weight: 600;
-  transition: background 0.2s var(--ease-on), color 0.2s var(--ease-on);
+  transition: background 0.12s var(--ease-on), color 0.12s var(--ease-on);
 }
 .seg button[aria-pressed=true] {
   background: var(--gold) !important;
@@ -216,7 +226,7 @@ input[type=range]::-moz-range-thumb {
   justify-content: flex-end;
   gap: 4px;
   text-align: left;
-  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on), transform 0.2s var(--ease-on);
+  transition: border-color 0.12s var(--ease-on), background 0.12s var(--ease-on), transform 0.12s var(--ease-on);
 }
 .steps button b {
   font-size: 0.9rem !important;
@@ -383,6 +393,89 @@ h4 {
   border: 1px solid var(--line) !important;
   box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.85) !important;
 }
+/* Snappy #app entry & tüm alt sayfa/bölüm geçiş süreleri yarı yarıya kısaltıldı */
+#app.enter {
+  animation: pgFast 0.12s cubic-bezier(0.23, 1, 0.32, 1) both !important;
+}
+.dz-k.on {
+  animation-duration: 0.22s !important;
+}
+.hud-v.fl {
+  animation-duration: 0.30s !important;
+}
+.d-step .adim-kart {
+  transition-duration: 0.25s !important;
+}
+.rv {
+  transition-duration: 0.20s !important;
+}
+details[open] > :not(summary) {
+  animation-duration: 0.16s !important;
+}
+.sart-i {
+  transition-duration: 0.22s !important;
+}
+.rs-cn path {
+  transition-duration: 0.38s !important;
+}
+.rs-hud, .rs-sz, .rs-cells li, .rs-btag, .rs-idd, .rs-idd li, .rs-idd i, .rs-k {
+  transition-duration: 0.26s !important;
+}
+.mo-r {
+  transition-duration: 0.26s !important;
+}
+.mo-blk.on .mo-r {
+  transition-delay: calc(var(--i, 0) * 75ms) !important;
+}
+.mo-bar i {
+  transition-duration: 0.50s !important;
+  transition-delay: calc(var(--i, 0) * 140ms + 120ms) !important;
+}
+@keyframes pgFast {
+  from { opacity: 0.92; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.d-step .adim-kart, .rs-hud {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.dz-k, .dz-k p, .dz-k h3 {
+  color: var(--ink) !important;
+}
+.dz-k > .kq, .dz-k .ref, .dz-o {
+  color: var(--soft) !important;
+}
+.dz-tus button {
+  color: var(--ink) !important;
+}
+.dz-tus .dz-i {
+  color: var(--onacc) !important;
+}
+/* Zaman aralığı (.zm) ve demir sıcaklık faz göstergesi animasyonları */
+.zm-c i {
+  transition: transform 0.42s var(--ease-out), opacity 0.28s var(--ease-out);
+}
+.zm.is-revealed .zm-b b {
+  color: var(--gold);
+}
+.dan-meter {
+  margin-top: 12px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+.dan-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), #D97A3E);
+  border-radius: 999px;
+  transition: width 0.48s var(--ease-out);
+}
+.dan > div.is-seen .dan-meter i {
+  width: var(--fill, 100%);
+}
 #tema {
   display: grid !important;
   place-items: center;
@@ -390,16 +483,16 @@ h4 {
   height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--panel2) 70%, transparent);
+  background: var(--panel2);
   color: var(--ink);
   cursor: pointer;
   flex: none;
   padding: 0;
-  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
 }
 #tema:hover {
   border-color: color-mix(in srgb, var(--gold) 50%, transparent);
-  background: var(--panel2);
+  background: color-mix(in srgb, var(--panel2) 85%, var(--ink));
 }
 #tema svg { width: 17px; height: 17px; }
 #sesG {
@@ -409,12 +502,12 @@ h4 {
   height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--panel2) 70%, transparent) !important;
+  background: var(--panel2) !important;
   color: var(--ink);
   cursor: pointer;
   flex: none;
   padding: 0;
-  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
 }
 #sesG:hover {
   border-color: color-mix(in srgb, var(--gold) 50%, transparent);

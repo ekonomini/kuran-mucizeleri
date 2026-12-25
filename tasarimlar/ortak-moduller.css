@@ -1,77 +1,55 @@
-/* ================= ETKİLEŞİMLİ BİLİMSEL MODÜLLER — TAM KOYU OPTİK CİHAZ SİSTEMİ =================
-   41 konunun tüm etkileşimli araçlarını (#mod) yüksek kontrastlı, altın kenarlıklı,
-   arkada hafif bulanık konu dioramalı müze gözlem pencerelerine dönüştürür. */
+/* ================= ETKİLEŞİMLİ BİLİMSEL MODÜLLER — MAT KOYU OPTİK CİHAZ SİSTEMİ (V5) =================
+   41 konunun tüm etkileşimli araçlarını (#mod) sahte nişangâhsız, yüksek kontrastlı,
+   koyu obsidyen müze gözlem pencerelerine ve mat kart yüzeylerine alır. */
 
 #mod .fig:not(.rum-fig) {
   position: relative;
-  border-radius: 18px !important;
-  border: 1px solid rgba(224, 178, 98, 0.30) !important;
-  background: radial-gradient(ellipse 85% 78% at 50% 48%, #121724 0%, #07080D 84%) !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(229, 182, 100, 0.28) !important;
+  background: radial-gradient(ellipse 86% 78% at 50% 48%, #12151E 0%, #090B10 86%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 38px rgba(0, 0, 0, 0.68),
-    0 18px 46px -16px rgba(0, 0, 0, 0.80) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 34px rgba(0, 0, 0, 0.62),
+    0 14px 36px -16px rgba(0, 0, 0, 0.80) !important;
   overflow: hidden !important;
   isolation: isolate;
 }
 
-/* Özel enjekte edilmiş görselleştirme sahneleri (ciftler, giris, meydan-okuma vb.) */
 .mod-stage-wrap {
   position: relative;
   width: 100%;
-  height: clamp(210px, 28vw, 290px);
+  height: clamp(200px, 26vw, 270px);
   margin: 0 0 14px;
-  border-radius: 18px;
-  border: 1px solid rgba(224, 178, 98, 0.30);
-  background: radial-gradient(ellipse 85% 78% at 50% 48%, #121724 0%, #07080D 84%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 18px 44px -16px rgba(0,0,0,0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(229, 182, 100, 0.28);
+  background: radial-gradient(ellipse 86% 78% at 50% 48%, #12151E 0%, #090B10 86%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px -16px rgba(0, 0, 0, 0.8);
   overflow: hidden;
   isolation: isolate;
 }
 .mod-stage-wrap.is-compact {
-  height: clamp(110px, 14vw, 136px);
-  margin-top: 12px;
+  height: clamp(118px, 15vw, 152px);
+  margin: 0 0 14px;
 }
 
-/* İnce bulanık diorama alt katmanı */
 .mod-inst-bg {
   position: absolute;
   inset: -6%;
   width: 112%;
   height: 112%;
   object-fit: cover;
-  opacity: 0.16;
-  filter: blur(8px) saturate(1.06);
+  opacity: 0.14;
+  filter: blur(8px) saturate(1.0);
   pointer-events: none;
   z-index: 0;
 }
-
-/* 4 köşede zarif bilimsel optik nişangâh işaretleri */
-.mod-inst-reticle {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-.mod-inst-reticle i {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-color: rgba(224, 178, 98, 0.44);
-  border-style: solid;
-  border-width: 0;
-}
-.mod-inst-reticle i:nth-child(1) { top: 9px; left: 9px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 3px; }
-.mod-inst-reticle i:nth-child(2) { top: 9px; right: 9px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 3px; }
-.mod-inst-reticle i:nth-child(3) { bottom: 9px; left: 9px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 3px; }
-.mod-inst-reticle i:nth-child(4) { bottom: 9px; right: 9px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 3px; }
 
 .mod-inst-vig {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse 92% 86% at 50% 50%, transparent 45%, rgba(5, 6, 10, 0.62) 100%);
+  background: radial-gradient(ellipse 92% 86% at 50% 50%, transparent 46%, rgba(6, 7, 11, 0.60) 100%);
 }
 
 #mod .fig canvas,
@@ -90,23 +68,27 @@
   display: block;
 }
 
-/* Özel yüksek çözünürlüklü yenileme aktifken eski basit kanvas/svg gizlenir */
-#mod .fig.is-hq > canvas:not(.mod-hq-cv),
+#mod .fig.is-hq > canvas:not(.mod-hq-cv) {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 #mod .fig.is-hq > svg:not(.mod-hq-svg) {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-/* Koyu enstrüman içi SVG yazıları */
 #mod .fig svg text {
   paint-order: stroke fill;
-  stroke: rgba(6, 8, 13, 0.86) !important;
+  stroke: rgba(7, 9, 14, 0.88) !important;
   stroke-width: 2.2px !important;
   stroke-linejoin: round !important;
 }
 #mod .fig svg text.no-stroke { stroke: none !important; }
 
-/* Kontroller & Bilgi Kartları */
+/* Kontroller & Mat Tok Kart Yüzeyleri */
 #mod .ctrl { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 #mod .ctrl > label { flex: 1 1 240px; min-width: min(240px, 100%); max-width: 100%; }
 #mod .ctrl input[type=range] { width: 100%; box-sizing: border-box; }
@@ -116,26 +98,32 @@
 #mod .card {
   border-radius: 14px !important;
   border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--panel) 90%, transparent) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 34%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+:root[data-palet=parsomen] #mod .read > div,
+:root[data-palet=parsomen] #mod .card {
+  background: #FBF8F1 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
 #mod .seg button,
 #mod .ib,
 #mod .olcu button {
-  border-radius: 11px !important;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s ease;
+  border-radius: 10px !important;
+  transition: border-color 0.12s cubic-bezier(0.23, 1, 0.32, 1), background 0.12s cubic-bezier(0.23, 1, 0.32, 1), color 0.12s cubic-bezier(0.23, 1, 0.32, 1);
 }
 #mod .seg button[aria-pressed=true],
 #mod .ib[aria-pressed=true],
 #mod .olcu button[aria-expanded=true] {
   border-color: color-mix(in srgb, var(--gold) 68%, transparent) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 26%, transparent);
 }
 
-/* Embriyo 5-plakalı cam optik sahne */
+/* Embriyo 5-plakalı koyu optik sahne */
 .mod-emb-wrap {
   position: relative;
-  border-radius: 18px !important;
+  border-radius: 16px !important;
   overflow: hidden;
 }
 .mod-emb-img {
@@ -145,43 +133,194 @@
   height: 100%;
   object-fit: cover;
   z-index: 1;
-  transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  transition: opacity 0.20s cubic-bezier(0.23, 1, 0.32, 1), transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Kevser kart düğmeleri yüksek kontrast */
-#mod .kv-c {
+/* Kevser & Tebbet mat yüksek kontrast ve geniş hikâye sahneleri */
+#mod .fig.mod-kevser-fig {
+  height: clamp(248px, 31vw, 315px) !important;
+}
+.mod-stage-wrap.mod-tebbet-stage {
+  height: clamp(248px, 31vw, 315px) !important;
+}
+.mod-stage-wrap.mod-firavun-stage {
+  height: clamp(224px, 28vw, 276px) !important;
+}
+.mod-stage-wrap.mod-irem-stage {
+  height: clamp(232px, 29vw, 284px) !important;
+}
+
+#mod .kv-c,
+#mod #kvb {
   border-radius: 12px !important;
   border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--panel) 92%, transparent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 32%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
   color: var(--ink) !important;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.14s cubic-bezier(0.23, 1, 0.32, 1), background 0.14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-palet=parsomen] #mod .kv-c,
+:root[data-palet=parsomen] #mod #kvb {
+  background: #FBF8F1 !important;
 }
 #mod .kv-c:hover,
-#mod .kv-c[aria-expanded=true] {
+#mod .kv-c[aria-expanded=true],
+#mod #kvb:hover,
+#mod #kvb[aria-expanded=true] {
   border-color: color-mix(in srgb, var(--gold) 60%, transparent) !important;
   background: color-mix(in srgb, var(--gold) 12%, var(--panel)) !important;
 }
+#mod .kv-c[data-km-focus="true"],
+#mod #kvb[data-km-focus="true"] {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 36%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+#mod .irem-chip {
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.14s cubic-bezier(0.23, 1, 0.32, 1), background 0.14s cubic-bezier(0.23, 1, 0.32, 1), color 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#mod .irem-chip:hover,
+#mod .irem-chip[aria-pressed="true"] {
+  border-style: solid !important;
+  border-color: color-mix(in srgb, var(--gold) 72%, transparent) !important;
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel)) !important;
+  color: var(--ink) !important;
+}
+#mod .irem-chip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
 /* Hiyeroglif (Rosetta Taşı & Papirüs) müze estetiği */
-#mod #hyVis {
-  border-radius: 16px !important;
-  border: 1px solid rgba(224, 178, 98, 0.28) !important;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, #171512 0%, #090a0e 86%) !important;
+.hy-vis-host {
+  position: relative;
+  border-radius: 14px !important;
+  border: 1px solid rgba(229, 182, 100, 0.28) !important;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #171512 0%, #090B10 86%) !important;
   overflow: hidden !important;
+  aspect-ratio: 1 / 1;
+  max-height: 240px;
+  width: 100%;
+}
+.hy-vis-host > #hyVis {
+  position: relative;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+.hy-vis-host > #hyVis > svg {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.hy-vis-host > .mod-hq-cv {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 3 !important;
+  pointer-events: auto !important;
+}
+.hy-res-stage {
+  position: relative;
+  width: 100%;
+  height: 82px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(229, 182, 100, 0.28);
+  background: radial-gradient(ellipse 90% 85% at 50% 50%, #161512 0%, #090B10 90%);
+  overflow: hidden;
+}
+.hy-res-stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 #mod #hyTl {
   border-radius: 14px !important;
   border: 1px solid var(--line) !important;
-  padding: 10px 12px !important;
-  background: color-mix(in srgb, var(--panel) 88%, transparent) !important;
+  padding: 12px 14px !important;
+  height: 132px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 28%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
+}
+:root[data-palet=parsomen] #mod #hyTl {
+  background: #FBF8F1 !important;
+}
+/* MÖ 305 civarı ve MÖ 196 etiket çakışmasını engelle */
+@media (min-width: 621px) {
+  #mod #hyTl .yl:nth-of-type(1) { top: 86px !important; }
+  #mod #hyTl .yl:nth-of-type(2) { top: 106px !important; }
+  #mod #hyTl .yl { font-size: 11px !important; }
+}
+.hy-res-bar {
+  height: 3px;
+  border-radius: 999px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+.hy-res-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Karbon testi bar grafiği (Korunmuşluk) */
 #mod .bars {
-  border-radius: 16px !important;
+  border-radius: 14px !important;
   border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--panel) 90%, transparent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 26%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C)) !important;
   padding: 14px !important;
+}
+:root[data-palet=parsomen] #mod .bars {
+  background: #FBF8F1 !important;
+}
+#mod .bar .rng {
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.12s ease;
+}
+
+/* Örümcek ağı yapısal bütünlük göstergesi */
+.or-integrity {
+  flex: 1 1 200px;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 28%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
+}
+:root[data-palet=parsomen] .or-integrity {
+  background: #FBF8F1;
+}
+.or-integrity-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--soft);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.or-integrity-head strong {
+  color: var(--gold);
+}
+.or-integrity-track {
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  overflow: hidden;
+}
+.or-integrity-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C76D4A, var(--gold));
+  transition: width 0.12s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Çiftler temiz altın sembol ikonları */
@@ -193,28 +332,119 @@
   color: var(--gold);
 }
 
-/* Rûm tarihsel haritası — antik lacivert deniz & sıcak bronz-parşömen harita */
+/* Rûm tarihsel haritası ve -430 m Lut Gölü topoğrafik kesit sahnesi — doğrudan koyu antik kartografik renkler */
+.rum-topo-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(174px, 22vw, 214px);
+  margin: 0 0 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(229, 182, 100, 0.28);
+  background: radial-gradient(ellipse 88% 82% at 50% 48%, #121620 0%, #090B10 88%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px -16px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  isolation: isolate;
+}
+.rum-topo-stage > canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+@media (max-width: 580px) {
+  .rum-topo-stage {
+    height: 246px;
+  }
+}
+#mod .rs {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+#mod.modwrap .rs {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 182, 100, 0.26);
+}
+#mod.modwrap .rs.dz {
+  --h: clamp(460px, 64svh, 620px);
+}
+#mod.modwrap .rs.dz .rs-rl .b,
+#mod.modwrap .rs.dz .rs-c:not(.pu) .b {
+  display: none;
+}
+@media (max-width: 899px) {
+  #mod.modwrap .rs.dz .rs-map { height: calc(var(--h) * 0.36); }
+  #mod.modwrap .rs.dz .rs-hud { min-height: 70px; }
+  #mod.modwrap .rs.dz .dz-alan { height: calc(var(--h) * 0.52); min-height: 0; }
+  #mod.modwrap .dz-yazi {
+    overflow: auto;
+    align-content: start;
+    padding-bottom: 22px;
+  }
+}
 .rs-map {
   border-radius: 16px !important;
   overflow: hidden !important;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, #16293d 0%, #0b1521 100%) !important;
-  border: 1px solid rgba(224, 178, 98, 0.28) !important;
+  background: #0C1826 !important;
+  border: 1px solid rgba(229, 182, 100, 0.28) !important;
 }
-.rs-map svg {
-  filter: sepia(0.22) contrast(1.06) brightness(0.92);
+#rsv .rs-sea { fill: #0C1826 !important; }
+#rsv .rs-land { fill: #1D222B !important; stroke: rgba(244, 241, 234, 0.14) !important; stroke-width: 0.8px !important; }
+#rsv .rs-bor { stroke: rgba(244, 241, 234, 0.16) !important; }
+#rsv .rs-cn[data-s="r"] .rr,
+#rsv .rr { fill: rgba(76, 134, 198, 0.28) !important; }
+#rsv .rs-cn[data-s="p"] .rp,
+#rsv .rp { fill: rgba(216, 142, 78, 0.30) !important; }
+#rsv .rs-hb { fill: rgba(216, 142, 78, 0.12) !important; }
+#rsv .rs-hl { stroke: rgba(229, 182, 100, 0.22) !important; }
+#rsv .rs-mr { fill: #7BB4F0 !important; }
+#rsv .rs-mp { fill: #E39A5E !important; }
+#rsv .rs-ar.r { stroke: #7BB4F0 !important; transition: opacity 0.18s ease, stroke-dashoffset 0.32s cubic-bezier(0.23, 1, 0.32, 1); }
+#rsv .rs-ar.p { stroke: #E39A5E !important; transition: opacity 0.18s ease, stroke-dashoffset 0.32s cubic-bezier(0.23, 1, 0.32, 1); }
+#rsv .rs-rl text,
+#rsv .rs-c text.a {
+  fill: #F4EFE6 !important;
+  paint-order: stroke fill;
+  stroke: rgba(7, 9, 14, 0.88) !important;
+  stroke-width: 2.5px !important;
+  stroke-linejoin: round;
 }
-:root[data-palet=gece] .rs-map svg {
-  filter: invert(0.88) hue-rotate(188deg) saturate(0.78) contrast(1.06) brightness(0.92);
+#rsv .rs-c text.b {
+  fill: #C8C2B6 !important;
+  paint-order: stroke fill;
+  stroke: rgba(7, 9, 14, 0.88) !important;
+  stroke-width: 2px !important;
+  stroke-linejoin: round;
 }
+#rsv .rs-c .dot { fill: #E5B664 !important; }
+#rsv .rs-c .ring { stroke: #E5B664 !important; fill: none !important; transition: r 0.15s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s ease; }
 .rs-map .rs-hud,
 .rs-hud {
-  background: color-mix(in srgb, var(--panel) 94%, transparent) !important;
+  background: color-mix(in srgb, var(--panel) 96%, #07080C) !important;
   color: var(--ink) !important;
+  border-top: 1px solid var(--line) !important;
+}
+:root[data-palet=parsomen] .rs-hud {
+  background: #FBF8F1 !important;
+}
+#rsY {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.03em !important;
 }
 
 /* Firavun & İrem & Sayısal müze kart cilası */
 #mod .tl li {
-  border-left-color: color-mix(in srgb, var(--gold) 52%, var(--line)) !important;
+  border-left-color: color-mix(in srgb, var(--gold) 50%, var(--line)) !important;
+}
+#mod .tl li button[aria-pressed=true] {
+  border-color: color-mix(in srgb, var(--gold) 56%, transparent) !important;
+  background: color-mix(in srgb, var(--gold) 10%, var(--panel)) !important;
+}
+#mod #sd, #mod #si, #mod #iad, #mod #ikd, #mod #tbp {
+  transition: opacity 0.14s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (max-width: 640px) {

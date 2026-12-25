@@ -71,7 +71,7 @@
   z-index: 1;
   transform-origin: center center;
   will-change: transform, opacity;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.24s ease;
 }
 
 /* Hafif sinematik kenar vinyeti ve üst/alt kontrast koruması */
@@ -110,7 +110,7 @@
   background: #0c0e14;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
   opacity: 0.62;
 }
 .dio-thumb:hover {
@@ -121,9 +121,10 @@
 .dio-thumb.is-on {
   opacity: 1;
   border-color: #E5B664;
-  box-shadow: 0 0 0 2px rgba(229, 182, 100, 0.22), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 0 0 1px rgba(229, 182, 100, 0.35), 0 6px 14px -4px rgba(0, 0, 0, 0.72);
 }
-.dio-thumb img {
+.dio-thumb img,
+.dio-thumb canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -149,23 +150,7 @@
   color: #140f04;
 }
 .dio-thumb.is-sacred {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 50%, rgba(224, 178, 98, 0.18), #0d0e13 78%);
-}
-.dio-thumb.is-sacred .dio-thumb-n {
-  position: static;
-  background: none;
-  font-size: 12px;
-  line-height: 1;
-  color: #E5B664;
-}
-.dio-thumb.is-sacred.is-on {
-  background: radial-gradient(circle at 50% 50%, rgba(229, 182, 100, 0.34), #18130a 78%);
-}
-.dio-thumb.is-sacred.is-on .dio-thumb-n {
-  background: none;
-  color: #FFF3D4;
+  background: #0b0d13;
 }
 @media (max-width: 640px) {
   .dio-strip {
@@ -186,7 +171,7 @@
 }
 .dio-gl {
   opacity: 1;
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* === Dini Hassasiyet: Temsili Fotoğrafsız Kutsal Geometrik Işık Sahnesi === */
@@ -209,26 +194,25 @@
   animation: dioGirihSpin 90s linear infinite;
 }
 .dio-sacred-emblem {
-  position: relative;
+  position: absolute;
+  top: 46px;
+  right: 16px;
   z-index: 2;
-  text-align: center;
-  padding: 20px 28px;
+  text-align: right;
+  padding: 0;
+  opacity: 0.32;
+  pointer-events: none;
 }
 .dio-sacred-emblem .dio-ar {
   display: block;
   font-family: 'Amiri Quran', Georgia, serif;
-  font-size: clamp(2.8rem, 6.2vw, 4.8rem);
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.25;
   color: #F4E7CE;
-  text-shadow: 0 0 38px rgba(224, 178, 98, 0.45), 0 4px 20px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 .dio-sacred-emblem small {
-  display: block;
-  margin-top: 4px;
-  font: 500 0.76rem/1.4 var(--yz, sans-serif);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(224, 178, 98, 0.82);
+  display: none;
 }
 @keyframes dioGirihSpin {
   from { transform: rotate(0deg); }
@@ -252,17 +236,16 @@
 }
 .dio-leader {
   fill: none;
-  stroke: rgba(224, 178, 98, 0.82);
-  stroke-width: 1.35;
+  stroke: rgba(229, 182, 100, 0.78);
+  stroke-width: 1.15;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9));
-  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transition: stroke-dashoffset 0.24s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s ease;
 }
 .dio-leader-halo {
   fill: none;
-  stroke: rgba(5, 6, 10, 0.78);
-  stroke-width: 3.4;
+  stroke: rgba(6, 8, 12, 0.72);
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -272,65 +255,50 @@
   left: 0;
   top: 0;
   will-change: transform, opacity;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .dio-pin.is-out {
   opacity: 0;
 }
 .dio-dot {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: #F4C97A;
-  border: 1.5px solid #090B10;
-  box-shadow: 0 0 0 3px rgba(224, 178, 98, 0.28), 0 0 14px rgba(224, 178, 98, 0.75);
-}
-.dio-dot::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1.25px solid rgba(224, 178, 98, 0.7);
-  animation: dioPulse 2.4s ease-out infinite;
-}
-@keyframes dioPulse {
-  0% { transform: scale(0.55); opacity: 0.9; }
-  75%, 100% { transform: scale(1.9); opacity: 0; }
+  background: #E8C074;
+  border: 1.5px solid #0B0D12;
+  box-shadow: 0 0 0 2px rgba(229, 182, 100, 0.24);
 }
 
 .dio-badge {
   position: absolute;
   width: max-content;
   max-width: min(230px, 44vw);
-  padding: 7px 12px;
-  border-radius: 9px;
-  background: rgba(9, 11, 16, 0.86);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(224, 178, 98, 0.48);
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(11, 13, 18, 0.95);
+  border: 1px solid rgba(229, 182, 100, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 12px 28px -8px rgba(0, 0, 0, 0.9);
-  color: #F6F2EA;
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.9);
+  color: #F4F1EA;
   white-space: normal;
   transform: translate(-50%, -50%);
 }
 .dio-badge b {
   display: block;
-  font: 700 0.72rem/1.22 var(--yz, 'Instrument Sans', sans-serif);
-  letter-spacing: 0.085em;
+  font: 600 0.70rem/1.22 var(--yz, 'Instrument Sans', sans-serif);
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #F4D28E;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  color: #EBC983;
 }
 .dio-badge span {
   display: block;
   margin-top: 2px;
-  font: 400 0.66rem/1.28 var(--yz, 'Instrument Sans', sans-serif);
+  font: 400 0.65rem/1.28 var(--yz, 'Instrument Sans', sans-serif);
   letter-spacing: 0.01em;
-  color: rgba(242, 237, 228, 0.82);
+  color: rgba(242, 237, 228, 0.80);
 }
 
 /* Mobil ve dar sahne ayarlaması */
@@ -351,26 +319,74 @@
   }
 }
 
-/* Mobil üst çubukta marka ile menü arası nefes payı */
-@media (max-width: 520px) {
+/* Mobil üst çubukta marka ile menü arası nefes payı ve konu sayfası kategori rozeti sarılması */
+@media (max-width: 600px) {
   .ust {
-    gap: 8px !important;
-    padding: 0 10px !important;
+    gap: 10px !important;
+    padding: 0 12px !important;
   }
   .ust .ad {
-    font-size: 0.95rem !important;
+    font-size: 0.86rem !important;
+    margin-right: auto !important;
+    padding-right: 6px;
+    min-width: 0;
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ust nav {
-    gap: 10px !important;
+    gap: 9px !important;
+    flex-shrink: 0;
+  }
+  .ust nav #nM {
+    display: none !important;
   }
   .ust nav a,
   .ust nav button {
-    font-size: 0.81rem !important;
+    font-size: 0.77rem !important;
+  }
+  .ust .ust-sag {
+    gap: 5px !important;
+    flex-shrink: 0;
+  }
+  .ust .langsw a {
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 6px !important;
+    font-size: 0.70rem !important;
   }
   .ust #sesG,
   .ust #tema {
-    width: 32px !important;
-    height: 32px !important;
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .drk-u {
+    flex-wrap: wrap !important;
+    gap: 6px 12px !important;
+    padding-block: 6px 4px !important;
+    min-height: 0 !important;
+  }
+  .drk-u > a {
+    font-size: 0.88rem;
+    padding: 4px 0 !important;
+  }
+  .der-m {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px !important;
+  }
+  .der-m li:not(.on) {
+    width: 8px !important;
+    flex: 0 1 8px !important;
+  }
+  .der-m .on {
+    flex: 0 1 auto !important;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-size: 0.76rem !important;
+    line-height: 1.28;
+    padding: 4px 10px !important;
   }
 }
 
@@ -387,8 +403,11 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* Dokunmatik/eski kanvas tamamen devre dışı (yeni WebGL katmanı aktifken) */
+/* Dokunmatik/eski kanvas tamamen devre dışı (arka plan gizli RAF döngüsü de 0x0 ile tamamen durur) */
 .sahne.is-dio > #dc {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }

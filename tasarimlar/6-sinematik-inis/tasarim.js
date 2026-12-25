@@ -24,7 +24,7 @@ const KAT_GECE = [
   { ad:'Tarih ve gaybden haberler', irtifa:'ZAMAN & MUSHAF', ids:['rum','tebbet','kevser','hiyeroglif','firavun','irem'],
     r:{ bg:'#100E0C', pn:'#1A1613', p2:'#25201B', ink:'#F5F0E6', so:'#CEC5B6', fa:'#928878', ac:'#E0B262', on:'#191204', vz:'#282016' } }
 ];
-const PARSOMEN_R = { bg:'#F4EFE6', pn:'#ECE5D8', p2:'#E2D9C8', ink:'#191613', so:'#534B42', fa:'#786E62', ac:'#9E5A22', on:'#FAF6F0', vz:'#E9DEC9' };
+const PARSOMEN_R = { bg:'#F4EFE6', pn:'#FBF8F1', p2:'#ECE4D5', ink:'#191613', so:'#4E463D', fa:'#756B5F', ac:'#9A5620', on:'#FAF6F0', vz:'#E9DEC9' };
 const KAT = KAT_GECE;
 const YOL = KAT.flatMap((k, q) => k.ids.map(id => ({ k, q, s: S.sections.find(s => s.id === id) })));
 const yer = id => YOL.findIndex(y => y.s.id === id);
@@ -33,12 +33,30 @@ const azH = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kmRoot = () => window.KM_ROOT || './';
 let donus = null, aktifKat = KAT[0];
 
+const hexRgb = h => {
+  h = (h || '').replace('#', '');
+  return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+};
+const mixHex = (a, b, t) => {
+  const A = hexRgb(a), B = hexRgb(b);
+  const c = i => Math.round(A[i] + (B[i] - A[i]) * t).toString(16).padStart(2, '0');
+  return '#' + c(0) + c(1) + c(2);
+};
+const PAL_KEYS = { bg:'bg', panel:'pn', panel2:'p2', ink:'ink', soft:'so', faint:'fa', gold:'ac', green:'ac', sea:'ac', onacc:'on', vz:'vz' };
+const applyPalObj = r => {
+  const d = document.documentElement;
+  for (const a in PAL_KEYS) d.style.setProperty('--' + a, r[PAL_KEYS[a]]);
+};
 const boya = k => {
   aktifKat = k;
-  const d = document.documentElement;
-  const r = acikMi() ? PARSOMEN_R : k.r;
-  const m = { bg:'bg', panel:'pn', panel2:'p2', ink:'ink', soft:'so', faint:'fa', gold:'ac', green:'ac', sea:'ac', onacc:'on', vz:'vz' };
-  for (const a in m) d.style.setProperty('--' + a, r[m[a]]);
+  applyPalObj(acikMi() ? PARSOMEN_R : k.r);
+};
+const boyaBlend = (kA, kB, t) => {
+  aktifKat = t >= 0.5 ? kB : kA;
+  if (acikMi()) { applyPalObj(PARSOMEN_R); return; }
+  const out = {};
+  for (const key in kA.r) out[key] = mixHex(kA.r[key], kB.r[key], t);
+  applyPalObj(out);
 };
 
 $('tema').addEventListener('click', () => {
@@ -49,28 +67,29 @@ $('tema').addEventListener('click', () => {
   }, 0);
 });
 
-/* ---- Sabit Viewport Atmosfer Parçacıkları (katman değiştikçe evrilir) ---- */
-function initAtmos(cv, getKatIdx) {
+/* ---- Sabit Viewport 9-Katmanlı Fiziksel Atmosfer Motoru ---- */
+function initAtmos(cv, getKatState) {
   if (!cv || azH()) return;
   const ctx = cv.getContext('2d');
   if (!ctx) return;
   const PAL = [
-    ['229,182,100', 0.25, -0.004, 0.004],  // 0 Temeller: altın toz
-    ['244,236,214', 0.34, -0.001, 0.002],  // 1 Uzay: yıldız tozu
-    ['202,226,248', 0.22,  0.002, 0.012],  // 2 Atmosfer: yüksek sis/sirrus
-    ['236,242,248', 0.28,  0.010, 0.005],  // 3 Dağlar: kar & serin sis
-    ['236,198,108', 0.32, -0.006, 0.008],  // 4 Canlılar: altın polen
-    ['244,218,176', 0.24, -0.003, 0.003],  // 5 İnsan: sıcak hücresel bokeh
-    ['136,226,214', 0.30, -0.010, 0.004],  // 6 Deniz: su altı kabarcık & ışık
-    ['242,148,78',  0.34, -0.014, 0.005],  // 7 Yerin altı: yükselen kor
-    ['229,188,118', 0.28, -0.003, 0.008],  // 8 Tarih: gün ışığı arşiv tozu
+    ['224,178,98',  0.22, -0.0028, 0.0030], // 0 Temeller: arşiv ışık tozu
+    ['244,238,220', 0.36, -0.0008, 0.0014], // 1 Uzay: 3 derinlik düzlemli yıldız paralaksı
+    ['196,222,248', 0.20,  0.0016, 0.0110], // 2 Atmosfer: yüksek irtifa bulut/sis tülü
+    ['232,238,244', 0.24,  0.0055, 0.0065], // 3 Dağlar: zirve sisi
+    ['234,196,108', 0.28, -0.0042, 0.0068], // 4 Canlılar: gün ışığı polen akışı
+    ['240,214,174', 0.20, -0.0020, 0.0024], // 5 İnsan: dingin hücresel bokeh
+    ['128,222,212', 0.28, -0.0095, 0.0030], // 6 Deniz: yükselen kabarcık & kostik huzme
+    ['238,142,74',  0.30, -0.0125, 0.0036], // 7 Yerin altı: yükselen kor
+    ['224,182,110', 0.24, -0.0020, 0.0052], // 8 Tarih: müze ışık huzmesinde toz
   ];
-  let W = 0, H = 0, raf = 0, alive = true, lastT = 0;
+  let W = 0, H = 0, raf = 0, alive = true, lastT = 0, lastSY = scrollY, scrollVel = 0;
   let seed = 73;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const pts = Array.from({ length: 38 }, () => ({
-    x: rnd(), y: rnd(), r: 0.9 + rnd() * 2.4,
-    sp: 0.6 + rnd() * 0.9, ph: rnd() * 6.28, a: 0.35 + rnd() * 0.65
+  const pts = Array.from({ length: 48 }, (_, i) => ({
+    x: rnd(), y: rnd(), r: 0.7 + rnd() * 2.2,
+    depth: 0.35 + (i % 3) * 0.42,
+    sp: 0.55 + rnd() * 0.85, ph: rnd() * 6.28, a: 0.3 + rnd() * 0.7
   }));
   const resize = () => {
     const dpr = Math.min(1.5, devicePixelRatio || 1);
@@ -87,24 +106,85 @@ function initAtmos(cv, getKatIdx) {
     const dt = Math.min(0.05, Math.max(0.008, lastT ? (now - lastT) * 0.001 : 0.016));
     lastT = now;
     const t = now * 0.001;
-    const q = Math.max(0, Math.min(PAL.length - 1, getKatIdx()));
+    const curSY = scrollY;
+    const rawVel = (curSY - lastSY) / Math.max(16, dt * 1000);
+    lastSY = curSY;
+    scrollVel += (Math.max(-1.8, Math.min(1.8, rawVel)) - scrollVel) * Math.min(1, dt * 7);
+
+    const q = Math.max(0, Math.min(PAL.length - 1, getKatState()));
     const [rgb, baseA, vy, vx] = PAL[q];
     const light = acikMi();
     ctx.clearRect(0, 0, W, H);
+
+    // Katmana özgü ince ışık katmanı (yalnız koyu modda zarif derinlik)
+    if (!light) {
+      if (q === 6) {
+        // Deniz: çapraz su altı kostik ışık huzmeleri
+        for (let i = 0; i < 4; i++) {
+          const sx = W * (0.14 + i * 0.24) + Math.sin(t * 0.28 + i * 1.4) * 28;
+          const rg = ctx.createLinearGradient(sx, 0, sx + 90, H * 0.72);
+          rg.addColorStop(0, 'rgba(114,203,189,0.085)');
+          rg.addColorStop(1, 'rgba(114,203,189,0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(sx - 24, 0); ctx.lineTo(sx + 28, 0);
+          ctx.lineTo(sx + 135, H * 0.72); ctx.lineTo(sx + 32, H * 0.72);
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (q === 7) {
+        // Yerin altı: alt ufuktan sıcak manto parlaması
+        const mg = ctx.createLinearGradient(0, H * 0.62, 0, H);
+        mg.addColorStop(0, 'rgba(227,142,82,0)');
+        mg.addColorStop(1, `rgba(227,142,82,${(0.08 + 0.025 * Math.sin(t * 0.7)).toFixed(3)})`);
+        ctx.fillStyle = mg; ctx.fillRect(0, H * 0.62, W, H * 0.38);
+      } else if (q === 8) {
+        // Tarih: oblik arşiv ışık huzmesi
+        const ag = ctx.createLinearGradient(W * 0.15, 0, W * 0.65, H * 0.85);
+        ag.addColorStop(0, 'rgba(224,178,98,0.055)');
+        ag.addColorStop(1, 'rgba(224,178,98,0)');
+        ctx.fillStyle = ag;
+        ctx.beginPath(); ctx.moveTo(W * 0.08, 0); ctx.lineTo(W * 0.42, 0); ctx.lineTo(W * 0.78, H * 0.9); ctx.lineTo(W * 0.34, H * 0.9); ctx.closePath(); ctx.fill();
+      } else if (q === 2) {
+        // Atmosfer: üst ufuk ince bulut/sis tülü
+        for (let i = 0; i < 3; i++) {
+          const cx = ((t * (14 + i * 6) + i * W * 0.4) % (W + 420)) - 210;
+          const cy = H * (0.22 + i * 0.24);
+          const cg = ctx.createLinearGradient(cx - 180, cy, cx + 180, cy);
+          cg.addColorStop(0, 'rgba(196,222,248,0)');
+          cg.addColorStop(0.5, 'rgba(196,222,248,0.045)');
+          cg.addColorStop(1, 'rgba(196,222,248,0)');
+          ctx.fillStyle = cg; ctx.fillRect(cx - 180, cy - 32, 360, 64);
+        }
+      } else if (q === 3) {
+        // Dağlar: yavaş akan ince dağ sisi şeridi
+        const mx = Math.sin(t * 0.18) * 60;
+        const mg = ctx.createLinearGradient(0, H * 0.46, 0, H * 0.82);
+        mg.addColorStop(0, 'rgba(232,238,244,0)');
+        mg.addColorStop(0.5, 'rgba(232,238,244,0.04)');
+        mg.addColorStop(1, 'rgba(232,238,244,0)');
+        ctx.fillStyle = mg; ctx.fillRect(-60 + mx, H * 0.46, W + 120, H * 0.36);
+      }
+    }
+
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
-      p.y += vy * p.sp * dt * 8;
-      p.x += (vx + Math.sin(t * 0.6 + p.ph) * 0.004) * p.sp * dt * 8;
-      if (p.y < -0.04) p.y = 1.04;
-      if (p.y > 1.04) p.y = -0.04;
-      if (p.x < -0.04) p.x = 1.04;
-      if (p.x > 1.04) p.x = -0.04;
-      const tw = 0.6 + 0.4 * Math.sin(t * 1.5 + p.ph);
-      const alpha = (light ? baseA * 0.35 : baseA) * p.a * tw;
+      p.y += (vy * p.sp - scrollVel * 0.012 * p.depth) * dt * 8;
+      p.x += (vx + Math.sin(t * 0.55 + p.ph) * 0.003) * p.sp * dt * 8;
+      if (p.y < -0.05) p.y = 1.05;
+      if (p.y > 1.05) p.y = -0.05;
+      if (p.x < -0.05) p.x = 1.05;
+      if (p.x > 1.05) p.x = -0.05;
+      const tw = 0.62 + 0.38 * Math.sin(t * 1.35 + p.ph);
+      const alpha = (light ? baseA * 0.28 : baseA) * p.a * tw;
+      const rad = q === 5 ? p.r * 2.4 : (q === 1 ? p.r * p.depth * 0.9 : p.r);
       ctx.beginPath();
-      ctx.arc(p.x * W, p.y * H, q === 5 ? p.r * 2.2 : p.r, 0, 6.283);
-      ctx.fillStyle = light ? `rgba(158,90,34,${alpha.toFixed(3)})` : `rgba(${rgb},${alpha.toFixed(3)})`;
+      ctx.arc(p.x * W, p.y * H, rad, 0, 6.283);
+      ctx.fillStyle = light ? `rgba(154,86,32,${alpha.toFixed(3)})` : `rgba(${rgb},${alpha.toFixed(3)})`;
       ctx.fill();
+      if (q === 6 && !light && p.r > 1.9) {
+        ctx.strokeStyle = `rgba(170,236,228,${(alpha * 0.65).toFixed(3)})`;
+        ctx.lineWidth = 0.7; ctx.stroke();
+      }
     }
     raf = requestAnimationFrame(draw);
   };
@@ -254,16 +334,54 @@ home = function () {
   </section>`;
 
   $('app').innerHTML = `<canvas class="yol-atmos" id="yolAtmos" aria-hidden="true"></canvas>
-  <div class="yol" id="yol"><svg class="iz" id="iz" aria-hidden="true"><path class="i0"/><path class="i1" pathLength="1"/><circle class="iz-orb" id="izOrb" r="5.5" cx="-20" cy="-20"/></svg>${KAT.map(layerHtml).join('')}
+  <div class="yol" id="yol"><svg class="iz" id="iz" aria-hidden="true"><path class="i0"/><path class="i1" pathLength="1"/><circle class="iz-orb" id="izOrb" r="3.8" cx="-20" cy="-20"/></svg>${KAT.map(layerHtml).join('')}
   <div class="imza-ft" aria-hidden="true"><span>Kur'an Mucizeleri</span></div></div>
   <nav class="der" id="der" aria-label="Katman altimetresi"><div class="der-olcu" id="derO">${esc(KAT[0].irtifa)}</div><button type="button" class="der-s" aria-expanded="false"></button><ol>${KAT.map((k, q) => `<li><button type="button" data-q="${q}"><span>${esc(k.ad)}</span><i></i></button></li>`).join('')}</ol></nav>`;
 
   const Y = $('yol'), KE = [...document.querySelectorAll('.kat')], DR = [...document.querySelectorAll('.dur')];
+  const KBAS = [...document.querySelectorAll('.kat-bas')];
   const BGS = KE.map(e => e.querySelector('.kat-bg'));
   const i0 = document.querySelector('.i0'), i1 = document.querySelector('.i1'), orb = $('izOrb'), der = $('der'), derO = $('derO');
-  let P = [], sonW = 0, q = 0, lastQ = -1, hazir = false, LUT = null, totalLen = 0;
+  let P = [], sonW = 0, q = 0, lastQ = -1, hazir = false, LUT = null, totalLen = 0, curU = 0, tgtU = 0, orbRaf = 0;
+
+  // Zıplamayan, çift yönlü yumuşak optik beliriş (IntersectionObserver)
+  let revIO = null;
+  if (!azH() && 'IntersectionObserver' in window) {
+    [...DR, ...KBAS].forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top > innerHeight * 1.05 || r.bottom < -40) el.classList.add('is-pre');
+    });
+    revIO = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.classList.remove('is-pre');
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    [...DR, ...KBAS].forEach(el => revIO.observe(el));
+  }
 
   initAtmos($('yolAtmos'), () => q);
+
+  const renderOrb = u => {
+    i1.style.strokeDasharray = `${u} 1`;
+    if (orb && totalLen > 0) {
+      const pt = i1.getPointAtLength(u * totalLen);
+      orb.setAttribute('cx', pt.x.toFixed(1));
+      orb.setAttribute('cy', pt.y.toFixed(1));
+      orb.style.opacity = u > 0.004 ? '1' : '0';
+    }
+  };
+  const stepOrb = () => {
+    orbRaf = 0;
+    const diff = tgtU - curU;
+    if (azH() || Math.abs(diff) < 0.0006) {
+      curU = tgtU;
+      renderOrb(curU);
+      return;
+    }
+    curU += diff * 0.38;
+    renderOrb(curU);
+    orbRaf = requestAnimationFrame(stepOrb);
+  };
 
   const kur = () => {
     if (!hazir) return;
@@ -305,33 +423,44 @@ home = function () {
     if (!P.length) return;
     const vh = innerHeight;
     const y = scrollY + vh * 0.55 - Y.offsetTop;
-    const u = Math.max(0, Math.min(1, yolda(y)));
-    i1.style.strokeDasharray = `${u} 1`;
-    if (orb && totalLen > 0) {
-      const pt = i1.getPointAtLength(u * totalLen);
-      orb.setAttribute('cx', pt.x.toFixed(1));
-      orb.setAttribute('cy', pt.y.toFixed(1));
-      orb.style.opacity = u > 0.004 ? '1' : '0';
-    }
-    // Yumuşak Ken Burns dikey paralaks (aktif ve komşu katmanlarda)
-    let j = 0;
+    tgtU = Math.max(0, Math.min(1, yolda(y)));
+    if (azH()) { curU = tgtU; renderOrb(curU); }
+    else if (!orbRaf) { orbRaf = requestAnimationFrame(stepOrb); }
+
+    // Çift yönlü yumuşak Ken Burns paralaks & katmanlar arası kesintisiz renk lerp'i
+    const midY = vh * 0.48;
+    let blendDone = false;
     for (let idx = 0; idx < KE.length; idx++) {
       const r = KE[idx].getBoundingClientRect();
-      if (r.bottom > vh * 0.45 && j === 0) j = idx;
       if (r.bottom > -vh * 0.5 && r.top < vh * 1.5 && BGS[idx] && !azH()) {
         const prog = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, r.height + vh)));
-        const shift = (prog - 0.5) * -46;
+        const shift = (prog - 0.5) * -42;
         BGS[idx].style.transform = `scale(1.09) translate3d(0, ${shift.toFixed(1)}px, 0)`;
       }
+      // Komşu katman sınırında 320px yumuşak renk geçişi
+      if (!blendDone && idx < KE.length - 1 && Math.abs(r.bottom - midY) < 180) {
+        const t = Math.max(0, Math.min(1, (midY - (r.bottom - 180)) / 360));
+        boyaBlend(KAT[idx], KAT[idx + 1], t * t * (3 - 2 * t));
+        blendDone = true;
+      }
     }
-    if (KE[KE.length - 1].getBoundingClientRect().bottom <= vh * 0.45) j = KE.length - 1;
+    // Kart madalyonlarında ince dikey paralaks
+    if (!azH()) {
+      for (let i = 0; i < DR.length; i++) {
+        const dr = DR[i].getBoundingClientRect();
+        if (dr.bottom > -80 && dr.top < vh + 80) {
+          const p = Math.max(-1, Math.min(1, (dr.top + dr.height * 0.5 - vh * 0.5) / vh));
+          DR[i].style.setProperty('--lom-y', `${(p * -10).toFixed(1)}px`);
+        }
+      }
+    }
     // Bulunulan katman
     const activeIdx = KE.findIndex(e => e.getBoundingClientRect().bottom > vh * 0.45);
     q = activeIdx < 0 ? KE.length - 1 : activeIdx;
+    if (!blendDone) boya(KAT[q]);
     DR.forEach((d, i) => d.classList.toggle('gec', P[i + 1][1] <= y));
     if (q !== lastQ) {
       lastQ = q;
-      boya(KAT[q]);
       derO.textContent = KAT[q].irtifa;
       der.querySelectorAll('li button').forEach((b, i) => b.setAttribute('aria-current', i === q));
       der.querySelector('.der-s').textContent = `${KAT[q].ad} · ${KAT[q].irtifa}`;
@@ -342,7 +471,7 @@ home = function () {
   const onS = () => { if (!bek) bek = requestAnimationFrame(() => { bek = 0; kay(); }); };
   addEventListener('scroll', onS, { passive: true });
   const ro = new ResizeObserver(kur); ro.observe(Y);
-  cleanup.push(() => { removeEventListener('scroll', onS); ro.disconnect(); cancelAnimationFrame(bek); });
+  cleanup.push(() => { removeEventListener('scroll', onS); ro.disconnect(); if (revIO) revIO.disconnect(); cancelAnimationFrame(bek); cancelAnimationFrame(orbRaf); });
 
   const inK = j => KE[j].scrollIntoView({ behavior: azH() ? 'auto' : 'smooth', block: 'start' });
   $('inT').addEventListener('click', () => $('tml').scrollIntoView({ behavior: azH() ? 'auto' : 'smooth', block: 'start' }));

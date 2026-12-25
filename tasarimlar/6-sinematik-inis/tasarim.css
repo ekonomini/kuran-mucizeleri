@@ -8,15 +8,17 @@
   --yz-sayi: 'Instrument Sans', system-ui, sans-serif;
   --sh-green: #E5B462;
   --coral: #E08B4F;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 :root[data-palet=gece] {
-  --line: rgba(244, 241, 234, 0.11);
-  --fos: color-mix(in srgb, var(--gold) 26%, transparent);
+  --line: rgba(244, 241, 234, 0.10);
+  --fos: color-mix(in srgb, var(--gold) 22%, transparent);
 }
 :root[data-palet=parsomen] {
-  --line: rgba(26, 23, 20, 0.13);
+  --line: rgba(25, 22, 19, 0.12);
   --coral: #9A4A12;
-  --fos: color-mix(in srgb, var(--gold) 24%, transparent);
+  --fos: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 #prog {
@@ -28,7 +30,6 @@ body {
   font-family: var(--yz);
   font-size: 17.5px;
   line-height: 1.65;
-  transition: background 0.65s var(--ease-on), color 0.45s var(--ease-on);
   background: var(--bg);
   color: var(--ink);
 }
@@ -40,7 +41,7 @@ h1, h2, h3 {
   line-height: 1.12;
 }
 
-/* Yüzen cam üst çubuk (Floating Island Navbar) */
+/* Mat tok üst çubuk (Opaque Obsidian / Clean Paper Navbar) */
 .ust {
   position: sticky;
   top: 12px;
@@ -52,13 +53,15 @@ h1, h2, h3 {
   height: 54px;
   margin: 12px auto 0;
   padding: 0 20px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--panel) 80%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 95%, #07080C);
   border: 1px solid var(--line);
-  box-shadow: var(--sh-card);
-  transition: background 0.5s var(--ease-on), border-color 0.3s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.14s var(--ease-out);
+}
+:root[data-palet=parsomen] .ust {
+  background: #FBF8F1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -14px rgba(25, 22, 19, 0.14);
 }
 .ust .ad {
   font-family: var(--yz-baslik);
@@ -101,7 +104,7 @@ h1, h2, h3 {
   align-items: center;
   border-radius: 999px;
   padding: 2px;
-  background: color-mix(in srgb, var(--panel2) 70%, transparent) !important;
+  background: var(--panel2) !important;
   border: 1px solid var(--line) !important;
 }
 .ust .langsw a {
@@ -166,16 +169,16 @@ h1, h2, h3 {
   width: 108%;
   height: 108%;
   object-fit: cover;
-  opacity: 0.56;
+  opacity: 0.62;
   transform: scale(1.06);
   transform-origin: center center;
   will-change: transform;
-  filter: saturate(0.95) contrast(1.06);
-  transition: opacity 0.6s ease, filter 0.6s ease;
+  filter: saturate(0.96) contrast(1.04);
+  transition: opacity 0.30s var(--ease-out), filter 0.30s var(--ease-out);
 }
 :root[data-palet=parsomen] .kat-bg {
-  opacity: 0.16;
-  filter: sepia(0.32) saturate(0.65) contrast(0.92);
+  opacity: 0.14;
+  filter: sepia(0.28) saturate(0.55) contrast(0.94);
 }
 .mz {
   position: absolute;
@@ -191,13 +194,13 @@ h1, h2, h3 {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 78%, var(--bg) 100%),
-    radial-gradient(ellipse 88% 82% at 50% 48%, rgba(8, 10, 15, 0.18) 0%, rgba(8, 10, 15, 0.72) 100%);
+    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 52%, transparent) 12%, transparent 26%, transparent 74%, color-mix(in srgb, var(--bg) 52%, transparent) 88%, var(--bg) 100%),
+    radial-gradient(ellipse 90% 84% at 50% 48%, rgba(8, 10, 15, 0.14) 0%, rgba(8, 10, 15, 0.62) 100%);
 }
 :root[data-palet=parsomen] .kat-mask {
   background:
-    linear-gradient(180deg, var(--bg) 0%, transparent 16%, transparent 82%, var(--bg) 100%),
-    radial-gradient(ellipse 90% 84% at 50% 48%, rgba(244, 239, 230, 0.28) 0%, rgba(244, 239, 230, 0.78) 100%);
+    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 14%, transparent 28%, transparent 72%, color-mix(in srgb, var(--bg) 60%, transparent) 86%, var(--bg) 100%),
+    radial-gradient(ellipse 90% 84% at 50% 48%, rgba(244, 239, 230, 0.36) 0%, rgba(244, 239, 230, 0.86) 100%);
 }
 
 /* Ön plan katman içeriği .kat-sahne ve .iz çizgisinin ÜSTÜNDE akar (altın yol kartların arkasından geçer!) */
@@ -265,7 +268,7 @@ h1, h2, h3 {
   font: 700 1.02rem var(--yz);
   cursor: pointer;
   box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--gold) 55%, transparent), inset 0 1px 0 rgba(255,255,255,0.35);
-  transition: transform 0.2s var(--ease-on), box-shadow 0.2s var(--ease-on);
+  transition: transform 0.12s var(--ease-on), box-shadow 0.12s var(--ease-on);
 }
 .btn-gold:hover {
   transform: translateY(-1px);
@@ -276,14 +279,16 @@ h1, h2, h3 {
   padding: 0 24px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--panel) 96%, #07080C);
   color: var(--ink);
   font: 600 1rem var(--yz);
   cursor: pointer;
-  box-shadow: var(--sh-card);
-  transition: border-color 0.2s var(--ease-on), background 0.2s var(--ease-on);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 22px -12px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.12s var(--ease-out), background 0.12s var(--ease-out);
+}
+:root[data-palet=parsomen] .btn-glass {
+  background: #FBF8F1;
+  box-shadow: 0 6px 18px -12px rgba(25, 22, 19, 0.18);
 }
 .btn-glass:hover {
   border-color: color-mix(in srgb, var(--gold) 50%, transparent);
@@ -325,14 +330,16 @@ h1, h2, h3 {
   gap: 14px;
 }
 .tml-o li {
-  background: color-mix(in srgb, var(--panel) 78%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 38%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
   border: 1px solid var(--line);
-  border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--gold) 65%, transparent);
   border-radius: 16px;
   padding: 18px 20px;
-  box-shadow: var(--sh-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px -16px rgba(0, 0, 0, 0.72);
+}
+:root[data-palet=parsomen] .tml-o li {
+  background: #FBF8F1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 22px -14px rgba(25, 22, 19, 0.14);
 }
 .tml-o b {
   display: block;
@@ -353,16 +360,21 @@ h1, h2, h3 {
 .tml-q {
   margin: 28px 0 26px;
   padding: 18px 22px;
+  border: 1px solid var(--line);
   border-left: 3px solid var(--gold);
-  background: color-mix(in srgb, var(--panel) 76%, transparent);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 30%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
   border-radius: 0 12px 12px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 26px -14px rgba(0, 0, 0, 0.65);
   font-family: var(--yz-baslik);
   font-weight: 400;
   font-style: normal;
   font-size: 1.24rem;
   line-height: 1.48;
   color: var(--ink);
+}
+:root[data-palet=parsomen] .tml-q {
+  background: #FBF8F1;
+  box-shadow: 0 8px 20px -14px rgba(25, 22, 19, 0.14);
 }
 .tml-q small {
   display: block;
@@ -381,17 +393,19 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: color-mix(in srgb, var(--panel) 80%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 38%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 14px 18px 14px 14px;
   color: var(--ink);
   text-decoration: none;
-  box-shadow: var(--sh-card);
-  transition: transform 0.22s var(--ease-on), border-color 0.22s var(--ease-on), box-shadow 0.22s var(--ease-on);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px -16px rgba(0, 0, 0, 0.72);
+  transition: transform 0.14s var(--ease-out), border-color 0.12s var(--ease-out), box-shadow 0.14s var(--ease-out);
   scroll-margin-top: 110px;
+}
+:root[data-palet=parsomen] .tml-k a {
+  background: #FBF8F1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 22px -14px rgba(25, 22, 19, 0.14);
 }
 .tml-im {
   flex: none;
@@ -407,7 +421,7 @@ h1, h2, h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s var(--ease-on);
+  transition: transform 0.22s var(--ease-on);
 }
 .tml-k a:hover .tml-im img { transform: scale(1.07); }
 .tml-tx { flex: 1; min-width: 0; }
@@ -444,7 +458,7 @@ h1, h2, h3 {
   margin: 44px auto 0;
 }
 
-/* Katman başlıkları */
+/* Katman başlıkları — rozetsiz, iki yanında ince 24px kılcal çizgi olan editoryal irtifa satırı */
 .kat-bas {
   position: relative;
   z-index: 3;
@@ -452,21 +466,37 @@ h1, h2, h3 {
   margin: 0 auto 68px;
   padding: 0 24px;
   text-align: center;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+.kat-bas.is-pre {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
 }
 .kat-irtifa {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--yz-sayi);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--gold);
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--line));
-  backdrop-filter: blur(12px);
+  padding: 0;
   margin-bottom: 14px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.kat-irtifa::before,
+.kat-irtifa::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 58%, transparent);
 }
 .kat-ad {
   margin: 0;
@@ -477,13 +507,13 @@ h1, h2, h3 {
   line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--ink);
-  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.52);
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
 }
 :root[data-palet=parsomen] .kat-ad {
   text-shadow: none;
 }
 
-/* Zarif iniş yolu (svg#iz) + parlayan altın iz küresi */
+/* Zarif kılcal iniş yolu (svg#iz) — neon parlamasız, minimal altın ölçü teli */
 .iz {
   position: absolute;
   top: 0;
@@ -494,27 +524,24 @@ h1, h2, h3 {
 .iz path { fill: none; }
 .iz .i0 {
   stroke: var(--ink);
-  stroke-width: 1.5;
-  stroke-opacity: 0.18;
-  stroke-dasharray: 4 10;
+  stroke-width: 1;
+  stroke-opacity: 0.14;
   stroke-linecap: round;
 }
 .iz .i1 {
   stroke: var(--gold);
-  stroke-width: 2.6;
+  stroke-width: 1.6;
   stroke-linecap: round;
-  opacity: 0.92;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--gold) 55%, transparent));
+  opacity: 0.88;
 }
 .iz-orb {
-  fill: #FFF3D4;
-  stroke: var(--gold);
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 10px var(--gold));
-  transition: opacity 0.25s ease;
+  fill: var(--gold);
+  stroke: var(--bg);
+  stroke-width: 1.6;
+  transition: opacity 0.14s var(--ease-out);
 }
 
-/* Buzlu Cam Durak Kartları — 144px mücevher çerçeveli diorama madalyonları */
+/* Tok Mat Obsidyen / Kitap Kağıdı Durak Kartları — 144px mücevher çerçeveli diorama madalyonları */
 .kat-yol {
   position: relative;
   z-index: 5;
@@ -531,54 +558,70 @@ h1, h2, h3 {
   width: min(610px, 68%);
   margin: 0 0 54px;
   padding: 16px;
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--panel) 80%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 38%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
   border: 1px solid var(--line);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 20px 50px -18px rgba(0, 0, 0, 0.72);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 42px -20px rgba(0, 0, 0, 0.78);
   text-decoration: none;
   color: var(--ink);
-  transition: transform 0.28s var(--ease-on), border-color 0.24s var(--ease-on), box-shadow 0.28s var(--ease-on);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.26s var(--ease-out), transform 0.26s var(--ease-out), border-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
   scroll-margin-top: 110px;
+}
+.dur.is-pre {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+:root[data-palet=parsomen] .dur {
+  background: #FBF8F1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 26px -16px rgba(25, 22, 19, 0.16);
 }
 .dur.sol { margin-right: auto; }
 .dur.sag { margin-left: auto; flex-direction: row-reverse; text-align: right; }
 .dur:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--gold) 56%, transparent);
+  transform: translate3d(0, -3px, 0);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 24px 60px -18px rgba(0, 0, 0, 0.85),
-    0 0 36px -14px color-mix(in srgb, var(--gold) 38%, transparent);
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 22px 48px -20px rgba(0, 0, 0, 0.86);
+}
+:root[data-palet=parsomen] .dur:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 32px -16px rgba(25, 22, 19, 0.24);
 }
 .dur.gec {
-  border-color: color-mix(in srgb, var(--gold) 34%, var(--line));
+  border-color: color-mix(in srgb, var(--gold) 32%, var(--line));
 }
 .lom {
   flex: none;
   width: 144px;
   height: 144px;
-  border-radius: 17px;
+  border-radius: 13px;
   overflow: hidden;
   background: #06070B;
-  border: 1px solid color-mix(in srgb, var(--gold) 36%, rgba(255,255,255,0.12));
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.78);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, rgba(255,255,255,0.10));
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.72);
   display: grid;
   place-items: center;
   position: relative;
 }
 .lom img {
   width: 100%;
-  height: 100%;
+  height: 112%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s var(--ease-on);
+  transform: translate3d(0, var(--lom-y, 0px), 0) scale(1.03);
+  transition: transform 0.22s var(--ease-out);
+  will-change: transform;
 }
 .dur:hover .lom img {
-  transform: scale(1.08);
+  transform: translate3d(0, var(--lom-y, 0px), 0) scale(1.07);
 }
 .lom-y {
   font: 2.05rem/1.5 'Amiri Quran', serif;
@@ -637,10 +680,12 @@ h1, h2, h3 {
   padding: 4px 10px;
   margin-bottom: 8px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--panel) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--line));
+  background: color-mix(in srgb, var(--panel) 96%, #07080C);
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
   white-space: nowrap;
+}
+:root[data-palet=parsomen] .der-olcu {
+  background: #FBF8F1;
 }
 .der ol {
   list-style: none;
@@ -666,17 +711,20 @@ h1, h2, h3 {
   height: 2px;
   background: currentColor;
   opacity: 0.55;
-  transition: width 0.25s var(--ease-on), opacity 0.25s, background 0.25s;
+  transition: width 0.14s var(--ease-on), opacity 0.14s, background 0.14s;
 }
 .der li span {
   opacity: 0;
-  transition: opacity 0.2s;
-  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  transition: opacity 0.12s var(--ease-out);
+  background: color-mix(in srgb, var(--panel) 97%, #07080C);
   border: 1px solid var(--line);
   color: var(--ink);
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: 7px;
   white-space: nowrap;
+}
+:root[data-palet=parsomen] .der li span {
+  background: #FBF8F1;
 }
 .der:hover li span, .der li button:focus-visible span, .der [aria-current=true] span {
   opacity: 1;
@@ -978,13 +1026,17 @@ h1, h2, h3 {
   gap: 18px;
   min-height: 124px;
   padding: 18px 22px;
-  border-radius: 18px;
-  background: var(--panel);
+  border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 38%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
   border: 1px solid var(--line);
-  box-shadow: var(--sh-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px -16px rgba(0, 0, 0, 0.72);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.22s var(--ease-on), border-color 0.22s var(--ease-on), box-shadow 0.22s var(--ease-on);
+  transition: transform 0.14s var(--ease-out), border-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
+}
+:root[data-palet=parsomen] .kom {
+  background: #FBF8F1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 22px -14px rgba(25, 22, 19, 0.14);
 }
 .kom:hover {
   transform: translateY(-2px);
@@ -1048,12 +1100,14 @@ h1, h2, h3 {
     min-height: 38px;
     border: 0;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--panel) 94%, transparent);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--panel) 97%, #07080C);
     color: var(--ink);
     padding: 0 16px;
     font: 600 0.88rem var(--yz);
     cursor: pointer;
+  }
+  :root[data-palet=parsomen] .der-s {
+    background: #FBF8F1;
   }
   .der-s::after { content: 'Katman seç'; color: var(--gold); font-weight: 500; }
   .der ol {
@@ -1079,11 +1133,17 @@ h1, h2, h3 {
   .koml { grid-template-columns: 1fr; }
   .kom.alt { justify-content: flex-start; text-align: left; flex-direction: row; }
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
+  .ust {
+    gap: 8px;
+    padding: 0 10px;
+  }
   .ust nav #nM { display: none; }
-  .ust nav { gap: 10px; }
-  .ust .ad { font-size: 0.96rem; }
-  .ust .langsw a { min-width: 28px; height: 26px; font-size: 0.72rem; padding: 0 6px; }
+  .ust nav { gap: 9px; }
+  .ust .ad { font-size: 0.85rem; letter-spacing: -0.02em; margin-right: auto; }
+  .ust nav a, .ust nav button { font-size: 0.76rem; }
+  .ust .langsw a { min-width: 24px; height: 24px; font-size: 0.68rem; padding: 0 5px; }
+  .ust #tema, .ust #sesG { width: 28px !important; height: 28px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   body, .ust, .dur, .lom img, .kom, .kat-bg { transition: none; }

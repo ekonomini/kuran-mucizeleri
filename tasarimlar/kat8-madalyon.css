@@ -1,0 +1,71 @@
+/* ================= KAT 8 · ANİKONİK HİKÂYE ANLATIMLI MADALYONLAR (TEBBET & KEVSER) =================
+   Ana iniş sayfasındaki (#d-tebbet .lom, #d-kevser .lom) 144x144 (mobil 92x92) madalyonları ve
+   alt sayfalardaki (.kom[href*="tebbet"], .kom[href*="kevser"]) 84x84 komşu durak kartlarını
+   koyu müze obsidyen sahnesi üzerinde 60fps HiDPI tuval anlatımıyla donatır.
+   Sıfır bulanık cam efekti, sıfır neon parlama, sıfır insan figürü/silüeti. */
+
+.lom.is-kat8-sacred {
+  position: relative;
+  overflow: hidden;
+  background: #07080D;
+  border-color: color-mix(in srgb, var(--gold) 34%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -10px rgba(0, 0, 0, 0.76);
+}
+
+:root[data-palet=parsomen] .lom.is-kat8-sacred {
+  background: #08090E;
+  border-color: color-mix(in srgb, var(--gold) 40%, rgba(25, 22, 19, 0.22));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 20px -10px rgba(25, 22, 19, 0.30);
+}
+
+.dur:hover .lom.is-kat8-sacred {
+  border-color: color-mix(in srgb, var(--gold) 56%, rgba(255, 255, 255, 0.18));
+}
+
+.lom.is-kat8-sacred .lom-y {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
+.kat8-lom-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Alt sayfa komşu durak (.kom) 84x84 anikonik tuval minyatürü (.kom img ile birebir ölçü) */
+.kom .kat8-kom-cv {
+  width: 84px;
+  height: 84px;
+  border-radius: 13px;
+  flex: none;
+  display: block;
+  background: #07080D;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 18px -10px rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+}
+
+:root[data-palet=parsomen] .kom .kat8-kom-cv {
+  background: #08090E;
+  border-color: color-mix(in srgb, var(--gold) 38%, rgba(25, 22, 19, 0.20));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 6px 16px -10px rgba(25, 22, 19, 0.26);
+}
+
+.kom:hover .kat8-kom-cv {
+  border-color: color-mix(in srgb, var(--gold) 52%, var(--line));
+}
