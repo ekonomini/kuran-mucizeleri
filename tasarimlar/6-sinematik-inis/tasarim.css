@@ -1,11 +1,11 @@
 /* ================= 6 · GÖKTEN YERE — SİNEMATİK İNİŞ & CANLI ALTIMETRE =================
    Tam ekran yapışkan (sticky) fotogerçekçi katman sahneleri, katmana özel atmosfer
-   parçacıkları, buzlu obsidyen durak kartları, altın iz küresi ve 5x dik Gentium Book Plus. */
+   parçacıkları, buzlu obsidyen durak kartları, altın iz küresi ve dik Prata + Instrument Sans. */
 
 :root {
-  --yz: 'Figtree', system-ui, sans-serif;
-  --yz-baslik: 'Gentium Book Plus', Georgia, serif;
-  --yz-sayi: 'Schibsted Grotesk', 'Familjen Grotesk', sans-serif;
+  --yz: 'Instrument Sans', system-ui, sans-serif;
+  --yz-baslik: 'Prata', Georgia, serif;
+  --yz-sayi: 'Instrument Sans', system-ui, sans-serif;
   --sh-green: #E5B462;
   --coral: #E08B4F;
 }
@@ -35,8 +35,9 @@ body {
 h1, h2, h3 {
   font-family: var(--yz-baslik);
   font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
 }
 
 /* Yüzen cam üst çubuk (Floating Island Navbar) */
@@ -61,9 +62,11 @@ h1, h2, h3 {
 }
 .ust .ad {
   font-family: var(--yz-baslik);
-  font-weight: 700;
+  font-weight: 400;
+  font-style: normal;
   font-size: 1.12rem;
   letter-spacing: -0.015em;
+  line-height: 1.12;
   color: var(--ink);
   text-decoration: none;
   margin-right: auto;
@@ -221,9 +224,10 @@ h1, h2, h3 {
 }
 .bas h1 {
   font-size: clamp(3.3rem, 8.2vw, 7rem);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin: 0 0 24px;
   color: var(--ink);
   max-width: 14ch;
@@ -299,7 +303,10 @@ h1, h2, h3 {
 }
 .tml h2 {
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-  line-height: 1.02;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.10;
+  letter-spacing: -0.015em;
   margin: 0 0 14px;
 }
 .tml-g {
@@ -330,8 +337,11 @@ h1, h2, h3 {
 .tml-o b {
   display: block;
   font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: 1.24rem;
-  line-height: 1.22;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   margin-bottom: 8px;
   color: var(--ink);
 }
@@ -348,9 +358,10 @@ h1, h2, h3 {
   backdrop-filter: blur(14px);
   border-radius: 0 12px 12px 0;
   font-family: var(--yz-baslik);
-  font-style: italic;
+  font-weight: 400;
+  font-style: normal;
   font-size: 1.24rem;
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--ink);
 }
 .tml-q small {
@@ -415,8 +426,11 @@ h1, h2, h3 {
 .tml-k b {
   display: block;
   font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: 1.32rem;
-  line-height: 1.18;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
   margin: 0 0 5px;
 }
 .tml-k span span, .tml-tx > span {
@@ -444,8 +458,8 @@ h1, h2, h3 {
   font-family: var(--yz-sayi);
   font-variant-numeric: tabular-nums;
   font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: var(--gold);
   padding: 5px 14px;
   border-radius: 999px;
@@ -456,9 +470,12 @@ h1, h2, h3 {
 }
 .kat-ad {
   margin: 0;
+  font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: clamp(2.8rem, 6.4vw, 5.2rem);
-  line-height: 1.0;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-shadow: 0 10px 36px rgba(0, 0, 0, 0.52);
 }
@@ -582,8 +599,10 @@ h1, h2, h3 {
 .dur-y b {
   display: block;
   font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: clamp(1.38rem, 1.95vw, 1.78rem);
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.015em;
   margin: 0 0 8px;
   color: var(--ink);
@@ -612,8 +631,8 @@ h1, h2, h3 {
   font-family: var(--yz-sayi);
   font-variant-numeric: tabular-nums;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: var(--gold);
   padding: 4px 10px;
   margin-bottom: 8px;
@@ -757,6 +776,8 @@ h1, h2, h3 {
   padding: 4px 12px;
   border-radius: 999px;
   font: 600 0.84rem var(--yz);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 .drk-b {
@@ -770,9 +791,12 @@ h1, h2, h3 {
   color: var(--gold);
 }
 .drk-b h1 {
+  font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: clamp(2.4rem, 4.4vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  line-height: 1.10;
+  letter-spacing: -0.015em;
   margin: 8px 0 14px;
 }
 .hook {
@@ -848,7 +872,7 @@ h1, h2, h3 {
 }
 .dz-yazi { padding: 16px 20px 8px; }
 .dz-k, .dz-k h3 { color: var(--ink); }
-.dz-k > .ylab, .dz-k .rs-ey { font: 700 1.08rem var(--yz-baslik); color: var(--gold); }
+.dz-k > .ylab, .dz-k .rs-ey { font: 600 1.02rem/1.32 var(--yz); color: var(--gold); }
 .dz-k > p { font-size: 0.98rem; line-height: 1.5; }
 .dz-k > .kq, .dz-k .ref, .dz-o { color: var(--soft); font-size: 0.88rem; }
 .dz-tus { position: static; background: var(--panel); padding: 8px 18px 16px; }
@@ -879,8 +903,12 @@ h1, h2, h3 {
 .blm { padding: 40px 0 0; scroll-margin-top: 90px; }
 #mod { scroll-margin-top: 90px; }
 .blm h2 {
+  font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  line-height: 1.08;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0 0 12px;
 }
 .lede { color: var(--soft); font-size: 1rem; margin: 0 0 18px; }
@@ -895,8 +923,11 @@ h1, h2, h3 {
 .an { max-width: 65ch; }
 .an h3 {
   font-family: var(--yz-baslik);
+  font-weight: 400;
+  font-style: normal;
   font-size: 1.38rem;
-  line-height: 1.24;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   margin: 30px 0 8px;
   color: var(--ink);
 }
@@ -906,7 +937,8 @@ h1, h2, h3 {
   border-left: 3px solid var(--gold);
   background: var(--panel);
   font-family: var(--yz-baslik);
-  font-style: italic;
+  font-weight: 400;
+  font-style: normal;
 }
 .blm > details { border-top: 1px solid var(--line); padding: 4px 0; }
 .blm > details > summary {
@@ -969,7 +1001,7 @@ h1, h2, h3 {
   flex: none;
 }
 .kom small { display: block; font-size: 0.84rem; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
-.kom b { display: block; font-family: var(--yz-baslik); font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.15; }
+.kom b { display: block; font-family: var(--yz-baslik); font-weight: 400; font-style: normal; font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.14; letter-spacing: -0.015em; }
 .hak { max-width: 1000px; margin: 0 auto; padding: 20px 20px 60px; }
 .hak .kick { display: none; }
 

@@ -319,7 +319,7 @@
 }
 .dio-badge b {
   display: block;
-  font: 700 0.72rem/1.22 var(--yz, 'Schibsted Grotesk', sans-serif);
+  font: 700 0.72rem/1.22 var(--yz, 'Instrument Sans', sans-serif);
   letter-spacing: 0.085em;
   text-transform: uppercase;
   color: #F4D28E;
@@ -328,7 +328,7 @@
 .dio-badge span {
   display: block;
   margin-top: 2px;
-  font: 400 0.66rem/1.28 var(--yz, 'Schibsted Grotesk', sans-serif);
+  font: 400 0.66rem/1.28 var(--yz, 'Instrument Sans', sans-serif);
   letter-spacing: 0.01em;
   color: rgba(242, 237, 228, 0.82);
 }

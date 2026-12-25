@@ -94,7 +94,7 @@ function paylasInit(s,i){
  const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),AR=hr.map(r=>S.ayet[r].ar+(hr.length>1?' ('+AD(r.split(':')[1])+')':'')).join(' '),TR=hr.map(r=>S.ayet[r].tr).join(' ');
  const wrap=(c,t,w)=>{const ws=t.split(/\s+/),L=[];let l='';for(const x of ws){const q=l?l+' '+x:x;if(c.measureText(q).width>w&&l){L.push(l);l=x}else l=q}if(l)L.push(l);return L};
  const draw=async()=>{
-  try{await Promise.all([document.fonts.load('700 70px Figtree'),document.fonts.load('500 30px Figtree'),document.fonts.load('italic 400 30px Figtree'),document.fonts.load('50px "Amiri Quran"')])}catch(e){}
+  try{await Promise.all([document.fonts.load('700 70px "Instrument Sans"'),document.fonts.load('500 30px "Instrument Sans"'),document.fonts.load('400 30px "Instrument Sans"'),document.fonts.load('50px "Amiri Quran"')])}catch(e){}
   const W=1080,H=fmt==='p'?1350:1920,P=90,c=cv.getContext('2d');cv.width=W;cv.height=H;
   c.fillStyle='#0A0A0A';c.fillRect(0,0,W,H);
   let g=c.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,W*.9);g.addColorStop(0,'rgba(242,138,60,.30)');g.addColorStop(1,'rgba(242,138,60,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -102,26 +102,26 @@ function paylasInit(s,i){
   c.strokeStyle='rgba(242,138,60,.45)';c.lineWidth=2;c.strokeRect(36,36,W-72,H-72);
   c.textBaseline='alphabetic';c.direction='ltr';c.textAlign='left';
   const top=fmt==='p'?150:260;
-  c.fillStyle='#F28A3C';c.font='700 26px Figtree,sans-serif';c.fillText(PL.site.toLocaleUpperCase(document.documentElement.lang||'tr').split('').join(String.fromCharCode(8202)),P,top);
-  c.textAlign='right';c.fillStyle='rgba(255,255,255,.55)';c.font='600 26px Figtree,sans-serif';c.fillText(PL.muc+' '+String(i+1).padStart(2,'0')+' / '+S.sections.length,W-P,top);c.textAlign='left';
+  c.fillStyle='#F28A3C';c.font='700 26px "Instrument Sans",sans-serif';c.fillText(PL.site.toLocaleUpperCase(document.documentElement.lang||'tr').split('').join(String.fromCharCode(8202)),P,top);
+  c.textAlign='right';c.fillStyle='rgba(255,255,255,.55)';c.font='600 26px "Instrument Sans",sans-serif';c.fillText(PL.muc+' '+String(i+1).padStart(2,'0')+' / '+S.sections.length,W-P,top);c.textAlign='left';
   const fit=(font,sz,min,t,w,maxL,rtl)=>{let z=sz,L;for(;z>=min;z-=2){c.font=font.replace('#',z);c.direction=rtl?'rtl':'ltr';L=wrap(c,t,w);if(L.length<=maxL)break}c.direction='ltr';return [z,L]};
   const bot=H-(fmt==='p'?150:260);let y=top+40;
   const big=fmt==='s';
-  let [tz,tl]=fit('700 #px Figtree,sans-serif',big?84:74,48,s.baslik,W-2*P,3);
-  c.fillStyle='#fff';c.font=`700 ${tz}px Figtree,sans-serif`;for(const l of tl){y+=tz*1.08;c.fillText(l,P,y)}
+  let [tz,tl]=fit('700 #px "Instrument Sans",sans-serif',big?84:74,48,s.baslik,W-2*P,3);
+  c.fillStyle='#fff';c.font=`700 ${tz}px "Instrument Sans",sans-serif`;for(const l of tl){y+=tz*1.08;c.fillText(l,P,y)}
   y+=big?70:46;c.fillStyle='#F28A3C';c.fillRect(P,y,90,5);y+=big?40:26;
   const room=bot-y-(big?330:250);
   let [az,al]=fit('#px "Amiri Quran",serif',big?62:54,30,AR,W-2*P,99,true);
   while(az>30&&al.length*az*1.9>room*.55){az-=2;c.font=`${az}px "Amiri Quran",serif`;c.direction='rtl';al=wrap(c,AR,W-2*P);c.direction='ltr'}
   c.fillStyle='#F5A36A';c.font=`${az}px "Amiri Quran",serif`;c.direction='rtl';c.textAlign='right';for(const l of al){y+=az*1.9;c.fillText(l,W-P,y)}c.direction='ltr';c.textAlign='left';
   y+=big?50:34;
-  let mz=big?38:34,ml;for(;mz>=22;mz-=1){c.font=`italic 400 ${mz}px Figtree,sans-serif`;ml=wrap(c,'“'+TR+'”',W-2*P);if(y+ml.length*mz*1.4+mz*1.6<bot-(big?260:190)||mz===22)break}
+  let mz=big?38:34,ml;for(;mz>=22;mz-=1){c.font=`400 ${mz}px "Instrument Sans",sans-serif`;ml=wrap(c,'“'+TR+'”',W-2*P);if(y+ml.length*mz*1.4+mz*1.6<bot-(big?260:190)||mz===22)break}
   c.fillStyle='rgba(255,255,255,.92)';for(const l of ml){y+=mz*1.4;c.fillText(l,P,y)}
-  y+=mz*1.5;c.fillStyle='#F28A3C';c.font=`600 ${Math.round(mz*.85)}px Figtree,sans-serif`;c.fillText('— '+ref,P,y);
-  const ky=y+(big?90:60);let kz=big?34:30,kl;for(;kz>=20;kz-=1){c.font=`400 ${kz}px Figtree,sans-serif`;kl=wrap(c,s.kisa,W-2*P);if(ky+kl.length*kz*1.45<bot-40||kz===20)break}
+  y+=mz*1.5;c.fillStyle='#F28A3C';c.font=`600 ${Math.round(mz*.85)}px "Instrument Sans",sans-serif`;c.fillText('— '+ref,P,y);
+  const ky=y+(big?90:60);let kz=big?34:30,kl;for(;kz>=20;kz-=1){c.font=`400 ${kz}px "Instrument Sans",sans-serif`;kl=wrap(c,s.kisa,W-2*P);if(ky+kl.length*kz*1.45<bot-40||kz===20)break}
   c.fillStyle='rgba(255,255,255,.62)';let yy=ky;for(const l of kl){c.fillText(l,P,yy);yy+=kz*1.45}
   c.fillStyle='rgba(242,138,60,.5)';c.fillRect(P,bot,W-2*P,2);
-  c.font='500 24px Figtree,sans-serif';c.fillStyle='rgba(255,255,255,.55)';c.fillText(PL.meal,P,bot+48);
+  c.font='500 24px "Instrument Sans",sans-serif';c.fillStyle='rgba(255,255,255,.55)';c.fillText(PL.meal,P,bot+48);
   c.textAlign='right';c.fillStyle='#F28A3C';c.fillText('seriferoglu60.github.io/kuran-mucizeleri/en',W-P,bot+48);c.textAlign='left';
   return new Promise(r=>cv.toBlob(b=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);img.src=url;img.alt=s.baslik;r(b)},'image/png'))};
  let cur=null;const al=()=>cur||(cur=draw());
@@ -529,7 +529,7 @@ function demirSahne(){
  const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
  const lerp=(a,b,t)=>a+(b-a)*t, cl=x=>Math.max(0,Math.min(1,x)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  function disk(x,y,r,c0,c1){const g=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
- function label(txt,x,y,al='center'){ctx.font='600 13px Figtree,sans-serif';ctx.textAlign=al;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(txt,x,y)}
+ function label(txt,x,y,al='center'){ctx.font='600 13px "Instrument Sans",sans-serif';ctx.textAlign=al;ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillText(txt,x,y)}
  function draw(t){
   const cx=W/2,cy=H*.56,R=Math.min(W,H)*.22,f=shown*(N-1);const k=Math.floor(f),u=f-k;
   if(window.DEMIR3D){try{if(DEMIR3D(ctx,W,H,f,t))return}catch(e){console.log('demir 3D hatası',e)}}
@@ -721,7 +721,7 @@ const SH={ // çizim yardımcıları
  seg:(f,a,b)=>Math.max(0,Math.min(1,(f-a)/(b-a))),
  css:n=>{const c=getComputedStyle(document.documentElement);return (c.getPropertyValue('--sh'+n.slice(1))||c.getPropertyValue(n)).trim()},
  rnd:(s=>()=>(s=s*16807%2147483647)/2147483647)(13),
- label(c,txt,x,y,al='center',col='rgba(255,255,255,.88)',size=13){c.font=`600 ${size}px Figtree,sans-serif`;c.textAlign=al;c.fillStyle=col;c.fillText(txt,x,y)},
+ label(c,txt,x,y,al='center',col='rgba(255,255,255,.88)',size=13){c.font=`600 ${size}px "Instrument Sans",sans-serif`;c.textAlign=al;c.fillStyle=col;c.fillText(txt,x,y)},
  disk(c,x,y,r,c0,c1){const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()}
 };
 
@@ -1251,7 +1251,7 @@ SCN.korunmusluk=(c,W,H,f,t,h)=>{
  if(ca>0){const k=Math.round(44*h.ease(h.seg(f,.4,1)));h.label(c,k+' / '+n,a.x1-6,a.y0+22,'right',`rgba(242,138,60,${ca})`,22)}
  // ulke etiketleri
  const ga=al(f,3,2.5);
- if(ga>0){K.names.forEach(nm=>{const g=K.gcell[nm];{const tx=nm+' · '+K.grp[nm].length;let fs=a.wide?12:11;c.font=`600 ${fs}px Figtree,sans-serif`;const mw=a.w/(a.wide?5:3)-6,w=c.measureText(tx).width;if(w>mw)fs=Math.max(8,fs*mw/w);h.label(c,tx,g.x,g.y+Math.ceil(g.n/g.cc)*g.hh*1.15+8,'center',`rgba(255,255,255,${.85*ga})`,fs)}})}
+ if(ga>0){K.names.forEach(nm=>{const g=K.gcell[nm];{const tx=nm+' · '+K.grp[nm].length;let fs=a.wide?12:11;c.font=`600 ${fs}px "Instrument Sans",sans-serif`;const mw=a.w/(a.wide?5:3)-6,w=c.measureText(tx).width;if(w>mw)fs=Math.max(8,fs*mw/w);h.label(c,tx,g.x,g.y+Math.ceil(g.n/g.cc)*g.hh*1.15+8,'center',`rgba(255,255,255,${.85*ga})`,fs)}})}
  // son satir yazi
  const fa=h.seg(f,3.3,4);
  if(fa>0){const y=a.cy-Math.min(a.h*.4,60)/1-34,x0=a.x0+10,x1=a.x1-10;c.save();c.strokeStyle=A;c.fillStyle=A;c.lineWidth=2;c.beginPath();c.moveTo(x0,y+14);c.lineTo(x0+(x1-x0)*fa,y+14);c.stroke();
@@ -5203,8 +5203,8 @@ const G3={T:T3,YAKIN,cl,lerp,ease,seg,rnd,mob,
   if(scene.environment===undefined||scene.userData.env||(scene.environment&&scene.environment.g3&&scene.environment!==ENV))scene.environment=ENV;
   r.render(scene,cam);c.drawImage(r.domElement,0,0,W,H);return true},
  proj(v,cam,W,H){const p=(v.isVector3?v.clone():new T3.Vector3(v[0],v[1],v[2])).project(cam);return [(p.x+1)/2*W,(1-p.y)/2*H,p.z<1&&p.z>-1]},
- lab(c,txt,x,y,al,a,col,size,w){if(a<.02)return;c.save();c.globalAlpha*=a;c.font=`${w||600} ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=8;c.fillStyle=col||'rgba(255,255,255,.92)';c.fillText(txt,x,y);c.shadowBlur=3;c.fillText(txt,x,y);c.restore()},
- zemin(c,txt,x,y,al,a,col,size,w){if(a<.02||!txt)return;size=size||13;c.save();c.font=`${w||600} ${size}px Figtree,sans-serif`;const tw=c.measureText(txt).width,W=c.canvas.width/c.getTransform().a;let sol=al==='left'?x:al==='right'?x-tw:x-tw/2;sol=hudSol(W,y-size-3,tw+18,sol+tw+9)-tw-9;sol=Math.max(16,Math.min(W-tw-16,sol));c.globalAlpha*=a;c.fillStyle='rgba(16,10,5,.78)';c.beginPath();if(c.roundRect)c.roundRect(sol-9,y-size-3,tw+18,size+11,(size+11)/2);else c.rect(sol-9,y-size-3,tw+18,size+11);c.fill();c.textAlign='left';c.fillStyle=col||'#fff';c.fillText(txt,sol,y);c.restore()},
+ lab(c,txt,x,y,al,a,col,size,w){if(a<.02)return;c.save();c.globalAlpha*=a;c.font=`${w||600} ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=8;c.fillStyle=col||'rgba(255,255,255,.92)';c.fillText(txt,x,y);c.shadowBlur=3;c.fillText(txt,x,y);c.restore()},
+ zemin(c,txt,x,y,al,a,col,size,w){if(a<.02||!txt)return;size=size||13;c.save();c.font=`${w||600} ${size}px "Instrument Sans",sans-serif`;const tw=c.measureText(txt).width,W=c.canvas.width/c.getTransform().a;let sol=al==='left'?x:al==='right'?x-tw:x-tw/2;sol=hudSol(W,y-size-3,tw+18,sol+tw+9)-tw-9;sol=Math.max(16,Math.min(W-tw-16,sol));c.globalAlpha*=a;c.fillStyle='rgba(16,10,5,.78)';c.beginPath();if(c.roundRect)c.roundRect(sol-9,y-size-3,tw+18,size+11,(size+11)/2);else c.rect(sol-9,y-size-3,tw+18,size+11);c.fill();c.textAlign='left';c.fillStyle=col||'#fff';c.fillText(txt,sol,y);c.restore()},
  pin(c,x,y,dx,dy,txt,a,col,size){if(a<.02)return;const C=col||'rgba(255,255,255,.9)';c.save();c.globalAlpha*=a;c.strokeStyle=C;c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.lineTo(x+dx+(dx>=0?14:-14),y+dy);c.stroke();c.fillStyle=C;c.beginPath();c.arc(x,y,2.6,0,7);c.fill();c.restore();G3.lab(c,txt,x+dx+(dx>=0?18:-18),y+dy+4,dx>=0?'left':'right',a,C,size)},
  glowTex,
  sprite(col,size,op,k){const m=new T3.SpriteMaterial({map:glowTex(k),color:col,transparent:true,opacity:op==null?1:op,depthWrite:false,blending:T3.AdditiveBlending});const s=new T3.Sprite(m);s.scale.setScalar(size);return s},
@@ -5241,7 +5241,7 @@ const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const accOf=()=>rgbOf('#E5B664');
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const disk=(c,x,y,r,c0,c1)=>{const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,Math.max(.1,r));g.addColorStop(0,c0);g.addColorStop(1,c1);c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()};
@@ -6467,7 +6467,7 @@ const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const accOf=()=>rgbOf('#E5B664');
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stg=(c,f,k,fn)=>{const a=cl(1-Math.abs(f-k));if(a<=.01)return;c.save();c.globalAlpha=a;fn(a);c.restore()};
@@ -6770,7 +6770,7 @@ const lerp=(a,b,t)=>a+(b-a)*t,cl=x=>Math.max(0,Math.min(1,x)),seg=(f,a,b)=>cl((f
 const tri=(f,k,w)=>cl(1-Math.abs(f-k)/w);
 const wordAr=(ref,i)=>{try{const w=S.ayet[ref].ar.split(' ');return w[Math.min(i,w.length-1)]}catch(e){return ''}};
 const verseAr=ref=>{try{return S.ayet[ref].ar}catch(e){return ''}};
-const lab=(c,txt,x,y,al,a,size,col)=>{if(a<.02)return;c.save();c.globalAlpha*=a;c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.lineWidth=3;c.strokeStyle='rgba(6,6,6,.85)';c.fillStyle=col||'rgba(255,255,255,.9)';c.strokeText(txt,x,y);c.fillText(txt,x,y);c.restore()};
+const lab=(c,txt,x,y,al,a,size,col)=>{if(a<.02)return;c.save();c.globalAlpha*=a;c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.lineWidth=3;c.strokeStyle='rgba(6,6,6,.85)';c.fillStyle=col||'rgba(255,255,255,.9)';c.strokeText(txt,x,y);c.fillText(txt,x,y);c.restore()};
 const arLab=(c,txt,x,y,size,a,col)=>{if(a<.02||!txt)return;c.save();c.globalAlpha*=a;c.font=`${size}px "Amiri Quran",Amiri,serif`;c.direction='rtl';c.textAlign='center';c.fillStyle=col||'#F5A36A';c.fillText(txt,x,y);c.restore()};
 const arrow=(c,x0,y0,x1,y1,col,w)=>{const a=Math.atan2(y1-y0,x1-x0);c.strokeStyle=col;c.lineWidth=w||2;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.moveTo(x1-9*Math.cos(a-.5),y1-9*Math.sin(a-.5));c.lineTo(x1,y1);c.lineTo(x1-9*Math.cos(a+.5),y1-9*Math.sin(a+.5));c.stroke()};
 const STR=(()=>{const r=mk(11);return Array.from({length:90},()=>[r(),r(),r()])})();
@@ -7055,7 +7055,7 @@ const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const accOf=()=>rgbOf('#E5B664');
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const disk=(c,x,y,r,c0,c1)=>{const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,Math.max(.1,r));g.addColorStop(0,c0);g.addColorStop(1,c1);c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()};
@@ -7436,12 +7436,12 @@ const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const accOf=()=>rgbOf('#E5B664');
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const disk=(c,x,y,r,c0,c1)=>{const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,Math.max(.1,r));g.addColorStop(0,c0);g.addColorStop(1,c1);c.fillStyle=g;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()};
 const glow=(c,x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-const wrap=(c,txt,x,y,w,lh,col,size,al)=>{c.font=`600 ${size}px Figtree,sans-serif`;c.fillStyle=col;c.textAlign=al||'left';const ws=txt.split(' ');let ln='',yy=y;for(const k of ws){const t=ln?ln+' '+k:k;if(c.measureText(t).width>w&&ln){c.fillText(ln,x,yy);ln=k;yy+=lh}else ln=t}c.fillText(ln,x,yy);return yy};
+const wrap=(c,txt,x,y,w,lh,col,size,al)=>{c.font=`600 ${size}px "Instrument Sans",sans-serif`;c.fillStyle=col;c.textAlign=al||'left';const ws=txt.split(' ');let ln='',yy=y;for(const k of ws){const t=ln?ln+' '+k:k;if(c.measureText(t).width>w&&ln){c.fillText(ln,x,yy);ln=k;yy+=lh}else ln=t}c.fillText(ln,x,yy);return yy};
 const stg=(f,k)=>cl(1.6-Math.abs(f-k)*2.4);
 const W_='rgba(255,255,255,';
 
@@ -7548,7 +7548,7 @@ SCN.meni=(c,W,H,f,t,h)=>{
 };
 
 /* ============ SAYISAL ============ */
-const num=(c,v,x,y,size,col,al)=>{const b0=c.globalAlpha;c.globalAlpha=b0*(al==null?1:al);c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.fillStyle=col;c.fillText(String(Math.round(v)),x,y);c.globalAlpha=b0};
+const num=(c,v,x,y,size,col,al)=>{const b0=c.globalAlpha;c.globalAlpha=b0*(al==null?1:al);c.font=`700 ${size}px "Instrument Sans",sans-serif`;c.textAlign='center';c.fillStyle=col;c.fillText(String(Math.round(v)),x,y);c.globalAlpha=b0};
 SCN.sayisal=(c,W,H,f,t,h)=>{
  const A0=area(W,H,125),m=A0.m,u0=m?Math.min(W*.8,(H*.6-16-140)*.85):Math.min(W*.42,(A0.B-A0.T)*.95),A={...A0,u:u0,cx:m?W/2:W*.6,cy:m?140+u0*.42:A0.cy},acc=accOf(),{cx,cy,u}=A,L=Math.max(11,Math.min(14,W/32)),R=reduced()?0:1,fs=u*.2;
  let g=stg(f,0);if(g>0){c.globalAlpha=g;const k=1;
@@ -7791,7 +7791,7 @@ SCN.hiyeroglif=(c,W,H,f,t,h)=>{
  const fs=m?12:13,S1=Math.min(R.w,R.h*1.3);
  const hy=R.T+R.h*(m?0.7:0.68);
  const AF="'Amiri Quran','Scheherazade New',serif";
- const L=(txt,x,y,al,col,sz,w)=>{c.font=`${w||600} ${sz||fs}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.85)';c.fillText(txt,x,y)};
+ const L=(txt,x,y,al,col,sz,w)=>{c.font=`${w||600} ${sz||fs}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.85)';c.fillText(txt,x,y)};
  // --- gök (durgun) ---
  const dim=1-0.55*AL(f,4);
  let g=c.createLinearGradient(0,R.T-40,0,hy);g.addColorStop(0,'rgba(6,6,6,0)');g.addColorStop(1,RA(acc,0.13*dim));c.fillStyle=g;c.fillRect(0,R.T-40,W,hy-R.T+40);
@@ -7839,8 +7839,8 @@ SCN.hiyeroglif=(c,W,H,f,t,h)=>{
   const ink=1-seg(f,1.3,2.0);
   c.globalAlpha=pFade*ink;c.strokeStyle=INK;c.lineWidth=Math.max(1,S1/260);
   for(let r=0;r<2;r++)scrib(c,px-pw/2+16,py+ph*(0.2+r*0.2),pw-32,ph*0.13,r+3,1);
-  c.font=`italic 600 ${m?12:14}px Figtree,sans-serif`;c.fillStyle=INK;c.textAlign='center';c.fillText('“Heaven and earth weep for you”',px,py+ph*0.72);
-  c.font=`500 ${m?10:11}px Figtree,sans-serif`;c.fillStyle='rgba(58,37,18,.75)';c.fillText('Songs of Isis and Nephthys · c. 305 BC',px,py+ph*0.9);
+  c.font=`600 ${m?12:14}px "Instrument Sans",sans-serif`;c.fillStyle=INK;c.textAlign='center';c.fillText('“Heaven and earth weep for you”',px,py+ph*0.72);
+  c.font=`500 ${m?10:11}px "Instrument Sans",sans-serif`;c.fillStyle='rgba(58,37,18,.75)';c.fillText('Songs of Isis and Nephthys · c. 305 BC',px,py+ph*0.9);
   c.restore();c.restore();
  }
  /* f=1 · ayet kartı + yorum oku */
@@ -8105,7 +8105,7 @@ const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseI
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const accOf=()=>rgbOf('#E5B664');
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const glow=(c,x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,Math.max(1,r));g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
 const WATER=[90,170,215],DRY=[120,100,80];
@@ -8347,7 +8347,7 @@ MODS.kevser=(el,s)=>{
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:16px">
    <div style="display:grid;gap:10px;align-content:start"><small class="ref" style="font-weight:600">Apparent situation</small>${L.map((o,i)=>card('l',i,o)).join('')}</div>
    <div style="display:grid;gap:10px;align-content:start"><small class="ref" style="font-weight:600">The verse’s news</small>${R.map((o,i)=>card('r',i,o)).join('')}</div></div>
-  <div style="margin-top:16px"><button type="button" id="kvb" aria-expanded="false" style="font:500 15px Figtree,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer">A look at today</button>
+  <div style="margin-top:16px"><button type="button" id="kvb" aria-expanded="false" style="font:500 15px 'Instrument Sans',sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer">A look at today</button>
    <div class="card" id="kvn" hidden style="margin-top:10px"><p class="note" style="margin:0;font-size:15px;color:var(--ink)">${esc(M[5])}</p></div></div>
   <p class="note">Each card shows only what Meriç or the translation of the verse says. The drawing is illustrative and not to scale.</p>`;
  const sv=$('kvs');const acc=()=>getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#F28A3C';
@@ -8382,7 +8382,7 @@ MODS.belagat=(el,s)=>{
  const M=["Composition: The arrangement of sentences, the order of the words within sentences and the order of the relations between sentences are enough to show the “wonder” in the composition (nazm) of the Qur'an.", "Meaning: The balagha (eloquence) in the meaning of the Qur'an is a separate aspect.", "Style: The style of the Qur'an is not poetry, prose, oratory or rhymed prose (saj‘), but a manner of its own.", "Word eloquence: The words of the Qur'an have a fluent and smooth eloquence (fasahah); that it does not tire the reader even when recited again and again is the proof of this. The ten-letter word layastakhlifannahum is easy to pronounce because its letters come from different points of articulation (makhraj) and because of the order of its vowels, and the nine-letter word fasayakfikahumu’llah is easy to pronounce because of the repetition of the letters ya and qaf and the natural lengthening (madd) between the two qafs.", "Expression: Bayan is the part of balagha that teaches simile, metaphor and allusion; the inimitability (i'jaz) in the Qur'an's bayan is also counted as an aspect.", "Sound layer: fasilah = verse end; most fasilah letters are nun and mim, then the letters of lengthening (madd)."];const SY={"Balagha tiers (from al-Rummani)": "3", "Al-Rummani's balagha headings": "10", "Points of i'jaz in balagha": "5", "Letters in layastakhlifannahum": "10", "Letters in fasayakfikahumu’llah": "9"};
  const K=[['Composition',M[0]],['Meaning',M[1]],['Style',M[2]],['Word eloquence',M[3]],['Expression',M[4]]];
  const chips=[['Fasilah',M[5]],['Madd',M[5]],['Makhraj',"The ten-letter word layastakhlifannahum is easy to read because its letters come from different points of articulation (makhraj) and because of the order of its vowels."]];
- el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px" id="bk">${K.map((o,i)=>`<button type="button" data-i="${i}" aria-expanded="false" style="font:600 16px Figtree,sans-serif;min-height:56px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer">${esc(o[0])}</button>`).join('')}</div>
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px" id="bk">${K.map((o,i)=>`<button type="button" data-i="${i}" aria-expanded="false" style="font:600 16px 'Instrument Sans',sans-serif;min-height:56px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer">${esc(o[0])}</button>`).join('')}</div>
   <div class="card" id="bkt" style="margin-top:12px" aria-live="polite"><p class="note" style="margin:0">Click a card.</p></div>
   <h3 style="margin:22px 0 8px;font-size:17px">Sound layer</h3>
   <div class="seg" role="group" aria-label="Sound layer" id="bs">${chips.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(o[0])}</button>`).join('')}</div>
@@ -8406,10 +8406,10 @@ const cl=x=>Math.max(0,Math.min(1,x));
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
 const ayetKel=(k,i)=>{try{return S.ayet[k].ar.split(' ')[i]||''}catch(e){return ''}};
 const WH='rgba(255,255,255,';
-function fit(c,txt,x,y,maxW,size,col,al,wt){c.save();let s=size;c.font=`${wt||600} ${s}px Figtree,sans-serif`;while(s>9&&c.measureText(txt).width>maxW){s--;c.font=`${wt||600} ${s}px Figtree,sans-serif`}c.textAlign=al||'center';c.fillStyle=col;c.fillText(txt,x,y);c.restore()}
+function fit(c,txt,x,y,maxW,size,col,al,wt){c.save();let s=size;c.font=`${wt||600} ${s}px "Instrument Sans",sans-serif`;while(s>9&&c.measureText(txt).width>maxW){s--;c.font=`${wt||600} ${s}px "Instrument Sans",sans-serif`}c.textAlign=al||'center';c.fillStyle=col;c.fillText(txt,x,y);c.restore()}
 function arab(c,txt,x,y,size,col){c.save();c.direction='rtl';c.textAlign='center';c.fillStyle=col||WH+'.92)';c.font=`${size}px 'Amiri Quran','Scheherazade New',serif`;c.fillText(txt,x,y);c.restore()}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function qmark(c,x,y,size,col){c.save();c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText('?',x,y);c.restore()}
+function qmark(c,x,y,size,col){c.save();c.font=`700 ${size}px "Instrument Sans",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText('?',x,y);c.restore()}
 const mkr=s=>()=>(s=s*16807%2147483647)/2147483647;
 
 /* ================= PARMAK İZİ ================= */
@@ -8550,7 +8550,7 @@ SCN['on-lob']=(c,W,H,f,t,h)=>{
    const sh=cl((f-(2.7+i*0.2))*3);if(f<=3.99&&i>=2){}
    c.globalAlpha=cl((f-2.7)*2)*ap;
    rr(c,lx0,y,lw,rh,8);c.fillStyle='rgba(255,255,255,.04)';c.fill();c.strokeStyle=ap>0.9?RA(acc,1):WH+'.2)';c.lineWidth=ap>0.9?2:1;c.stroke();
-   c.fillStyle=ap>0.9?RA(acc,1):WH+'.5)';c.beginPath();c.arc(lx0+22,y+rh/2,11,0,7);c.fill();c.fillStyle='#060606';c.font='700 13px Figtree,sans-serif';c.textAlign='center';c.fillText(String(i+1),lx0+22,y+rh/2+5);
+   c.fillStyle=ap>0.9?RA(acc,1):WH+'.5)';c.beginPath();c.arc(lx0+22,y+rh/2,11,0,7);c.fill();c.fillStyle='#060606';c.font='700 13px "Instrument Sans",sans-serif';c.textAlign='center';c.fillText(String(i+1),lx0+22,y+rh/2+5);
    fit(c,OLC[i],lx0+42,y+rh/2+5,lw-60,m?14:16,'#fff','left')}
   c.restore()}
  a=cl((f-4.6)*1.6);
@@ -8666,9 +8666,9 @@ const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseI
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const WH='rgba(255,255,255,';
 const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?H*0.6:H-60;return {m,T,B,cx:m?W/2:W*0.58,cy:(T+B)/2,w:m?W*0.9:W*0.62,h:B-T}};
-function fit(c,txt,x,y,maxW,size,col,al,wt){c.save();let s=size;c.font=`${wt||600} ${s}px Figtree,sans-serif`;while(s>9&&c.measureText(txt).width>maxW){s--;c.font=`${wt||600} ${s}px Figtree,sans-serif`}c.textAlign=al||'center';c.fillStyle=col;c.fillText(txt,x,y);c.restore()}
+function fit(c,txt,x,y,maxW,size,col,al,wt){c.save();let s=size;c.font=`${wt||600} ${s}px "Instrument Sans",sans-serif`;while(s>9&&c.measureText(txt).width>maxW){s--;c.font=`${wt||600} ${s}px "Instrument Sans",sans-serif`}c.textAlign=al||'center';c.fillStyle=col;c.fillText(txt,x,y);c.restore()}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function qmark(c,x,y,size,col){c.save();c.font=`700 ${size}px Figtree,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText('?',x,y);c.restore()}
+function qmark(c,x,y,size,col){c.save();c.font=`700 ${size}px "Instrument Sans",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText('?',x,y);c.restore()}
 /* temsilî deri kesiti: lv 0 yanıksız, 1 yüzeyel, 2 yüzeyel kısmi, 3 derin kısmi, 4 tam kalınlık (sürekli ara değer alır) */
 const DEPTH=[0,0.2,0.4,0.68,1];
 function depthOf(lv){const i=Math.min(3,Math.floor(lv)),u=lv-i;return lerp(DEPTH[i],DEPTH[i+1],u)}
@@ -8774,7 +8774,7 @@ const area=(W,H,T)=>{const m=H>W;T=m?Math.min(T,70):Math.max(34,T-66);const B=m?
 const rgbOf=hx=>{hx=(hx||'').trim();if(/^#[0-9a-f]{6}$/i.test(hx))return [parseInt(hx.slice(1,3),16),parseInt(hx.slice(3,5),16),parseInt(hx.slice(5,7),16)];return [242,138,60]};
 const RA=(r,a)=>`rgba(${r[0]},${r[1]},${r[2]},${a})`;
 const AL=(f,k)=>cl(1.5-Math.abs(f-k)*2.4);
-const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px Figtree,sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
+const lab=(c,txt,x,y,al,col,size)=>{c.font=`600 ${size||13}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.fillStyle=col||'rgba(255,255,255,.88)';c.fillText(txt,x,y)};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const glow=(c,x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,Math.max(1,r));g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
 const REFS=['114:1','114:2','114:3','114:4','114:5','114:6'];
@@ -9182,7 +9182,7 @@ function draw(c,W,H,f,t,opt){opt=opt||{};
  c.restore();
 
  // ---- ekran katmanı (sabit boyutlu etiketler) ----
- const L=Math.max(11,Math.min(13,W/34)),lab=(s,x,y,al,a,col,sz,w)=>{if(a<.02)return;c.save();c.globalAlpha=a;c.font=`${w||600} ${sz||L}px Figtree,sans-serif`;c.textAlign=al||'center';c.lineWidth=3;c.strokeStyle='rgba(6,6,6,.85)';c.strokeText(s,x,y);c.fillStyle=col||'rgba(255,255,255,.9)';c.fillText(s,x,y);c.restore()};
+ const L=Math.max(11,Math.min(13,W/34)),lab=(s,x,y,al,a,col,sz,w)=>{if(a<.02)return;c.save();c.globalAlpha=a;c.font=`${w||600} ${sz||L}px "Instrument Sans",sans-serif`;c.textAlign=al||'center';c.lineWidth=3;c.strokeStyle='rgba(6,6,6,.85)';c.strokeText(s,x,y);c.fillStyle=col||'rgba(255,255,255,.9)';c.fillText(s,x,y);c.restore()};
  const pin=(x,y,dx,dy,s,a,col)=>{if(a<.02)return;c.save();c.globalAlpha=a;c.strokeStyle=col||'rgba(255,255,255,.55)';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.lineTo(x+dx+(dx>0?14:-14),y+dy);c.stroke();c.fillStyle=col||'#fff';c.beginPath();c.arc(x,y,2.5,0,7);c.fill();c.restore();lab(s,x+dx+(dx>0?18:-18),y+dy+4,dx>0?'left':'right',a,col)};
  // z harfleri
  const zA=Math.max(on(f,0),on(f,5)*.7,on(f,3)*.6);if(zA>0&&!opt.mod)ears.forEach((e,i)=>{for(let j=0;j<3;j++){const p=((t*.00025*R+j/3+i*.21)%1),q=P(e[2]+.02+p*.06,e[3]-.06-p*.2);lab('z',q[0],q[1],'center',zA*(1-p)*.8,'rgba(255,255,255,.85)',L+2+p*8,700)}});
@@ -10658,7 +10658,7 @@ false&&G3.wrap('irem',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(40
   fade(S.city,a1+a2+a0*.2);S.city.position.x=lerp(0,-1.4,ease(seg(f,1.5,2)));fade(S.box,a2);fade(S.pp,a3);fade(S.pal,a4+a5*.2);
   S.cam.position.set(Math.sin(TT*.00005)*1.2,.8,10);S.cam.lookAt(0,-.2,0);
   G3.render(c,W,H,S.sc,S.cam,A.cx,A.cy);
-  const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);const PL=(t,x,y,al,a,col,sz,w)=>{if(a<.02)return;sz=sz||L;c.save();c.font=`${w||600} ${sz}px Figtree,sans-serif`;const tw=c.measureText(t).width;c.globalAlpha=a;c.fillStyle='rgba(12,8,4,.62)';c.beginPath();c.roundRect?c.roundRect(x-tw/2-9,y-sz-3,tw+18,sz+11,9):c.rect(x-tw/2-9,y-sz-3,tw+18,sz+11);c.fill();c.restore();G3.lab(c,t,x,y,al,a,col,sz,w)};
+  const L=L0(W),P=v=>G3.proj(new T.Vector3(...v),S.cam,W,H);const PL=(t,x,y,al,a,col,sz,w)=>{if(a<.02)return;sz=sz||L;c.save();c.font=`${w||600} ${sz}px "Instrument Sans",sans-serif`;const tw=c.measureText(t).width;c.globalAlpha=a;c.fillStyle='rgba(12,8,4,.62)';c.beginPath();c.roundRect?c.roundRect(x-tw/2-9,y-sz-3,tw+18,sz+11,9):c.rect(x-tw/2-9,y-sz-3,tw+18,sz+11);c.fill();c.restore();G3.lab(c,t,x,y,al,a,col,sz,w)};
   let q=P([0,1.6,0]);G3.lab(c,'?',q[0],q[1],'center',a0,RGBA(acc,1),A.m?80:110,800);arT(c,AY('89:6',5),q[0],q[1]+80,A.m?34:44,'rgba(255,255,255,.9)',a0);PL(LI.ad,q[0],q[1]+108,'center',a0,'rgba(255,255,255,.85)',L);
   q=P([0,-2.4,1]);q[1]-=34;arT(c,AY('89:7',0),q[0]-60,q[1],A.m?32:42,'#F5A36A',a1);arT(c,AY('89:7',2),q[0]+60,q[1],A.m?32:42,'#F5A36A',a1);q=P([0,-2.4,1]);PL(LI.ir,q[0],q[1]+22,'center',a1,'rgba(255,255,255,.85)',L);
   q=P([3.4,0,0]);G3.lab(c,'?',q[0],q[1]+16,'center',a2,'rgba(255,255,255,.6)',L+24,800);q=P([3.4,-2.3,1]);PL(LI.bz,q[0],q[1]+22,'center',a2,RGBA(acc,1),L);
@@ -10925,10 +10925,10 @@ const AY=(ref,i)=>{try{return (S.ayet[ref].ar.split(' ')[i])||''}catch(e){return
 const AYS=(ref,a,b)=>{try{return S.ayet[ref].ar.split(' ').slice(a,b).join(' ')}catch(e){return ''}};
 const arT=(c,txt,x,y,size,col,a)=>{if(!txt||a<.02)return;c.save();c.globalAlpha*=a;c.font=`${size}px "Amiri Quran","Scheherazade New",serif`;c.textAlign='center';c.fillStyle=col;try{c.direction='rtl'}catch(e){}c.shadowColor='rgba(0,0,0,.95)';c.shadowBlur=12;c.fillText(txt,x,y);c.restore()};
 // koyu zeminli etiket
-const tag=(c,txt,x,y,a,col,size,w)=>{if(a<.02||!txt)return;size=size||13;c.save();c.font=`${w||600} ${size}px Figtree,sans-serif`;const tw=c.measureText(txt).width;{const cw=c.canvas.width/(c.getTransform().a||1);x=hudSol(cw,y-size-4,tw+20,x+tw/2+10)-tw/2-10;const pay=cw&&cw<=760&&tw<cw-68?34:14;if(cw)x=Math.min(x,cw-tw/2-pay);x=Math.max(x,tw/2+pay)}c.globalAlpha=a;c.fillStyle='rgba(10,8,6,.72)';c.strokeStyle=col||'rgba(255,255,255,.25)';c.lineWidth=1;c.beginPath();const bx=x-tw/2-10,by=y-size-4,bw=tw+20,bh=size+12;c.roundRect?c.roundRect(bx,by,bw,bh,bh/2):c.rect(bx,by,bw,bh);c.fill();c.globalAlpha=a*.6;c.stroke();c.restore();G3.lab(c,txt,x,y,'center',a,col||'#fff',size,w)};
+const tag=(c,txt,x,y,a,col,size,w)=>{if(a<.02||!txt)return;size=size||13;c.save();c.font=`${w||600} ${size}px "Instrument Sans",sans-serif`;const tw=c.measureText(txt).width;{const cw=c.canvas.width/(c.getTransform().a||1);x=hudSol(cw,y-size-4,tw+20,x+tw/2+10)-tw/2-10;const pay=cw&&cw<=760&&tw<cw-68?34:14;if(cw)x=Math.min(x,cw-tw/2-pay);x=Math.max(x,tw/2+pay)}c.globalAlpha=a;c.fillStyle='rgba(10,8,6,.72)';c.strokeStyle=col||'rgba(255,255,255,.25)';c.lineWidth=1;c.beginPath();const bx=x-tw/2-10,by=y-size-4,bw=tw+20,bh=size+12;c.roundRect?c.roundRect(bx,by,bw,bh,bh/2):c.rect(bx,by,bw,bh);c.fill();c.globalAlpha=a*.6;c.stroke();c.restore();G3.lab(c,txt,x,y,'center',a,col||'#fff',size,w)};
 const P3=(S,W,H)=>v=>G3.proj(v.isVector3?v:new T.Vector3(v[0],v[1],v[2]),S.cam,W,H);
 const clampX=(x,W)=>Math.max(70,Math.min(W-70,x));
-const W3=(id,b,fr)=>G3.wrap(id,b,(S,c,W,H,f,t,A)=>{if(S.cam){const z=A.m?(S.mz||.72):1;if(S.cam.zoom!==z){S.cam.zoom=z}}const l0=G3.lab;G3.lab=(c2,txt,x,y,al,a,col,size,w)=>{if(a>=.02&&txt){c2.save();c2.font=`${w||600} ${size||13}px Figtree,sans-serif`;const tw=c2.measureText(txt).width;c2.restore();al=al||'center';const lo=al=='center'?tw/2+6:al=='left'?6:tw+6,hi=al=='center'?W-tw/2-6:al=='left'?W-tw-6:W-6;if(lo<hi)x=Math.max(lo,Math.min(hi,x))}l0(c2,txt,x,y,al,a,col,size,w)};try{fr(S,c,W,H,f,t,A)}finally{G3.lab=l0}});
+const W3=(id,b,fr)=>G3.wrap(id,b,(S,c,W,H,f,t,A)=>{if(S.cam){const z=A.m?(S.mz||.72):1;if(S.cam.zoom!==z){S.cam.zoom=z}}const l0=G3.lab;G3.lab=(c2,txt,x,y,al,a,col,size,w)=>{if(a>=.02&&txt){c2.save();c2.font=`${w||600} ${size||13}px "Instrument Sans",sans-serif`;const tw=c2.measureText(txt).width;c2.restore();al=al||'center';const lo=al=='center'?tw/2+6:al=='left'?6:tw+6,hi=al=='center'?W-tw/2-6:al=='left'?W-tw-6:W-6;if(lo<hi)x=Math.max(lo,Math.min(hi,x))}l0(c2,txt,x,y,al,a,col,size,w)};try{fr(S,c,W,H,f,t,A)}finally{G3.lab=l0}});
 const glowSpr=(col,s,op)=>G3.sprite(col,s,op);
 const tube=(pts,r,n)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>v.isVector3?v:new T.Vector3(...v))),n||48,r,10,false);
 const shader=(frag,uni,opt)=>new T.ShaderMaterial(Object.assign({transparent:true,depthWrite:false,uniforms:Object.assign({t:{value:0},o:{value:1}},uni||{}),vertexShader:'varying vec2 vU;varying vec3 vP;varying vec3 vN;varying vec3 vV;void main(){vU=uv;vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:frag},opt||{}));
@@ -11073,7 +11073,7 @@ W3('parmak-izi',()=>{const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.05
  const fin=fingerMesh(0);fin.position.y=0;sc.add(fin);
  const trio=new T.Group();sc.add(trio);[0,1,2].forEach(k=>{const f=fingerMesh(k);f.position.set((k-1)*1.25,0,0);f.scale.setScalar(.8);trio.add(f)});
  // iz kartı ve büyüteç
- const card=new T.Group();sc.add(card);{const tex=canvasTex(1024,640,(x,w,h)=>{x.fillStyle='#f3efe6';x.fillRect(0,0,w,h);x.strokeStyle='#b8b0a0';x.lineWidth=2;for(let i=0;i<5;i++){x.strokeRect(30+i*196,40,180,240);x.strokeRect(30+i*196,330,180,240)}x.fillStyle='#8a8070';x.font='20px Figtree,sans-serif';const pc=[0,1,2,1,0,2,1,0,1,2];pc.forEach((tp,i)=>{const cvp=printCanvas(tp,150,200,[30,30,40]);x.globalAlpha=.85;x.drawImage(cvp,45+(i%5)*196,60+Math.floor(i/5)*290,150,200);x.globalAlpha=1})});
+ const card=new T.Group();sc.add(card);{const tex=canvasTex(1024,640,(x,w,h)=>{x.fillStyle='#f3efe6';x.fillRect(0,0,w,h);x.strokeStyle='#b8b0a0';x.lineWidth=2;for(let i=0;i<5;i++){x.strokeRect(30+i*196,40,180,240);x.strokeRect(30+i*196,330,180,240)}x.fillStyle='#8a8070';x.font='20px "Instrument Sans",sans-serif';const pc=[0,1,2,1,0,2,1,0,1,2];pc.forEach((tp,i)=>{const cvp=printCanvas(tp,150,200,[30,30,40]);x.globalAlpha=.85;x.drawImage(cvp,45+(i%5)*196,60+Math.floor(i/5)*290,150,200);x.globalAlpha=1})});
   const pl=new T.Mesh(new T.PlaneGeometry(5,3.12),new T.MeshStandardMaterial({map:tex,roughness:.9}));card.add(pl);const desk=new T.Mesh(new T.PlaneGeometry(14,9),new T.MeshStandardMaterial({color:0x3a2a1e,roughness:.8}));desk.position.z=-.02;card.add(desk);
   const mg=new T.Group();card.add(mg);const ring=new T.Mesh(new T.TorusGeometry(.6,.06,16,64),new T.MeshPhysicalMaterial({color:0x2a2a2a,metalness:.7,roughness:.3}));mg.add(ring);const glass=new T.Mesh(new T.CircleGeometry(.58,48),new T.MeshPhysicalMaterial({color:0xddeeff,roughness:0,transparent:true,opacity:.18,clearcoat:1}));mg.add(glass);const hd=new T.Mesh(new T.CylinderGeometry(.07,.08,1.2,16),new T.MeshStandardMaterial({color:0x5a3a22,roughness:.6}));hd.position.set(.75,-.75,0);hd.rotation.z=Math.PI/4;mg.add(hd);mg.position.z=.5;card.userData.mg=mg;card.rotation.x=-.55}
  return {sc,cam,bones,fin,trio,card}},
@@ -12915,7 +12915,7 @@ window.KM_STEPS_DATA={"aci":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"
     opts = opts || {};
     const fs = opts.fs || 11.5;
     ctx.save();
-    ctx.font = `${opts.w || 600} ${fs}px var(--yz, "Familjen Grotesk", system-ui, sans-serif)`;
+    ctx.font = `${opts.w || 600} ${fs}px "Instrument Sans", system-ui, sans-serif`;
     const tw = ctx.measureText(text).width;
     const px = 8, py = 3.5, bw = tw + px * 2, bh = fs + py * 2;
     let bx = x - bw / 2;

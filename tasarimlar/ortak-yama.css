@@ -319,9 +319,32 @@ input[type=range]::-moz-range-thumb {
   margin: 0;
 }
 
-/* 6. Kaydırmalı başlık üstünde AI rozeti yok; tüm serif başlıklar kesinlikle DİK */
-h1, h2, h3, h4 {
+/* 6. Kaydırmalı başlık üstünde AI rozeti yok; tüm serif başlıklar ve alıntılar kesinlikle DİK (Prata 400) */
+h1, h2, h3, .ust .ad, .dur-y b, .kom b, .tml-o b, .tml-k b,
+.hud-v, .dz .hud-v, .next strong, .imza-ft span {
+  font-family: var(--yz-baslik, Georgia, serif) !important;
+  font-weight: 400 !important;
   font-style: normal !important;
+  letter-spacing: -0.015em;
+}
+.hud-v, .dz .hud-v {
+  line-height: 1.14 !important;
+  letter-spacing: -0.015em !important;
+}
+h4 {
+  font-style: normal !important;
+}
+.tml-q, .an-a, .an-a *, .q .en, .pq p.t.en, .qi {
+  font-style: normal !important;
+}
+/* Sayısal sayaçlar ve metriklerde tabular-nums + -0.03em */
+.der-olcu, .kat-irtifa, .der-m .on,
+.drk-b small, .dur-y small, .tml-k small, .mushaf-kutu .ref, .verse .vref, .ref,
+.hud-n, .dz-o, .dio-thumb-n, .zm-b b, .gap .big, .zc .big, .dan .big,
+.rs-yb b, .rs-cells li, .read strong, #mod .read strong, .tl li button b,
+.chips button span, .kick, .ank a, .sart-i .n {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.03em !important;
 }
 .zm {
   border-radius: var(--r-lg);
@@ -346,11 +369,11 @@ h1, h2, h3, h4 {
 .imza-ft span {
   display: block;
   font-family: var(--yz-baslik, Georgia, serif);
-  font-weight: 700;
+  font-weight: 400;
   font-style: normal;
   font-size: clamp(2.6rem, 9.6vw, 8.8rem);
-  line-height: 0.94;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 .olcu button, .olcu a {

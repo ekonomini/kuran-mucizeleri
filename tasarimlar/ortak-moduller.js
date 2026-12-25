@@ -24,7 +24,7 @@
     opts = opts || {};
     const fs = opts.fs || 11.5;
     ctx.save();
-    ctx.font = `${opts.w || 600} ${fs}px var(--yz, "Familjen Grotesk", system-ui, sans-serif)`;
+    ctx.font = `${opts.w || 600} ${fs}px "Instrument Sans", system-ui, sans-serif`;
     const tw = ctx.measureText(text).width;
     const px = 8, py = 3.5, bw = tw + px * 2, bh = fs + py * 2;
     let bx = x - bw / 2;

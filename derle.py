@@ -71,6 +71,14 @@ def kisalt(t):
     return re.sub(r"[\s,;:.]+\S*$", "", t[:158]) + "…"
 
 
+def get_unicode_ranges():
+    yazi_css = oku(os.path.join(CACHE_ROOT, "assets", "yazi", "yazi.css"))
+    araliklar = re.findall(r"unicode-range:([^}]+)}", yazi_css)
+    LATIN = next(a for a in araliklar if a.startswith("U+0000"))
+    EXT = next(a for a in araliklar if a.startswith("U+0100"))
+    return LATIN, EXT
+
+
 def copy_static_assets():
     os.makedirs(ASSETS_DIR, exist_ok=True)
     # Temel dosyalar
@@ -79,14 +87,55 @@ def copy_static_assets():
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(ASSETS_DIR, fn))
 
-    # assets/yazi
+    # assets/yazi — yalnız Amiri Quran + yerel Prata & Instrument Sans (eski fontları temizle)
     yazi_dst = os.path.join(ASSETS_DIR, "yazi")
-    shutil.copytree(os.path.join(CACHE_ROOT, "assets", "yazi"), yazi_dst, dirs_exist_ok=True)
-    # Tasarım yazı tipleri (Gentium Book Plus, Schibsted Grotesk, Familjen Grotesk)
-    tyazi_src = os.path.join(CACHE_ROOT, "tasarimlar", "yazi")
-    for fn in sorted(os.listdir(tyazi_src)):
-        if any(fn.startswith(p) for p in ("gentium-book-plus-", "schibsted-grotesk-", "familjen-grotesk-", "LISANS-")):
-            shutil.copy2(os.path.join(tyazi_src, fn), os.path.join(yazi_dst, fn))
+    os.makedirs(yazi_dst, exist_ok=True)
+    keep_files = {
+        "amiri-quran-arabic.woff2",
+        "amiri-quran-latin.woff2",
+        "LISANS-amiri-quran.txt",
+        "prata-latin-400-normal.woff2",
+        "prata-latin-ext-400-normal.woff2",
+        "instrument-sans-latin-wght-normal.woff2",
+        "instrument-sans-latin-ext-wght-normal.woff2",
+        "LISANS-prata.txt",
+        "LISANS-instrument-sans.txt",
+        "yazi.css",
+    }
+    for fn in os.listdir(yazi_dst):
+        if fn not in keep_files:
+            fp = os.path.join(yazi_dst, fn)
+            if os.path.isfile(fp):
+                os.remove(fp)
+
+    for fn in ("amiri-quran-arabic.woff2", "amiri-quran-latin.woff2", "LISANS-amiri-quran.txt"):
+        shutil.copy2(os.path.join(CACHE_ROOT, "assets", "yazi", fn), os.path.join(yazi_dst, fn))
+
+    tyazi_src = os.path.join(TAS_ROOT, "yazi")
+    for fn in (
+        "prata-latin-400-normal.woff2",
+        "prata-latin-ext-400-normal.woff2",
+        "instrument-sans-latin-wght-normal.woff2",
+        "instrument-sans-latin-ext-wght-normal.woff2",
+        "LISANS-prata.txt",
+        "LISANS-instrument-sans.txt",
+    ):
+        shutil.copy2(os.path.join(tyazi_src, fn), os.path.join(yazi_dst, fn))
+
+    # assets/yazi/yazi.css — Amiri Quran satırlarını aynen koru, Figtree yerine Prata + Instrument Sans yaz
+    src_yazi_css = oku(os.path.join(CACHE_ROOT, "assets", "yazi", "yazi.css"))
+    amiri_lines = [ln for ln in src_yazi_css.splitlines() if "Amiri Quran" in ln]
+    LATIN, EXT = get_unicode_ranges()
+    yazi_css_out = "\n".join([
+        "/* Yazı tipleri siteyle birlikte gelir, dış sunucuya istek atılmaz. Lisans: SIL OFL 1.1 (LISANS-*.txt) */",
+        f"@font-face{{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;src:url(prata-latin-ext-400-normal.woff2) format('woff2');unicode-range:{EXT}}}",
+        f"@font-face{{font-family:'Prata';font-style:normal;font-weight:400;font-display:swap;src:url(prata-latin-400-normal.woff2) format('woff2');unicode-range:{LATIN}}}",
+        f"@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(instrument-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:{EXT}}}",
+        f"@font-face{{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(instrument-sans-latin-wght-normal.woff2) format('woff2');unicode-range:{LATIN}}}",
+        *amiri_lines,
+        "",
+    ])
+    yaz(os.path.join(yazi_dst, "yazi.css"), yazi_css_out)
 
     # assets/kart
     kart_src = os.path.join(CACHE_ROOT, "assets", "kart")
@@ -95,10 +144,7 @@ def copy_static_assets():
 
 
 def build_font_faces():
-    yazi_css = oku(os.path.join(CACHE_ROOT, "assets", "yazi", "yazi.css"))
-    araliklar = re.findall(r"unicode-range:([^}]+)}", yazi_css)
-    LATIN = next(a for a in araliklar if a.startswith("U+0000"))
-    EXT = next(a for a in araliklar if a.startswith("U+0100"))
+    LATIN, EXT = get_unicode_ranges()
 
     def face(ad, dosya_kalip, agirlik, stil="normal"):
         parts = []
@@ -112,11 +158,8 @@ def build_font_faces():
         return "\n".join(parts)
 
     return "\n".join([
-        face("Gentium Book Plus", "gentium-book-plus-*-400-normal", "400"),
-        face("Gentium Book Plus", "gentium-book-plus-*-700-normal", "700"),
-        face("Gentium Book Plus", "gentium-book-plus-*-400-italic", "400", "italic"),
-        face("Schibsted Grotesk", "schibsted-grotesk-*-wght-normal", "400 900"),
-        face("Familjen Grotesk", "familjen-grotesk-*-wght-normal", "400 700"),
+        face("Prata", "prata-*-400-normal", "400"),
+        face("Instrument Sans", "instrument-sans-*-wght-normal", "400 700"),
     ])
 
 
@@ -328,6 +371,13 @@ def patch_app(lang):
     if "if(!gor()){" not in s:
         raise RuntimeError(f"if(!gor()){{ bulunamadı ({lang})")
     s = s.replace("if(!gor()){", "if(!gor()||!cv.width||!cv.height){")
+    s = s.replace("style=\"font:500 15px Figtree,sans-serif", "style=\"font:500 15px 'Instrument Sans',sans-serif")
+    s = s.replace("style=\"font:600 16px Figtree,sans-serif", "style=\"font:600 16px 'Instrument Sans',sans-serif")
+    s = s.replace("document.fonts.load('italic 400 30px Figtree')", "document.fonts.load('400 30px \"Instrument Sans\"')")
+    s = s.replace("italic 400 ${mz}px Figtree,sans-serif", '400 ${mz}px "Instrument Sans",sans-serif')
+    s = s.replace("italic 600 ${m?12:14}px Figtree,sans-serif", '600 ${m?12:14}px "Instrument Sans",sans-serif')
+    s = s.replace("Figtree,sans-serif", '"Instrument Sans",sans-serif')
+    s = s.replace("px Figtree", 'px "Instrument Sans"')
     return s
 
 
@@ -379,8 +429,27 @@ def main():
     anl_json = json.dumps(anl_dict, ensure_ascii=False, separators=(",", ":"))
     print(f"Ayrıntılı anlatım: {len(anl_dict)}")
 
-    site_css = oku(os.path.join(ASSETS_DIR, "site.css")).replace("Figtree,", "var(--yz),")
-    ortak_css = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.css"))
+    site_css = oku(os.path.join(ASSETS_DIR, "site.css"))
+    site_css = (
+        ":root{--yz:'Instrument Sans',system-ui,sans-serif;--yz-baslik:'Prata',Georgia,serif}\n"
+        + site_css
+        .replace("Figtree,system-ui,sans-serif", "var(--yz)")
+        .replace("Figtree,sans-serif", "var(--yz)")
+        .replace("Figtree,", "var(--yz),")
+        .replace("Figtree", "var(--yz)")
+        .replace(
+            "h1,h2,h3{font-family:var(--yz);font-weight:700;letter-spacing:-.025em;text-wrap:balance}",
+            "h1,h2,h3{font-family:var(--yz-baslik);font-weight:400;font-style:normal;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}",
+        )
+        .replace("font-style:italic", "font-style:normal")
+    )
+    yaz(os.path.join(ASSETS_DIR, "site.css"), site_css)
+
+    ortak_css = (
+        oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.css"))
+        .replace(":root{--yz:Figtree}", ":root{--yz:'Instrument Sans',system-ui,sans-serif;--yz-baslik:'Prata',Georgia,serif}")
+        .replace(".zm-b b{font-variant-numeric:proportional-nums}", "")
+    )
     ortak_yama_css = oku(os.path.join(TAS_ROOT, "ortak-yama.css"))
     tcss_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.css"))
     ortak_diorama_css = oku(os.path.join(TAS_ROOT, "ortak-diorama.css"))
@@ -435,6 +504,11 @@ def main():
         ])
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.js"), final_js)
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.css"), final_css)
+        for bad in ("Figtree", "Gentium Book Plus", "Schibsted Grotesk", "Familjen Grotesk"):
+            if bad in final_css:
+                raise RuntimeError(f"Eski font adı CSS içinde kaldı ({lang}): {bad}")
+            if bad in final_js:
+                raise RuntimeError(f"Eski font adı JS içinde kaldı ({lang}): {bad}")
         print(f"OK assets/tasarim-{lang}.js ({len(final_js)/1e6:.2f} MB) & .css ({len(final_css)/1024:.1f} KB)")
 
     V = {
