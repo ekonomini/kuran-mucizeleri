@@ -758,7 +758,7 @@ function adimGezgini(kap,yuzey,yazi,git){
  dinle(kap,'pointerup',e=>{const b=bas;bas=null;if(!b)return;const dx=e.clientX-b.x,dy=e.clientY-b.y,X=Math.abs(dx),Y=Math.abs(dy);
   if(X>40&&X>Y*1.5)return iste(k+(dx<0?1:-1));
   if(X<10&&Y<10&&!b.kayan&&performance.now()-b.t<400&&yuzey.contains(e.target)){const r=yuzey.getBoundingClientRect();iste(k+(e.clientX-r.left<r.width*.35?-1:1))}});
- return {goster,adim:()=>k,kapat(){ac.abort();alan.remove();tum.remove();ok.forEach(o=>o.remove())}};
+ return {goster,iste,adim:()=>k,kapat(){ac.abort();alan.remove();tum.remove();ok.forEach(o=>o.remove())}};
 }
 function telefonSahnesi(sw,N,k0){
  const sahne=sw.querySelector('.sahne'),hud=sw.querySelector('.hud'),yazi=[...sw.querySelectorAll('.adim-kart')].map(k=>k.innerHTML);
@@ -766,7 +766,7 @@ function telefonSahnesi(sw,N,k0){
  const git=k=>{bas=k===0?0:k-Math.sign(k-hedef);yer=bas;hedef=k;t0=-1}; // hızlı dokunuşta aradaki adımlar oynatılmaz
  const yuzey=document.createElement('div');yuzey.className='dz-yuz';sahne.append(yuzey);
  const g=adimGezgini(sahne,yuzey,yazi,git);sw.classList.add('dz');hud.setAttribute('aria-live','off');g.goster(k0);
- return {adim:g.adim,
+ return {adim:g.adim,git:g.iste,
   yer(t,red){if(yer!==hedef){if(t0<0)t0=t;const q=red?1:Math.min(1,(t-t0)/1100);yer=q>=1?hedef:bas+(hedef-bas)*SH.ease(q)}return yer/(N-1)},
   kapat(){g.kapat();yuzey.remove();sw.classList.remove('dz');hud.setAttribute('aria-live','polite')}};
 }
@@ -11344,7 +11344,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dn"]')
 addEventListener('scroll',()=>{const d=document.documentElement,m=d.scrollHeight-d.clientHeight;$('prog').style.width=(m>0?d.scrollTop/m*100:0)+'%'},{passive:true});
 addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,summary,[tabindex="0"],#mod,.scroll'))return;const h=simdi;const i=S.sections.findIndex(s=>s.id===h);
  if(e.key==='ArrowRight'){git(i<S.sections.length-1?S.sections[i+1].id:'')}if(e.key==='ArrowLeft'){git(i>0?S.sections[i-1].id:'')}});
-const KM_ROOT=(()=>{const d=document.documentElement.dataset.gorsel;return d?new URL(d,location.href).href:new URL('./',location.href).href})();window.KM_ROOT=KM_ROOT;const KM_IDS=["aci","ari","ayrilma","berzah","bulut","ciftler","dag-hareket","dag-kazik","dalga","demir","direksiz","embriyo","firavun","genisleme","geri-donduren","giris","gul","hiyeroglif","irem","korunmusluk","meni","meydan-okuma","on-lob","orumcek","parmak-izi","petrol","pulsar","rum","ruzgar","sayisal","sudan","tavan","uclar","uyku","yeralti","yorunge","yukselme","yuvarlak","zaman"];const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));
+const KM_ROOT=(()=>{const d=document.documentElement.dataset.gorsel;return d?new URL(d,location.href).href:new URL('./',location.href).href})();window.KM_ROOT=KM_ROOT;const KM_IDS=["aci","ari","ayrilma","berzah","bulut","ciftler","dag-hareket","dag-kazik","dalga","demir","direksiz","embriyo","firavun","genisleme","geri-donduren","giris","gul","hiyeroglif","irem","korunmusluk","meni","meydan-okuma","on-lob","orumcek","parmak-izi","petrol","pulsar","rum","ruzgar","sayisal","sudan","tavan","uclar","uyku","yeralti","yorunge","yukselme","yuvarlak","zaman"];window.KM_ADIM_SET=new Set(["aci-2","aci-3","aci-4","aci-5","aci-6","ari-2","ari-3","ari-4","ari-5","ari-6","ayrilma-2","ayrilma-3","ayrilma-4","ayrilma-5","ayrilma-6","berzah-2","berzah-3","berzah-4","berzah-5","bulut-2","bulut-3","bulut-4","bulut-5","bulut-6","ciftler-2","ciftler-3","ciftler-4","ciftler-5","ciftler-6","dag-hareket-2","dag-hareket-3","dag-hareket-4","dag-hareket-5","dag-hareket-6","dag-kazik-2","dag-kazik-3","dag-kazik-4","dag-kazik-5","dag-kazik-6","dalga-2","dalga-3","dalga-4","dalga-5","dalga-6","demir-2","demir-3","demir-4","demir-5","demir-6","direksiz-2","direksiz-3","direksiz-4","direksiz-5","direksiz-6","embriyo-2","embriyo-3","embriyo-4","embriyo-5","firavun-2","firavun-3","firavun-4","firavun-5","firavun-6","genisleme-2","genisleme-3","genisleme-4","genisleme-5","genisleme-6","geri-donduren-2","geri-donduren-3","geri-donduren-4","geri-donduren-5","geri-donduren-6","gul-2","gul-3","gul-4","gul-5","gul-6","hiyeroglif-2","hiyeroglif-3","hiyeroglif-4","hiyeroglif-5","hiyeroglif-6","irem-3","irem-6","tavan-2","tavan-3","tavan-4","tavan-5","tavan-6"]);const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));
 const ANLATIM={"aci":{"bolumler":[{"baslik":"Ayet neyi anlatıyor?","paragraflar":[{"m":"Ayet, inkâr edenlerin ahirette göreceği azabı anlatır. Derileri yanıp piştikçe yerine başka deriler verilir. Bunun sebebini de kendisi söyler:","k":[],"ayet":"4:56","parca":"acıyı duysunlar"},{"m":"Hemen ardından gelen ayet ise iman edip iyi işler yapanların cennetine geçer. Yani iki ayet bir uyarı ile bir müjdeyi yan yana koyar.","k":[1]}]},{"baslik":"Klasik tefsir derinin değişmesini nasıl anladı?","paragraflar":[{"m":"İbn Kesîr tefsirinin muhtasarı, ateşin bedenin her yanını saracağını söyler. Deri yandıkça yenilenir ki azap kesilmeden sürsün. Vurgu, azabın devam etmesindedir.","k":[1]},{"m":"Aynı yerde bu yenilenmenin nasıl ve ne sıklıkta olacağına dair İbn Ömer ve Hasan-ı Basrî'den gelen sözler aktarılır. Okuduğumuz sayfa bunların sağlamlık derecesini belirtmez.","k":[1]},{"m":"Bu açıklamada sinirlerden ya da derinin duyu organı oluşundan söz edilmez.","k":[1]}]},{"baslik":"Deri acıyı nasıl haber verir?","paragraflar":[{"m":"Deride, zarar verebilecek etkilere karşılık veren özel sinir lifleri bulunur. Bunların bir bölümü yalnız sert ve dokuyu zedeleyen etkilere tepki verir. Bir bölümü ise ısıya, güçlü basınca ve aside birlikte duyarlıdır.","k":[2]},{"m":"Sıcak ya da sivri bir şeye dokununca önce ani, ardından gecikmeli ikinci bir acı duyulabilir. Bunun sebebi, haberi taşıyan liflerin farklı hızda olmasıdır.","k":[2]},{"m":"Doku zedelenince bu lifler daha da hassaslaşabilir. Yaralı yere dokunmanın daha çok acıtması bununla ilgilidir.","k":[2]}]},{"baslik":"Acı yalnız deride mi olur?","paragraflar":[{"m":"Hayır. Acı sırasında beynin birkaç bölgesinde etkinlik görülür. Beyinden omuriliğe inen yollar da gelen acı haberini bastırabilir.","k":[2]},{"m":"Savaş alanındaki gözlemler, yaralanan herkesin mutlaka acı duymadığını göstermiştir. Demek ki deri haberin başladığı yerlerden biridir; acı ise sinir sisteminin bütünüyle ortaya çıkar.","k":[2]}]},{"baslik":"Ayetle tıp arasındaki bağ nasıl kuruluyor?","paragraflar":[{"m":"Tıp kaynağı, derinin bütün kalınlığını tutan yanıkta sinirlerin de hasar gördüğünü ve o noktada his kalmadığını yazar. Bağı kuranlar buradan yola çıkar: His kaybolunca acının sürmesi için derinin yenilenmesi gerekir.","k":[3,4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Deride acı haberini başlatan sinir lifleri vardır. Ayet de derinin yenilenmesini acının duyulmasına bağlar.","k":[2]},{"m":"Yorum olan: Ayetin sinir uçlarını haber verdiği. Ayet sinirden söz etmez ve bu dünyadaki bir yanığı değil, ahireti anlatır. Yanan derinin acı verdiğini herkes kendi tecrübesiyle de bilir.","k":[]},{"m":"Deri ile acı arasındaki bağ ayette açıktır. Bundan tıbbi bir ayrıntı çıkarmak ise okurun yorumudur.","k":[]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, Nisâ 4:56-57 (quran.com, İngilizce)","url":"https://quran.com/tr/nisa/56/tafsirs"},{"ad":"E. R. Perl, “Pain mechanisms: A commentary on concepts and issues”, Progress in Neurobiology 94/1 (2011), s. 20-38 (İngilizce)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3138063"},{"ad":"StatPearls, Burn Classification, s. 1"},{"ad":"Nafis, Skin as a Pain Receptor (2019), s. 1"}]},"ari":{"bolumler":[{"baslik":"Ayet arıya ne söylüyor?","paragraflar":[{"m":"İki ayet bir yol çizer: önce ev, sonra yiyecek, sonra yollar, en sonda bal. Arının ev kuracağı yerler de sayılır: dağlar, ağaçlar ve insanların yaptığı çardaklar. Yani hem yabani arı hem insanın baktığı arı sözün içindedir.","k":[]},{"m":"Anlatım bir çağrıyla biter. Okuyandan istenen, arıya bakıp düşünmesidir:","k":[],"ayet":"16:69","parca":"Elbette bunda düşünen bir kavim için büyük bir ibret vardır."}]},{"baslik":"Arıya vahiy gelir mi?","paragraflar":[{"m":"Ayetin aslında arı için vahiy kökünden bir fiil kullanılır. Diyanet tefsiri bunu peygamberlere gelen vahiy gibi anlamaz; ilham diye açıklar. Allah canlıya, yararlı olanı alıp zararlıdan kaçınma ve geçimini sağlama becerisi vermiştir. Tefsir, psikolojinin buna içgüdü dediğini de ekler.","k":[1]},{"m":"Aynı tefsir, arının kendi balmumuyla altıgen gözler kurmasını bu beceriye örnek gösterir.","k":[1]}]},{"baslik":"Evin malzemesi nereden gelir?","paragraflar":[{"m":"Arı, yuvasının malzemesini kendi bedeninde üretir. Yaklaşık 6-12 günlük işçi arılar, karınlarındaki dört çift bezden ince balmumu pulları salgılar. Bu pulları çiğner, tükürükleriyle karıştırır ve işlenebilir hâle getirirler.","k":[2]},{"m":"İşçi arının görevi yaşıyla değişir. Genç işçiler ana arıyı ve öteki işçileri besler. Yaşlı işçiler dışarıda yiyecek toplar; bezleri de artık şekeri parçalayan bir enzim üretir.","k":[2]}]},{"baslik":"“Yollar” hangi yollar?","paragraflar":[{"m":"Diyanet tefsiri bu ifadeyi arıların yön bulmasıyla birlikte ele alır. Arılar uçarken güneşin konumu gibi işaretlerden yararlanır, kovanda daire ya da sekiz çizerek yol tarif eder.","k":[1]},{"m":"Bucaille daha temkinlidir. Arıların dansla haberleştiğini anlatır, ama emrin tam olarak neyi kastettiğini bilmenin zor olduğunu söyler.","k":[3]}]},{"baslik":"Eskiler arıların dişi olduğunu biliyor muydu?","paragraflar":[{"m":"Bu bilgi tam yerleşmiş değildi, ama büsbütün bilinmez de değildi. Aristoteles, İslam'dan yaklaşık bin yıl önce arılar hakkındaki görüşleri sıralarken, bazılarının erkek arılara erkek, öteki arılara dişi dediğini aktarır. Ana arıya “anne” diyenleri de anar.","k":[4]},{"m":"Yaygın kanı ise başkaydı: kovanı erkek bir kralın yönettiği sanılıyordu. Charles Butler 1609'da kovanın başındaki arının dişi olduğunu doğru söyledi. Tartışmayı Swammerdam'ın 1737'de basılan çalışması kapattı.","k":[4]},{"m":"Bu yüzden “o dönemde hiç kimse bilemezdi” demek fazla kesin olur. Doğru görüş vardı, ama tartışmalıydı ve kanıtlanmamıştı.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: peteği yapan, yiyecek toplayan ve balı hazırlayan arılar işçilerdir; işçi arılar da dişidir.","k":[2,5]},{"m":"Yorum olan: ayetteki dişi kipin bunu bildirdiği. Arapçada bu kip, kelimenin dilbilgisindeki cinsinden de gelebilir; konu sayfadaki soru-cevaplarda anlatılır.","k":[]},{"m":"Ayetin kendi vurgusu daha geniştir. Küçük bir canlının düzenli işine bakıp düşünmeye çağırır.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet, Kur'an Yolu tefsiri, Nahl 16:68-69","url":"https://kuran.diyanet.gov.tr/tefsir/Nahl-suresi/1969/68-69-ayet-tefsiri"},{"ad":"Michigan State Üniversitesi, bal arısı anatomisi (İngilizce)","url":"https://bees.msu.edu/honey-bee-anatomy"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 128-129"},{"ad":"Michael S. Engel, “Aristotle's Historia Animalium and Apis reproduction”, Journal of Melittology 4, 2013 (İngilizce)","url":"https://journals.ku.edu/melittology/article/download/4455/4163"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 163"}]},"ayrilma":{"bolumler":[{"baslik":"Ayet kime sesleniyor?","paragraflar":[{"m":"Enbiyâ 30 bir soruyla başlar ve inkâr edenleri düşünmeye çağırır. Önlerine iki konu koyar: göklerle yerin birbirinden ayrılması ve canlıların sudan yaratılması.","k":[]},{"m":"Bu ikinci bölüm önemlidir, çünkü müfessirlerin ilk bölümü nasıl anladığını da etkilemiştir:","k":[1],"ayet":"21:30","parca":"her canlı şeyi sudan yarattığımızı"}]},{"baslik":"Eski müfessirler ne anladı?","paragraflar":[{"m":"Diyanet'in tefsiri üç görüş aktarır. Birincisine göre gök ile yer bitişikti; Allah aralarını ayırdı ve araya havayı koydu.","k":[1]},{"m":"İkincisine göre gökler de yer de önce tek parçaydı; sonra her biri yedi kat hâline getirildi.","k":[1]},{"m":"Üçüncüsüne göre gök yağmur yağdırmıyor, yer bitki bitirmiyordu; Allah göğü yağmurla, yeri bitkiyle açtı. Taberî bunu tercih eder. Gerekçesi ayetin devamıdır: söz hemen suya ve canlılara gelir.","k":[1]}]},{"baslik":"Bugünkü yorumlar aynı olayı mı anlatıyor?","paragraflar":[{"m":"Hayır, bu ayrıntı kolayca gözden kaçar. Bir yorum, ayrılmayı evrenin en başına bağlar: çok yoğun ve sıcak ilk durumdan genişlemeye geçiş.","k":[2]},{"m":"Diyanet'in tefsirinde aktarılan yorum ise bir gaz ve toz bulutunu da işin içine katar. Bulut büzülür, döner, sonra gökadalara, yıldızlara ve gezegenlere ayrılır.","k":[1]},{"m":"Yani biri evrenin başlangıcını, öteki gök cisimlerinin oluşmasını öne çıkarır. Ayet bir tarih ya da fiziksel ayrıntı vermediği için ikisi de okurun kurduğu bağdır.","k":[1,2]}]},{"baslik":"Araştırmacılar ne kadar emin?","paragraflar":[{"m":"Hayati Aydın, ayetin Big Bang teorisiyle tam örtüştüğünü savunur. Zeki Yıldırım da gökle yerin büyük bir patlamayla ayrıldığını ve bunun bugünkü verilere uyduğunu ileri sürer.","k":[3,4]},{"m":"Diyanet'in tefsiri daha temkinlidir. Bilimsel teoriler ayeti anlamaya yardım edebilir; ama bu yöntem her zaman ve her ayet için isabetli değildir.","k":[1]}]},{"baslik":"Bilimin elindeki iz nedir?","paragraflar":[{"m":"Evrenin sıcak ve yoğun başlangıcı düşüncesi bir beklenti doğurdu: o dönemden bir kalıntı kalmış olmalıydı. Sonradan her yönden gelen, beklenen özelliklerde bir ışıma bulundu.","k":[5]},{"m":"Bu ışıma evrenin sıcak geçmişini destekler. Ayetin hangi anlama geldiği ise bir gözlemle çözülmez; o, dil ve tefsir sorusudur.","k":[5]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: ayet bir bitişiklikten ve ardından gelen bir ayrılmadan söz eder. Bilim de evrenin çok yoğun ve sıcak bir durumdan genişlediğini anlatır.","k":[1,2]},{"m":"Yorum olan: bu iki anlatımın aynı olay olduğu. Gökle yeri bitişik sayan eski görüş bu okumaya yakındır; Taberî'nin seçtiği yağmur ve bitki açıklaması ise başka bir yöne bakar.","k":[1]},{"m":"Benzerlik üzerinde düşünmeye değer, ama ayetin tek anlamı olarak sunulmamalıdır.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet İşleri Başkanlığı, Enbiyâ 21:30-33 tefsiri","url":"https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-33-ayet-tefsiri"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 10"},{"ad":"Hayati Aydın, “Bilimsel Tefsirle İlgili Bazı Analizler”, BÜİFD, sayı 12 (2018/2), s. 31-44","url":"https://dergipark.org.tr/tr/download/article-file/616432"},{"ad":"Zeki Yıldırım, “Enbiya, 30 Ekseninde Evrenin Oluşumu”, Atatürk Üniversitesi İlahiyat Fakültesi Dergisi, sayı 39 (2013), s. 47-76 (özetinden)","url":"https://dergipark.org.tr/en/pub/atauniilah/article/36767"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 31-32"}]},"berzah":{"bolumler":[{"baslik":"“İki deniz” Kur'an'da nerelerde geçiyor?","paragraflar":[{"m":"“İki deniz” sözü Kur'an'da beş yerde geçer: Kehf, Furkân, Neml, Fâtır ve Rahmân surelerinde. Kehf'teki yer farklıdır. Orada Hz. Mûsâ'nın yolculuğu anlatılırken iki denizin birleştiği bir yerden söz edilir.","k":[1]},{"m":"Suların birinin tatlı, ötekinin tuzlu olduğu yalnız Furkân ve Fâtır surelerinde açıkça söylenir. Rahmân suresi aradaki engeli anar, ama suların tadından söz etmez.","k":[1]},{"m":"Ayetlerin amacı bir coğrafya dersi vermek değildir. Rahmân suresinde bu sahne nimetler arasında sayılır ve ardından şu soru gelir:","k":[],"ayet":"55:21","parca":"O halde Rabbinizin nimetlerinden hangisini yalanlayabilirsiniz?"}]},{"baslik":"Aradaki engel nedir?","paragraflar":[{"m":"Müfessirler bu soruya tek bir cevap vermedi. İlk dönem müfessirlerinden Mücâhid'e göre berzah, gözle görünmeyen bir engeldir; tatlı suyla tuzlu suyun karışmasını önler.","k":[1]},{"m":"Fahreddin er-Râzî ise daha somut düşünür: ona göre berzah, denizlerin arasındaki kara parçasıdır. Bu okumada iki su yan yana gelip karışmadan durmaz, aralarında toprak vardır.","k":[1]},{"m":"TDV İslâm Ansiklopedisi'ndeki maddenin yazarı Celal Kırca, yeni deniz araştırmalarının Mücâhid'in görüşünü destekler nitelikte olduğunu yazar ve Bucaille'e dayanır. Bu, yazarın değerlendirmesidir; Râzî'nin okuması da tefsir geleneğinin bir parçasıdır.","k":[1]}]},{"baslik":"Hangi sular kastediliyor?","paragraflar":[{"m":"Bu da kesin değildir. Bazı tefsirler “tatlı deniz” sözünü büyük nehirler olarak anlar ve Dicle ile Nil'i örnek verir. O zaman sahne, nehrin denize döküldüğü yerdir.","k":[1]},{"m":"Cebelitarık örneği bu okumaya tam uymaz. Orada buluşan iki su da tuzludur: Atlas Okyanusu ve Akdeniz. Bu yüzden Cebelitarık, tatlı suyu açıkça anan Furkân 53'ün örneği sayılamaz; olsa olsa Rahmân suresi için düşünülebilir.","k":[1,2]}]},{"baslik":"Sular neden hemen karışmıyor?","paragraflar":[{"m":"İşin temelinde ağırlık farkı var. Suda çözünen tuz suyu ağırlaştırır; aynı hacimdeki tatlı su daha hafiftir.","k":[3]},{"m":"Büyük nehirler denize çok su taşır. Mississippi ve Yangtze gibi nehirlerde tatlı suyun tuzlu suyla karışması çoğu zaman kıyıdan çok uzakta tamamlanır. Yani engel, suları sonsuza kadar ayıran bir duvar değildir; karışmayı geciktiren bir sınırdır.","k":[4]}]},{"baslik":"Eskiler bunu biliyor muydu?","paragraflar":[{"m":"Bir bölümünü evet. Aristoteles, Kur'an'dan yaklaşık bin yıl önce tuzlu suyun tatlı sudan ağır olduğunu yazmıştı. Aynı yükü taşıyan geminin nehirde neredeyse battığını, denizde ise rahatça yüzdüğünü söyler. Çok tuzlu suda yumurtanın yüzdüğünü de örnek verir.","k":[3]},{"m":"Bucaille de tatlı ve tuzlu suyun hemen karışmamasını iyi bilinen ve sık görülen bir olay sayar. Demek ki nehir ağzındaki manzara, orada yaşayanların gözlemine kapalı değildi.","k":[5]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: tuzlu su daha ağırdır, tatlı suyla tuzlu su bazı büyük nehir ağızlarında hemen karışmaz. Sonunda ise karışırlar.","k":[3,4,5]},{"m":"Yorum olan: ayetlerdeki engelin bu yoğunluk sınırı olduğu. Mücâhid'in görünmeyen engel açıklaması buna yakındır, Râzî'nin kara parçası açıklaması ise başka bir yön gösterir.","k":[1]},{"m":"Ayetin tasviri, nehirle denizin buluştuğu yerde görülen manzaraya güzel uyar. Bunu o çağda hiç bilinemeyecek bir bilgi diye sunmak ise eldeki kaynaklarla desteklenmez.","k":[3,5]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Bahreyn” (Celal Kırca), c. 4, s. 491-492","url":"https://islamansiklopedisi.org.tr/bahreyn--kuran"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 131"},{"ad":"Aristoteles, Meteoroloji, 2. kitap, 2-3. bölümler (MIT Classics, İngilizce)","url":"https://classics.mit.edu/Aristotle/meteorology.2.ii.html"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 120"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 119"}]},"bulut":{"bolumler":[{"baslik":"Ayet hangi sırayı izliyor?","paragraflar":[{"m":"Nûr 43 bir gök olayını adım adım anlatır: bulutlar sürülür, bir araya getirilir, üst üste yığılır. Ardından yağmur, dolu ve şimşek gelir.","k":[],"ayet":"24:43","parca":"sonra onları bir araya getirip üstüste yığıyor"},{"m":"Zemahşerî, yığılma için kullanılan kelimeyi kat kat bulut diye açıklar. Yağmurun çıktığı yer de bulutların arasındaki aralıklardır.","k":[1]}]},{"baslik":"“Gökteki dağlar” ne demek?","paragraflar":[{"m":"Müfessirler burada birleşmedi. Beyzâvî dağları, dolu taşıyan büyük bulut kümeleri olarak anlar. Bulut benzetmesi demek ki yeni değildir.","k":[1]},{"m":"Mâtürîdî daha temkinlidir. Gökte kar ve doludan dağlar bulunabileceği görüşünü aktarır, ama ayetin bunu açıkça söylemediğini ve yerlerinin bilinmediğini belirtir.","k":[1]}]},{"baslik":"Eskiler yağmurun nasıl oluştuğunu biliyor muydu?","paragraflar":[{"m":"Bir ölçüde evet. Râzî, tabiat bilginlerinin yağmuru, karı ve doluyu buharın soğuyup yoğunlaşmasıyla açıkladığını aktarır. Kendisi bunu inanç gerekçeleriyle eleştirir ve asıl yaratanın Allah olduğunu vurgular.","k":[1]},{"m":"Beyzâvî de soğuk tabakaya çıkan buharın yağmur, kar ya da doluya dönüştüğünü yazar. Yani yoğunlaşma bilgisi klasik tefsirlere girmişti.","k":[1]}]},{"baslik":"Dolu bulutta nasıl büyür?","paragraflar":[{"m":"Fırtınanın yukarı çıkan havası yağmur damlalarını çok soğuk katlara taşır ve damlalar donar. Buz tanesi, üzerine çarpıp donan su damlalarıyla büyür.","k":[2]},{"m":"Yukarı akım taneyi artık taşıyamayınca dolu yere düşer.","k":[2]},{"m":"Dolu, bulutun en tepesinde büyümez. Yaklaşık eksi 40 derecenin altında büyümesi için gereken sıvı su kalmaz.","k":[2]}]},{"baslik":"Dağ benzetmesi neden dikkat çekiyor?","paragraflar":[{"m":"Ahmet Vefa Temel, ayetlerdeki hava olaylarını incelediği makalesinde benzetmeyi fırtına bulutunun görünüşüyle uyumlu bulur. Bu bulutlar dikey büyür ve dağı andırır.","k":[1]},{"m":"Bu görünüş yerden de seçilebilir. Benzetme bu yüzden hem eski okura hem bugünküne seslenir.","k":[]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: ayet bulutların birleşip yığılmasını, ardından yağmur ve doluyu anlatır. Dolu da güçlü yukarı akımı olan fırtına bulutlarında oluşur.","k":[2]},{"m":"Yorum olan: ayetin fırtına bulutunun iç işleyişini haber verdiği. Eski müfessirler aynı sözleri gözlemle ve çağlarının tabiat bilgisiyle açıkladı.","k":[1]}]}],"kaynaklar":[{"ad":"Ahmet Vefa Temel, “Kur'ân'daki Meteorolojik Kavramların Değerlendirilmesi”, Diyanet İlmî Dergi 57/1 (2021), s. 75-104","url":"https://dergipark.org.tr/tr/download/article-file/1254963"},{"ad":"NOAA Ulusal Şiddetli Fırtınalar Laboratuvarı, dolu nasıl oluşur? (İngilizce)","url":"https://nssl.noaa.gov/education/svrwx101/hail"}]},"ciftler":{"bolumler":[{"baslik":"Bu ayet nerede geçiyor?","paragraflar":[{"m":"Zâriyât 49'dan hemen önceki iki ayet göğü ve yeri anlatır. Ardından söz, her şeyin çift yaratıldığına gelir. Diyanet tefsiri, Zemahşerî'nin bir açıklamasını aktarır: sondaki düşünme çağrısı üç ayette anlatılanların hepsini kapsar.","k":[1]},{"m":"Yâsîn 36 ise üç alan sayar: yerin bitirdikleri, insanların kendileri ve insanların henüz bilmediği şeyler. Üçüncü alan ucu açık bırakılmıştır.","k":[]}]},{"baslik":"Müfessirler “çift”ten ne anladı?","paragraflar":[{"m":"Çoğu, karşıt ya da birbirini tamamlayan ikilileri saydı: gece ile gündüz, erkek ile dişi, yer ile gök, iman ile küfür, ay ile güneş.","k":[1]},{"m":"Taberî'ye göre Allah, yarattığı her şeyin yanında, amacı ve işlevi ondan farklı bir ikincisini yaratmıştır. Asıl vurgu da Allah'ın yaratmasınadır.","k":[1]},{"m":"Beyzâvî sözü “her cinsten iki tür” diye anladı. Elmalılı bunu daha kapsamlı buldu. Ayrıca dış dünya ile zihnimizdeki karşılığının eşleşmesini de çift saydı.","k":[1]},{"m":"Görüldüğü gibi eski yorumlar “çift”i erkek ve dişiyle sınırlamaz. Karaçam da buna dikkat çeker.","k":[1,2]}]},{"baslik":"Bitkilerde durum ne?","paragraflar":[{"m":"Çiçekli bitkilerde erkek ve dişi organ çoğunlukla aynı çiçeğin içindedir. Tek cinsiyetli çiçek taşıyan türler yaklaşık yüzde ondur. Erkeği ve dişisi ayrı bitkiler hâlinde yaşayan türler ise yalnız yüzde 5-6 kadardır.","k":[3]},{"m":"Demek ki bitkilerde “çift”, çoğu zaman iki ayrı bitki değil, bir çiçekteki iki organdır. Bucaille de erkek ve dişi kısımların aynı bitkide birleşik ya da ayrı bitkilerde bulunabildiğini yazar.","k":[3,4]},{"m":"Her üreme de çiftle olmaz. Bucaille, bazı meyvelerin döllenmemiş çiçekten gelebildiğini kendisi not eder.","k":[4]}]},{"baslik":"Madde için ne söyleniyor?","paragraflar":[{"m":"Kur'an'ın Bilimsel Mucizeleri, ayeti atomun parçalarına kadar genişletir: protonun karşısında antiproton, elektronun karşısında pozitron vardır.","k":[5]},{"m":"Bu eşleşme, erkek ile dişinin eşleşmesinden farklıdır. Parçacıklar birbirinden üremez; onlara “çift” demek kelimenin geniş anlamına dayanır. Kendi karşı parçacığı olan foton gibi istisnalar sayfadaki soru-cevaplarda anlatılır.","k":[]},{"m":"Bucaille, bilinmeyen şeylerin ne olduğu hakkında birçok varsayım kurulabileceğini söyler. Bu temkin yerindedir, çünkü ayet bir parçacık adı vermez.","k":[6]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: canlılarda eşeyli üreme çok yaygındır ve çiçekli bitkilerde erkek ve dişi organlar bulunur.","k":[3,4]},{"m":"Yorum olan: ayetlerin özellikle çiçek organlarını ya da karşı parçacıkları anlattığı. Eski müfessirler aynı sözü gece ile gündüz gibi herkesin gördüğü ikililerle açıkladı.","k":[1]},{"m":"Kelimenin geniş olması iki sonuç doğurur. Yeni bilgilere kapı açar, ama hangi bilginin kastedildiğini tek başına belirlemez.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet, Kur'an Yolu tefsiri, Zâriyât 51:47-49","url":"https://kuran.diyanet.gov.tr/tefsir/Z%C3%A2riy%C3%A2t-suresi/4722/47-49-ayet-tefsiri"},{"ad":"Karaçam, En Büyük Mucize, s. 455"},{"ad":"Leite Montalvão, Kersten, Fladung ve Müller, “The Diversity and Dynamics of Sex Determination in Dioecious Plants”, 2021 (İngilizce)","url":"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7843427/"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 126"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 45"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 127"}]},"dag-hareket":{"bolumler":[{"baslik":"Ayet hangi sahnenin içinde duruyor?","paragraflar":[{"m":"Ayetten hemen önce Sûr'a üfürülmesi anlatılır. Göklerde ve yerde bulunanların dehşete kapılacağı söylenir:","k":[],"ayet":"27:87","parca":"Sur'a üfürüldüğü gün"},{"m":"Ardından söz dağlara gelir. Bakan kişi onları yerinde durur sanır, ama onlar bulutlar gibi yürümektedir. Ayet bunu Allah'ın sanatı diye niteler.","k":[]},{"m":"Bu yüzden asıl soru zamanla ilgilidir: Dağların yürümesi kıyamette olacak bir şey mi, yoksa bugün de süren bir hareket mi?","k":[]}]},{"baslik":"Müfessirler ne diyor?","paragraflar":[{"m":"Diyanet'in Kur'an Yolu tefsiri iki görüş aktarır. Birincisine göre ayet, dünyanın güneş etrafındaki dönüşüne işaret eder. Dağlar dünyayla birlikte yol alır, biz ise bunu fark etmeyiz. Tefsir bu görüş için Celal Kırca'ya gönderme yapar.","k":[1]},{"m":"İkinci görüşe göre ayet kıyameti anlatır: Sûr'a üflendikten sonra dağlar yerlerinden sökülüp yok edilir. Tefsirin öne çıkardığı görüş budur. İbn Âşûr'a ve kıyamette yeryüzünün ve dağların hâlini anlatan başka ayetlere (İbrâhîm 48, Kehf 47, Tâhâ 105-107, Kâria 5) gönderir. Sonraki ayetlerin de bu okumayı desteklediğini söyler.","k":[1]},{"m":"Ayetin sonundaki “Allah'ın sanatı” sözü ise evrendeki her şeyin O'nun ilmi ve kudretiyle düzenlendiği şeklinde açıklanır.","k":[1]}]},{"baslik":"Dağlar bugün gerçekten hareket ediyor mu?","paragraflar":[{"m":"Evet. Yerkabuğu levhalardan oluşur ve dağlar bu levhaların üstünde taşınır. ABD Jeoloji Araştırmaları Kurumu, levhaların kabaca tırnaklarımızın uzama hızıyla ilerlediğini söyler. Her levhanın hızı ve yönü farklıdır.","k":[2]},{"m":"Bu, gözle görülemeyecek kadar yavaş bir harekettir. Dağa bakan birinin onu yerinde durur sanması bu yüzden doğaldır.","k":[2]}]},{"baslik":"Bu kadar yavaş bir hareket nasıl ölçülüyor?","paragraflar":[{"m":"Bugün uydularla. GPS ölçümleri yerkabuğunun hareketini yılda bir milimetreden küçük farklarla yakalayabilir.","k":[2]},{"m":"Geçmişteki hız ise okyanus tabanından okunur. Dünya'nın manyetik alanı zaman zaman yön değiştirmiştir ve deniz tabanındaki kayalar bunun izini saklar. Bir dönemin ne kadar sürdüğü bilinince, levhanın o sürede ortalama ne hızla ilerlediği hesaplanır.","k":[2]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Dağlar, üzerinde durdukları levhalarla birlikte yavaşça yer değiştirir. Bu ölçülmüş bir bilgidir.","k":[2]},{"m":"Yorum olan: Ayetin bu hareketi anlattığı. Kur'an Yolu tefsirinin aktardığı bilimsel yorum levhalarla değil, dünyanın güneş etrafındaki dönüşüyle ilgilidir. Tefsirin kendisi de kıyamet okumasını öne çıkarır.","k":[1]},{"m":"Ayetin sözleri okuru levha hareketini düşünmeye götürebilir. Yine de ayetin bağlamı ve tefsirin tercihi bilinmeden kurulan bir bağ eksik kalır.","k":[]}]}],"kaynaklar":[{"ad":"Kur'an Yolu Tefsiri, Neml 88 (Diyanet İşleri Başkanlığı)","url":"https://kuran.diyanet.gov.tr/tefsir/Neml-suresi/3247/88-ayet-tefsiri"},{"ad":"USGS, Levhalar ne kadar hızlı hareket eder? (İngilizce)","url":"https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move"}]},"dag-kazik":{"bolumler":[{"baslik":"Benzetme neyi anlatıyor?","paragraflar":[{"m":"Nebe suresi önce yeryüzünü bir döşeğe benzetir, hemen ardından dağları anar:","k":[],"ayet":"78:7","parca":"Dağları da birer kazık."},{"m":"Çadır kazığı, bir kısmı toprağın içinde duran ve çadırı yerinde tutan parçadır. İbn Âşûr da ayetteki benzetmeyi çadır kazığıyla açıklar.","k":[1]}]},{"baslik":"Eski müfessirler ne düşündü?","paragraflar":[{"m":"Hüseyin Yakar'ın 2020 tarihli makalesi, dağlarla ilgili ayetlerin tefsirlerini üç kümede toplar: rivayete dayananlar, klasik dönemde akıl yürütmeyle açıklayanlar ve modern dönemdekiler.","k":[1]},{"m":"Taberî ve İbn Kesîr rivayetleri aktarır: Yer sarsılıyordu, dağlar yaratılınca sabitlendi. Râzî ise kendi çağının tabiat bilgisiyle düşünür. Dağların yerin merkezine doğru kazık gibi işlediğini ve yerin küre biçiminde dönmesini engellediğini savunur.","k":[1]},{"m":"Bu son açıklama bugünkü bilgiye uymaz, çünkü Dünya döner. Örnek, her müfessirin ayeti çağının bilgisiyle anladığını gösterir.","k":[]}]},{"baslik":"Modern yorumlar aynı şeyi mi söylüyor?","paragraflar":[{"m":"Hayır. İbn Âşûr dağların rüzgârın hızını azalttığını ve dünyanın dönüşünü dengelediğini söyler. Seyyid Kutub yerkabuğundaki denge üzerinde durur. Vahidüddin Han ayetleri izostasiyle, yani kabuğun alttaki daha yoğun tabaka üzerinde dengede durmasıyla ilişkilendirir.","k":[1]},{"m":"Kelimeler üzerinde de tartışma vardır. Başka ayetlerde geçen ve çoğunlukla “sağlam dağlar” diye anlaşılan “revâsî” sözünü Mehmet Okuyan yer altındaki ağır metaller olarak okur. Ebû Hacer ise sözün dağ anlamında kalması gerektiğini savunur.","k":[1]}]},{"baslik":"Bilimle bağ nerede kuruluyor?","paragraflar":[{"m":"Yakar benzetmeyi görünüşte değil, işlevde arar. Dağların görünen kısmından daha büyük köklere sahip olduğunun bilindiğini hatırlatır ve benzetmeyi bu açıdan çağdaş bilimle uyumlu bulur.","k":[1]},{"m":"Aynı yazar bir sınır da çizer: Dağlar sarsıntıyı tamamen önlemez. Ona göre sarsıntıyı kısmen emer ve yeryüzünü daha yaşanabilir kılar. Bu, makalenin kendi değerlendirmesidir.","k":[1]},{"m":"Hiç Tükenmeyen Mucize daha ileri gider. Kazıklar çadırı toprağa nasıl sabitliyorsa dağların da yerkabuğunu öyle sabitlediğini yazar.","k":[2]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Ayet dağları kazığa benzetir ve büyük dağ sıralarının yer altında kökleri vardır.","k":[1]},{"m":"Yorum olan: Ayetin bu kökleri haber verdiği ve dağların yerkabuğunu sabitlediği. Yakar da metnin farklı bakışlarla farklı anlaşılmaya açık olduğunu, yorumcunun kendi dünyasının sonuca etki ettiğini söyler.","k":[1]},{"m":"Kazık benzetmesi ile dağ kökü arasındaki benzerlik dikkat çekicidir. Fakat klasik tefsirler onu kök bilgisiyle değil, yerin sarsılmaması düşüncesiyle açıklamıştır.","k":[1]}]}],"kaynaklar":[{"ad":"Hüseyin Yakar, “Kur'an'da Dağların Oluşumu ve İşlevine Dair Ayetlerin Tefsir Kaynakları ve Bilimsel Veriler Üzerinden Değerlendirilmesi”, Usûl İslam Araştırmaları 33 (2020), s. 103-130","url":"https://dergipark.org.tr/en/download/article-file/1195195"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 138"}]},"dalga":{"bolumler":[{"baslik":"Ayet denizi niçin anlatıyor?","paragraflar":[{"m":"Bu ayet, bir benzetmenin ikinci yarısıdır. Hemen önceki ayette çölde serap gören susuz bir insan vardır: su sandığı yere varır, hiçbir şey bulamaz. Ardından denizdeki karanlık gelir.","k":[1]},{"m":"İbn Kesîr tefsirinin muhtasarına göre bunlar iki ayrı insanı anlatır. Serap, yanlış yolda olduğu hâlde iyi iş yaptığını sananın hâlidir. Deniz ise ne yaptığını bilmeden başkalarının peşinden gidenin hâlidir. Nereye gittiği sorulunca “onlarla” der, ama onların nereye gittiğini bilmez.","k":[1]}]},{"baslik":"Eski tefsir karanlıkları nasıl saydı?","paragraflar":[{"m":"Tefsir, ayetteki denizi engin ve derin bir deniz olarak açıklar. Dalgalar ve bulut, karanlığı kat kat artıran öğelerdir. Kişi elini bile zor görür, çünkü karanlık çok yoğundur.","k":[1]},{"m":"Sahabeden Übey b. Kâ'b bu katları manevi anlamda okur: kişinin sözü, işi, girişi, çıkışı ve kıyamet günü varacağı yer karanlıktır. Aktarılan açıklama, okyanusun fiziki yapısından söz etmez.","k":[1]}]},{"baslik":"Işık denizde nereye kadar iner?","paragraflar":[{"m":"Amerikan okyanus kurumu NOAA denizi ışığa göre üçe ayırır. İlk 200 metre “güneşli” bölgedir. 200 ile 1000 metre arası “alacakaranlık” bölgesidir; ışık burada hızla azalır ve fotosenteze yetmez.","k":[2]},{"m":"1000 metrenin altına güneş ışığı hiç inmez. Uygun şartlarda bile sınır burasıdır. Yani gündüz yüzey aydınlıkken derin deniz sürekli karanlıktır.","k":[2]}]},{"baslik":"“Dalga üstüne dalga” iç dalgalar mı?","paragraflar":[{"m":"Denizin içinde yoğunluğu farklı su katmanları bulunur. Bu katmanlı suyun içinde “iç dalgalar” oluşur. Hiç Tükenmeyen Mucize ayetteki iki dalgayı böyle okur: biri derinde, biri yüzeyde.","k":[3]},{"m":"Daha yalın bir okuma da mümkündür: fırtınalı denizde birbiri ardınca yükselen, üst üste binen dalgalar. Ayetin cümlesi suyun altındaki dalgadan açıkça söz etmez.","k":[],"ayet":"24:40","parca":"onu dalga üstüne dalga kaplıyor; üstünde de bulut..."}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: derin deniz karanlıktır ve karanlık derinlikle artar. Ayetin asıl konusu da inançsızlığın karanlığıdır; deniz bunun benzetmesidir.","k":[1,2]},{"m":"Yorum olan: ayetin iç dalgaları ve ışık katmanlarını haber verdiği. Okuduğumuz tefsirde bu anlam yoktur; bugünkü bilgiyle yapılmış bir okumadır.","k":[1,3]},{"m":"Yine de benzetme, bugün bildiğimiz derin denizle dikkat çekici biçimde uyuşur.","k":[]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, Nûr 24:39-40 (quran.com, İngilizce)","url":"https://quran.com/tr/nur/40/tafsirs"},{"ad":"NOAA, ışık denizde ne kadar derine iner? (İngilizce)","url":"https://oceanservice.noaa.gov/facts/light_travel.html"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 135"}]},"demir":{"bolumler":[{"baslik":"Ayet demiri nerede anıyor?","paragraflar":[{"m":"Hadîd suresi adını bu ayetteki “demir” kelimesinden alır.","k":[1]},{"m":"Demir, ayette tek başına durmaz. Önce peygamberlerin açık delillerle gönderildiği, onlarla birlikte kitabın ve mizanın (ölçünün) indirildiği söylenir. Amaç da bellidir: insanlar adaleti yerine getirsin. Demir bunların hemen ardından gelir ve iki yönüyle anlatılır: büyük bir kuvvet ve insanlar için faydalar.","k":[]},{"m":"İbn Kesîr tefsirinin muhtasarı kuvveti kılıç, mızrak ve kalkan gibi silahlarla, faydaları ise çekiç, balta, testere gibi aletlerle açıklar.","k":[2]}]},{"baslik":"“İndirdik” sözünü müfessirler nasıl anladı?","paragraflar":[{"m":"Bu soru yeni değil. Muhammet Ali Duran'ın derlediği tefsirlerde başlıca iki açıklama görülür.","k":[3]},{"m":"Birincisi gerçekten bir inişten söz eder. İbn Abbas'tan gelen bir rivayette örs, kerpeten ve çekicin Hz. Âdem ile birlikte indiği aktarılır.","k":[3]},{"m":"İkincisi kelimeyi “yarattık, var ettik, insanların kullanımına hazır hâle getirdik” diye anlar. Zemahşerî bu görüşü Hasan-ı Basrî'den nakleder, Kurtubî de böyle açıklar. Râzî iki görüşü yan yana verir.","k":[3]},{"m":"İkinci görüşün dayanaklarından biri Zümer suresidir. Orada hayvanlar için de aynı fiil geçer, meal ise “meydana getirdi” der:","k":[4],"ayet":"39:6","parca":"Sizin için hayvanlardan sekiz eş meydana getirdi."},{"m":"S. Gezer bu kullanımları karşılaştırır ve demirin burada gerçek anlamda gökten indirilen değil, “Allah tarafından insanlar için bahşedilen, yaratılan bir nesne” olarak anlatıldığı sonucuna varır. Ayeti astronomiyle açıklayanların Zümer 39:6'yı hesaba katmadığını da söyler.","k":[4]}]},{"baslik":"Demir nerede oluşur?","paragraflar":[{"m":"Yıldızlar enerjilerini hafif elementleri birleştirerek üretir. Güneş'in en az sekiz katı kütledeki yıldızlarda bu zincir demire kadar uzanır. Her basamak bir öncekinden daha yüksek sıcaklık ister; son basamakta sıcaklık 3 milyar dereceyi aşar.","k":[5,6]},{"m":"Yakıt bitince yıldızın çekirdeği çöker, dış katmanları patlamayla uzaya savrulur. Evrendeki demirin yaklaşık yarısı böyle ortaya çıktı; öteki yarısı Tip Ia denen başka bir patlamadan, beyaz cüce yıldızlardan geldi.","k":[6,7]}]},{"baslik":"Dünya'ya nasıl geldi?","paragraflar":[{"m":"Güneş Sistemi, eski yıldız patlamalarının zenginleştirdiği bir gaz ve toz bulutundan doğdu. Yani demir, tamamlanmış bir Dünya'ya sonradan yağmadı; büyük bölümü Dünya'yı kuran malzemenin içindeydi.","k":[6]},{"m":"Genç Dünya ısınıp içindeki demir eriyince, ağır olan demir merkeze battı ve çekirdeği oluşturdu.","k":[8]},{"m":"Bugün Dünya'nın kütlesinin yaklaşık üçte biri (%32,1) demirdir. Madenlerden çıkardığımız demir, bunun kabukta kalan küçük bir parçasıdır.","k":[9]}]},{"baslik":"“İnsanlar için faydalar”","paragraflar":[{"m":"Yetişkin bir insanın bedeninde 3-4 gram demir vardır. Bunun çoğu, oksijeni akciğerlerden dokulara taşıyan hemoglobinin içindedir.","k":[10]}]},{"baslik":"Eskiler demirin gökten geldiğini biliyor muydu?","paragraflar":[{"m":"Kısmen evet; bunu bilmeden konuyu tartmak eksik olur. İnsanlar demir cevherini eritmeyi öğrenmeden önce, gökten düşen göktaşlarındaki hazır demiri işliyordu. Albert Jambon'un incelediği Tunç Çağı demir eserlerinin hepsi göktaşı demirinden çıktı; bunların arasında Tutankhamun'un hançeri ve Alaca Höyük'te bulunan bir hançer de var.","k":[11]},{"m":"Eski Mısırlılar demire “göğün demiri” diyordu.","k":[12]},{"m":"Yine de bu bilgi göktaşlarıyla sınırlıydı. Topraktaki demirin de yıldızlarda oluştuğu ancak yirminci yüzyılda, yıldızların içindeki tepkimeler anlaşılınca ortaya kondu.","k":[13]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Dünya'daki demir Dünya'da değil, yıldızlarda ve yıldız patlamalarında oluştu.","k":[6]},{"m":"Yorum olan: ayetteki “indirdik” kelimesinin bunu anlattığı. Kelime bu okumaya kapı açar, ama klasik tefsirlerin bir kısmı onu “yarattık” diye anlar. Oksijen ve silisyum gibi başka elementler de yıldızlardan gelir.","k":[3,4,5]},{"m":"Bu yüzden konuyu kesin bir kanıt olarak değil, ayetin kelimesiyle bugünkü bilginin dikkat çekici bir buluşması olarak okumak daha sağlamdır.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Hadîd Sûresi” (Emin Işık), c. 15, s. 13-14","url":"https://islamansiklopedisi.org.tr/hadid-suresi"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Hadîd 57:25 (quran.com, İngilizce)","url":"https://quran.com/tr/hadid/25/tafsirs"},{"ad":"Muhammet Ali Duran, “Hadîd Sûresi: İsmi ve Sûredeki ‘Demirin İnzâli’ Kavramı”, Sakarya Üniversitesi İlahiyat Fakültesi Dergisi 14/26 (2012), s. 189-191","url":"https://dergipark.org.tr/tr/download/article-file/192141"},{"ad":"S. Gezer, “‘Enzelnâ el-Hadîd’ [el-Hadid 57/25] ifadesinin tercüme ve yorumları üzerine bazı değerlendirmeler”, Hitit Üniversitesi İlahiyat Fakültesi Dergisi 5/10 (2006), s. 97-110 (özetinden)","url":"https://earsiv.hitit.edu.tr/items/deecded6-0ca2-438a-9f40-1384f4c229ca"},{"ad":"NASA, Imagine the Universe: elementlerin yıldızlarda oluşumu (İngilizce)","url":"https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html"},{"ad":"ESA, süpernovaların uzaya saçtığı demir, 2025 (İngilizce)","url":"https://www.esa.int/ESA_Multimedia/Images/2025/02/Supernovas_blast_iron_into_interstellar_space"},{"ad":"arXiv 1703.04540, evrendeki demirin kaynağı (İngilizce)","url":"https://arxiv.org/abs/1703.04540v4"},{"ad":"Physical Geology, H5P baskısı, 2.4 Dünya'nın ilk 2 milyar yılı (İngilizce)","url":"https://opentextbc.ca/physicalgeologyh5p/chapter/earths-first-2-billion-years/"},{"ad":"Guinness World Records, Dünya'da kütlece en bol element (İngilizce)","url":"https://www.guinnessworldrecords.com/world-records/106272-most-common-element-of-the-earth-by-mass"},{"ad":"ABD Ulusal Sağlık Enstitüleri (NIH), demir bilgi sayfası (İngilizce)","url":"https://ods.od.nih.gov/factsheets/Iron-HealthProfessional"},{"ad":"CNRS, Tunç Çağı demiri: Albert Jambon'un çalışması, 2017 (İngilizce)","url":"https://cnrs.fr/en/node/2499"},{"ad":"Eos, Tutankhamun'un hançeri göktaşından (İngilizce)","url":"https://eos.org/articles/pharaohs-iron-dagger-made-from-a-meteorite-study-confirms"},{"ad":"Woosley, Trimble ve Thielemann, “The origin of the elements”, Physics Today, Şubat 2019 (İngilizce)","url":"https://physicstoday.aip.org/features/the-origin-of-the-elements"}]},"direksiz":{"bolumler":[{"baslik":"Ayet neye dikkat çekiyor?","paragraflar":[{"m":"Ra'd suresinde direksiz gök, uzun bir cümlenin ilk halkasıdır. Ardından Güneş'in ve Ay'ın belirli bir süreye kadar akıp gitmesi gelir. Cümle amacını da söyler: insanın Rabbine kavuşacağına kesin olarak inanması.","k":[]},{"m":"Yani göğün düzeni burada ahiret inancına götüren bir işaret olarak anılır.","k":[]}]},{"baslik":"“Görmekte olduğunuz” sözü neden tartışıldı?","paragraflar":[{"m":"Arapça cümle iki türlü bağlanabilir. Birinde “görülen” göktür: gökleri direksiz görüyorsunuz. Ötekinde “görülmeyen” direktir: direk var ama göremiyorsunuz.","k":[1]},{"m":"İbn Kesîr ikinci okumayı İbn Abbas, Mücâhid, Hasan-ı Basrî ve Katâde'den aktarır. İyâs b. Muâviye ise göğü yeryüzünün üstünde bir kubbeye benzetir ve direk olmadığını söyler. Katâde'den buna yakın bir söz de nakledilir.","k":[1]},{"m":"İbn Kesîr'in tercihi direğin hiç olmadığıdır. Bunu Allah'ın kudretini daha iyi gösteren anlam sayar ve Hac suresini delil getirir:","k":[1],"ayet":"22:65","parca":"Göğü de, kendi izni olmadıkça yer üzerine düşmekten korur."}]},{"baslik":"Hava neden uzaya dağılmıyor?","paragraflar":[{"m":"“Gök” sözünden atmosferi anlarsak cevap yer çekimidir. Dünya'nın çekimi havayı tutacak kadar güçlüdür. Mars'ın kütlesi Dünya'nınkinin yaklaşık onda biridir; bu yüzden fazla hava tutamaz ve atmosferi bizimkinin yaklaşık yüzde biri yoğunluktadır.","k":[2]},{"m":"Hava yukarı doğru seyrelir, çünkü alttaki havayı üstündeki hava sıkıştırır. Bütün havanın yaklaşık yüzde 99'u ilk 30 kilometrededir. Dünya bir plaj topu kadar olsaydı, soluduğumuz hava tabakası kâğıt inceliğinde kalırdı.","k":[2]}]},{"baslik":"Gök cisimlerini ne dengede tutuyor?","paragraflar":[{"m":"Diyanet'in yayımladığı Kur'an Yolu tefsiri, göğün korunmasını anlatırken bugünkü bilgiden yararlanır: uzayda merkezkaç kuvvet ile kütle çekimi bir denge kurar, bu denge dağılmayı önler. Aynı yerde Fâtır suresinin 41. ayetine gönderir.","k":[3]},{"m":"Çekimi “görünmeyen direk” saymak da bu düşünceye yakındır. Ama ilk müfessirler görünmeyen direkten söz ederken kütle çekimini tarif etmiyordu; bu bağ sonradan kuruldu.","k":[1,4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: göğü taşıyan maddi bir direk yoktur. Atmosferi Dünya'ya bağlayan şey yer çekimidir.","k":[2]},{"m":"Yorum olan: ayetin çekim kuvvetine işaret ettiği. Cümle buna elverir, fakat eskiden beri iki ayrı biçimde okunmuştur ve İbn Kesîr görünmeyen direk okumasını tercih etmez.","k":[1]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, Ra'd 13:2 (quran.com, İngilizce)","url":"https://quran.com/ar-rad/2/tafsirs/en-tafisr-ibn-kathir"},{"ad":"NOAA NESDIS, atmosfer neden uzaya dağılmaz? (İngilizce)","url":"https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-the-atmosphere-not-drift-space"},{"ad":"Kur'an Yolu tefsiri, Enbiyâ 30-33 (Diyanet İşleri Başkanlığı)","url":"https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-ayet-tefsiri"},{"ad":"Karaçam, En Büyük Mucize, s. 416"}]},"embriyo":{"bolumler":[{"baslik":"Ayet evreleri niçin sayıyor?","paragraflar":[{"m":"Bu ayetler her insanın biyolojik yaratılışını özetler. Diyanet'in Kur'an Yolu tefsirine göre amaç bir hatırlatmadır: insan kendisine verilen nimetleri görsün, yaratıcısını tanısın ve şükretsin.","k":[1]},{"m":"Sayma, bedenin tamamlanmasıyla bitmez. Son basamak ayrı bir cümleyle anlatılır:","k":[],"ayet":"23:14","parca":"Sonra onu başka bir yaratışla insan haline getirdik."},{"m":"Râzî bu son basamağı cansızın canlanması, işitmeyenin işitir, görmeyenin görür hâle gelmesi olarak açıklar. İbn Kesîr ise ruhun üflenmesi diye anlar.","k":[2]}]},{"baslik":"Alaka kelimesini eskiler nasıl anladı?","paragraflar":[{"m":"Taberî, Mâturîdî ve Râzî kelimeyi kan pıhtısı diye açıklar. Kurtubî donmuş kan der. Yani “pıhtı” karşılığı yalnız yeni çevirilere ait değildir; klasik tefsirlerde de vardır.","k":[2]},{"m":"Kur'an Yolu ise kelimenin sözlükteki “tutunup asılma” anlamını öne çıkarır: hücre rahmin iç zarına tutunur. Kelimenin bir başka anlamı da sülüktür. Bazı yazarlar embriyonun yaklaşık 15-24. günlerdeki biçimini sülüğe benzetir.","k":[1,3]}]},{"baslik":"Mudğa ne demek?","paragraflar":[{"m":"Taberî “bir çiğnem et”, Râzî de çiğnemlik küçük et parçası diye açıklar. Klasik tefsirler ayrıca Kur'an'da geçen iki ifadeyi, yaratılışı tamamlanmış ve tamamlanmamış cenini, bu evreyle birlikte ele alır.","k":[2]}]},{"baslik":"Kemik ve et için bilim ne diyor?","paragraflar":[{"m":"Kol ve bacak tomurcukları dördüncü haftanın sonunda belirmeye başlar. Altıncı haftada gelecekteki kemiklerin kıkırdak taslakları oluşur. Uzun kemiklerin gövdesindeki ilk kemikleşme merkezleri on ikinci haftaya kadar ortaya çıkmış olur.","k":[5]},{"m":"Her kemik aynı yolu izlemez. Köprücük kemiği beşinci haftada, kıkırdak taslağı olmadan kemikleşmeye başlar. Bu yüzden “kemik ne zaman oluştu?” sorusunun tek bir günü yoktur; taslağı mı, sertleşmiş kemiği mi sorduğunuza göre cevap değişir.","k":[5]}]},{"baslik":"Eskiler ne biliyordu?","paragraflar":[{"m":"Embriyonun evrelerle geliştiği düşüncesi Kur'an'dan önce de vardı. Aristoteles ceninin rahimde kan ile tohumun pıhtılaşmasından oluştuğunu düşünüyordu. Hipokrat adına yazılan metinler arasında da çocuğun oluşumunu basamak basamak anlatan bir kitap bulunur.","k":[3,4]},{"m":"İki anlatım birbirinin aynısı değildir. Elsakaan ve Longo'nun karşılaştırmasına göre Yunanca metin kanı daha sonraki bir yere koyar ve eti kemikten önce oluşturur. Ayette ise kemik önce, onu saran et sonradır.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: insan rahimde evre evre gelişir; embriyo rahim duvarına tutunur; kol ve bacaklarda kıkırdak taslak, kemikten önce gelir.","k":[1,5]},{"m":"Yorum olan: ayetteki her kelimenin belirli bir güne ya da haftaya karşılık geldiği. Müfessirler bile alaka kelimesinde birleşmez.","k":[2,3]},{"m":"Ayetin sıralaması bugünkü bilgiyle birlikte okunabilir. Ama onu bir embriyoloji takvimi gibi değil, insana kendi başlangıcını düşündüren bir anlatım olarak okumak daha sağlamdır.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet, Kur'an Yolu Tefsiri, Mü'minûn 12-14","url":"https://kuran.diyanet.gov.tr/tefsir/M%C3%BC'min%C3%BBn-suresi/2685/12-14-ayet-tefsiri"},{"ad":"Musa Güler, “Al-Mu'minun Suresi 12-14. Ayetlerin Tefsiri Bağlamında İnsanın Yaratılış Merhaleleri Üzerine Bir İnceleme”, Fırat Üniversitesi İlahiyat Fakültesi Dergisi 26/1 (2021), s. 167-200","url":"https://dergipark.org.tr/tr/download/article-file/1660279"},{"ad":"Sabiha Saadat, “Human Embryology and the Holy Quran: An Overview”, International Journal of Health Sciences 3/1 (2009), s. 103-109 (İngilizce)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3068791"},{"ad":"Nesma Elsakaan ve Michele Longo, “The Embryo Development in Quranic Verses”, Medicina nei Secoli 28/3 (2016), s. 921-938 (İngilizce)","url":"https://rosa.uniroma1.it/rosa01/medicina_nei_secoli/article/download/705/648/1315"},{"ad":"OpenStax Anatomy and Physiology 8.5, uzuv iskeletinin gelişimi (İngilizce)","url":"https://openstax.org/books/anatomy-and-physiology/pages/8-5-development-of-the-appendicular-skeleton"}]},"firavun":{"id":"firavun","bolumler":[{"baslik":"Ayet hangi anı anlatıyor?","paragraflar":[{"m":"Yûnus 90-92, denizdeki son anı anlatır. Firavun boğulurken iman ettiğini söyler, ama bu söz artık geç kalmıştır. Ardından bedeninin kurtarılacağı bildirilir. Kurtulan, canı değil cansız bedenidir.","k":[1,2]},{"m":"Ayet amacı da açıklar:","k":[],"ayet":"10:92","parca":"Senden sonra geleceklere ibret olması için"}]},{"baslik":"İlk müfessirler ne anladı?","paragraflar":[{"m":"İbn Kesîr'in İbn Abbas'tan ve başka ilk dönem âlimlerinden aktardığına göre, İsrailoğullarından bazıları Firavun'un öldüğüne inanamadı. Bunun üzerine deniz, onun cansız bedenini yüksekçe bir yere attı. Üzerinde tanınan zırhı vardı. Böylece ölümünden emin oldular.","k":[2]},{"m":"Bu açıklamada kurtarma, o gün olup biten bir olaydır. Ancak beden, sonraki kuşaklar için de bir işaret sayılır. Bedenin yüzyıllar boyu saklanacağı ise bu tefsirde söylenmez.","k":[2]}]},{"baslik":"“Firavun” bir isim mi?","paragraflar":[{"m":"Hayır, bir unvandır. Mısır dilinde “büyük ev” anlamına gelen bir sözden gelir ve önce sarayı anlatırdı. Kral için kullanılması yaklaşık MÖ 1370'lerden sonradır.","k":[1]},{"m":"Kur'an bu unvanı yalnız Musa dönemindeki kral için kullanır. Yusuf dönemindeki hükümdardan ise “melik”, yani kral diye söz eder.","k":[1]},{"m":"Unvan kişiyi göstermediği için kimlik tartışması açıktır. En çok anılan adaylar II. Ramses ile oğlu Merneptah'tır. İslam rivayetlerinde ise Ebü'l-Abbas b. Velîd gibi başka adlar geçer.","k":[1]}]},{"baslik":"Mumyalar bu konuda ne söylüyor?","paragraflar":[{"m":"Kahire'deki müzede duran tanıtım yazısı, Merneptah'ın MÖ 1213-1203 arasında hüküm sürdüğünü ve yaklaşık 60 yaşında öldüğünü söyler. Damar sertliği, eklem iltihabı ve diş çürükleri de orada anılır.","k":[3]},{"m":"Bu bilgiler yaşlı ve hasta bir kralı gösterir. Boğulduğunu göstermez. Bucaille boğulma ya da şiddetli darbe ihtimalini öne çıkarır, ama bu onun değerlendirmesidir.","k":[3,4]},{"m":"Mısır'da kralların mumyalanması olağandı. Bu yüzden bir kral bedeninin bugüne ulaşması tek başına ayırt edici sayılmaz. TDV İslâm Ansiklopedisi başka bir yol izler: Ayetteki Firavun'un mumyalanmadan korunduğunu belirtir. Bu görüş, bilinen kral mumyalarıyla kurulan bağdan ayrılır.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Ayet, boğulan Firavun'un bedeninin sonrakilere ibret olsun diye kurtarılacağını söyler. Eski Mısır krallarından bazılarının bedenleri de bugün görülebilir.","k":[2,3]},{"m":"Yorum olan: ayetteki kişinin bu mumyalardan biri, özellikle de Merneptah olduğu. Okuduğumuz kaynaklar bunu gösteren kesin bir belge sunmuyor. Ayetin ilk anlaşılan anlamı, bedenin o gün kıyıya çıkarılmasıdır; mumya okuması buna sonradan eklenmiştir.","k":[1,2,4]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Firavun”","url":"https://islamansiklopedisi.org.tr/firavun"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Yûnus 10:92 (quran.com, İngilizce)","url":"https://quran.com/10/92/tafsirs"},{"ad":"Kaliforniya Üniversitesi Irvine, Mısır mumyalarında damar sertliği araştırması (İngilizce)","url":"https://news.uci.edu/?p=18859"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 156-157"}]},"genisleme":{"bolumler":[{"baslik":"Ayet neyi anlatıyor?","paragraflar":[{"m":"Zâriyât 47 göğün kuruluşundan söz eder. Hemen ardından gelen ayet yeryüzünün döşenmesine geçer. Râzî bu ikiliyi bir benzetmeyle açıklar: gök bir binaya, yer bir döşeğe benzer.","k":[1]},{"m":"Mealde “ellerimizle” diye geçen kelime “güç” anlamına da gelir. İki okuma da aynı yere çıkar: göğün yapısı Allah'ın kudretine bağlanır.","k":[1]}]},{"baslik":"“Genişleticiyiz” sözü kaç türlü anlaşıldı?","paragraflar":[{"m":"Diyanet'in tefsiri üç açıklama sıralar. Birincisi güçle ilgilidir: Allah'ın gücü geniştir ve yarattıkları bu gücü azaltmaz.","k":[1]},{"m":"İkincisi rızıkla ilgilidir: Allah bolluk verir, darlığı giderir.","k":[1]},{"m":"Üçüncüsü evrenle ilgilidir: ayet, evrenin büyümesine işaret eder. Tefsir bunu bugünkü genişleme teorisiyle ilişkilendirir.","k":[1]}]},{"baslik":"Göğün genişletilmesi yalnız modern bir okuma mı?","paragraflar":[{"m":"Tam olarak değil. Hayati Aydın'ın aktardığına göre, “Allah göğü genişletti” açıklaması Taberî'nin tefsirinde de nakledilir. Demek ki kelimeyi gökle birlikte düşünmek teleskoplardan çok eskidir.","k":[2]},{"m":"Yine de bu eski açıklama, gökadaların birbirinden uzaklaştığını söylemez. O bağlantıyı bugünün okurları kurar. Aydın da tercihini açıkça gerekçelendirir: bugünkü bilimsel verilerin bu yorumu desteklemesi onun için bir tercih sebebidir.","k":[2]}]},{"baslik":"Bilim genişlemeye nasıl ulaştı?","paragraflar":[{"m":"Önce hesap geldi. Friedmann ve Lemaître, evrenin durağan olmadığını denklemlerle gösterdi. Gözlem desteği 1929'da eklendi.","k":[3]},{"m":"Fikir hemen benimsenmedi. Kendi denklemleri bu sonuca götürdüğü hâlde Einstein bile başta buna inanmadı.","k":[4]},{"m":"Zamanla kavram yerleşti. Bucaille, tartışmanın artık yalnız genişlemenin hangi biçimde gerçekleştiği üzerine olduğunu yazar.","k":[5]}]},{"baslik":"Ayeti bilimle açıklarken nerede durmalı?","paragraflar":[{"m":"Diyanet'in tefsiri başka bir ayeti, Enbiyâ 30'u açıklarken genel bir uyarı yapar: ayetleri bilimsel teorilerle açıklamak her zaman ve her ayet için isabetli bir yöntem değildir. Aynı yerde bu bilgilerin ayeti daha iyi anlamaya yardım edebileceğini de söyler.","k":[6]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: evren genişliyor ve bilim bunu 20. yüzyılda anladı.","k":[3,5]},{"m":"Yorum olan: ayetteki kelimenin bu olayı anlattığı. Kelime göğün genişletilmesi anlamına elverişlidir ve bu anlam eskiden de bilinir. Ama güç ve rızık açıklamaları da tefsirlerde yerini korur.","k":[1,2]},{"m":"Bu yüzden ayetle keşif arasındaki yakınlık dikkat çekicidir, fakat tek başına kesin bir delil sayılmamalıdır.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet İşleri Başkanlığı, Zâriyât 51:47-49 tefsiri","url":"https://kuran.diyanet.gov.tr/tefsir/Z%C3%A2riy%C3%A2t-suresi/4722/47-49-ayet-tefsiri"},{"ad":"Hayati Aydın, “Bilimsel Tefsirle İlgili Bazı Analizler”, BÜİFD, sayı 12 (2018/2), s. 31-44","url":"https://dergipark.org.tr/tr/download/article-file/616432"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 7"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 24"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 111"},{"ad":"Diyanet İşleri Başkanlığı, Enbiyâ 21:30-33 tefsiri","url":"https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-33-ayet-tefsiri"}]},"geri-donduren":{"bolumler":[{"baslik":"Yemin neyle tamamlanıyor?","paragraflar":[{"m":"Bu ayet tek başına durmaz, bir çiftin ilk yarısıdır. Ardından gelen ayette bu kez yarılan yere yemin edilir.","k":[2]},{"m":"TDV İslâm Ansiklopedisi bu çifti şöyle açıklar: bir yanda çeşitli hava olaylarına sahne olan gök, öbür yanda bağrından bitkiler çıkaran yer.","k":[1]},{"m":"Gökten inen yağmur ile yerden çıkan bitki böylece yan yana gelir. Diyanet Vakfı meali de yağmuru parantez içinde belirtir:","k":[],"ayet":"86:11","parca":"Dönüş sahibi olan (yağmur yağdıran) göğe, yemin ederim ki,"}]},{"baslik":"İlk müfessirler “dönüş”ü nasıl anladı?","paragraflar":[{"m":"İbn Kesîr tefsirinin kısaltılmış baskısı, İbn Abbas'tan iki açıklama aktarır. Birine göre kelime yağmur demektir, ötekine göre yağmur taşıyan bulut. Yağmurun yağıp sonra yeniden yağması da ondan nakledilir.","k":[2]},{"m":"Katâde ise işe rızık yönünden bakar. Gök, canlıların rızkını her yıl yeniden getirir; bu olmasa insanlar da hayvanları da yok olurdu.","k":[2]},{"m":"Sonraki ayetteki yarılan yer de bu kaynakta bitkinin çıkması için açılan toprak diye açıklanır. İbn Abbas'ın yanında İkrime, Dahhâk, Hasan-ı Basrî ve Katâde de böyle anlar.","k":[2]}]},{"baslik":"Dönüş fikri yeni mi?","paragraflar":[{"m":"Tekrarlanan bir dönüş düşüncesi, bu eski açıklamaların içinde zaten vardır. Ama burada dönen şey yağmur ve rızıktır; atmosfer katmanlarından ya da ışınlardan söz edilmez.","k":[2]},{"m":"Bugünkü yazarlar aynı kelimeyi genişletir. Hiç Tükenmeyen Mucize, buharlaşan suyun uzayda neden kaybolmadığını sorar ve ayeti atmosferin alt katmanıyla ilişkilendirir.","k":[3]}]},{"baslik":"Manyetik alan geri mi çeviriyor?","paragraflar":[{"m":"Dünya'nın manyetik bölgesi, Güneş'ten sürekli gelen parçacık akımına ve Güneş fırtınalarına karşı gezegeni korur. Bu yönüyle “geri çevirme” sözü akla gelebilir.","k":[4]},{"m":"Fakat işin bir yanı daha var: gelen parçacıkların bir kısmı geri dönmez, yakalanır. Van Allen kuşakları bu yakalanmış parçacıklardan oluşur ve ancak 1958'de bulundu. Demek ki “gök her şeyi geri çevirir” demek doğru olmaz.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: yağmur anlamı ilk dönem müfessirlerinden beri bilinir ve ardından gelen, bitkiden söz eden ayetle uyumludur.","k":[1,2]},{"m":"Yorum olan: kelimenin radyo dalgalarını, ışınları ya da manyetik alanı anlattığı. Kelimenin “döndürmek” anlamı böyle düşünmeye kapı açar, ama ayet bunları saymaz.","k":[3]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Târık Sûresi” (Bekir Topaloğlu), c. 40, s. 22-23","url":"https://islamansiklopedisi.org.tr/tarik-suresi"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Târık 86:11-17 (quran.com, İngilizce)","url":"https://quran.com/tarik/11/tafsirs"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 97-98"},{"ad":"NASA, Van Allen kuşakları (İngilizce)","url":"https://science.nasa.gov/biological-physical/stories/van-allen-belts/"}]},"giris":{"bolumler":[{"baslik":"Kur'an mucizeye ne ad verir?","paragraflar":[{"m":"“Mucize” kelimesi Kur'an'da geçmez. Kur'an bunun yerine âyet (işaret), beyyine (açık delil), burhan (kanıt), sultan ve furkan gibi kelimeler kullanır. Hadislerde de peygamberlik delilleri çoğu zaman “âyet” diye anılır.","k":[1]},{"m":"Bu ad seçimi bir ipucu verir: işaret, kendisinden çok gösterdiği şey için vardır. Ankebût suresinde işaret isteyenlere verilen karşılık da okunan kitaba yönelir:","k":[],"ayet":"29:51","parca":"Kendilerine okunmakta olan Kitab'ı sana indirmemiz onlara yetmemiş mi?"}]},{"baslik":"Âlimler hangi olaya mucize dedi?","paragraflar":[{"m":"Bugünkü anlamıyla “mucize”, kelâm (inanç ilmi) âlimlerinin terimidir. Onlara göre her şaşırtıcı olay mucize sayılmaz; bazı şartlar aranır.","k":[1]},{"m":"Olay Allah'ın fiili olmalı ve alışılmış düzenin dışına çıkmalıdır. Peygamberlik iddiasında bulunan kişinin elinde, bu iddiadan ve meydan okumadan sonra ortaya çıkmalıdır. Onun güvenilirliğini de zedelememelidir. Bu şartlara uymayan olaylar için keramet gibi başka adlar kullanılır.","k":[1]}]},{"baslik":"Kaç tür mucize var?","paragraflar":[{"m":"Yaygın ayrım üç türden söz eder. Birincisi duyulara hitap eden mucizelerdir; Hz. Mûsâ'nın asâsı ve Hz. Sâlih'in devesi bunlara örnektir. İkincisi gaybdan, yani insanın kendi başına bilemeyeceği şeylerden haber vermektir. Üçüncüsü akla hitap eder; peygamberin ahlakı, öğretisinin üstünlüğü ve Kur'an metninin eşsizliği bu gruba girer.","k":[1]},{"m":"Mucizeler amaçlarına göre de ayrılır: inkâr edenleri ikna etmek, inananlara yardım etmek ya da inatçı bir kavmi cezalandırmak.","k":[1]}]},{"baslik":"Hz. Muhammed'in asıl mucizesi hangisi?","paragraflar":[{"m":"TDV İslâm Ansiklopedisi bunun Kur'an olduğunu belirtir. Âlimlerin çoğu, ona duyularla algılanan mucizeler de verildiğini kabul eder. Muhammed Esed ve İzzet Derveze gibi bazı yazarlar ise bunu kabul etmez.","k":[1]},{"m":"Bu tür olayları anlatan rivayetlerin çoğu, az sayıda kişinin aktardığı “âhâd” haberlerdir. Bu yüzden kesin bilgi verdikleri söylenmez.","k":[1]}]},{"baslik":"İman için mucize şart mı?","paragraflar":[{"m":"Bu da tartışılmıştır. Ehl-i sünnet âlimlerine göre sağduyulu bir insan, peygamberi sözünden ve ahlakından tanıyabilir; mucize daha çok inat edenler için gereklidir. Mu'tezile ise mucizeyi herkes için gerekli görür.","k":[1]},{"m":"Çoğunluğa göre mucize, üzerinde düşünülerek varılan bir bilgi sağlar. Yani mucizeyi görmek yetmez, ondan sonuç çıkarmak da gerekir. Mucize fikrine felsefeden itirazlar da gelmiştir; David Hume bunların en bilinenlerindendir.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: “mucize” sonradan yerleşmiş bir terimdir, Kur'an'ın kendi kelimesi “âyet”tir. Gelenekte Hz. Muhammed'in asıl mucizesi Kur'an sayılır.","k":[1]},{"m":"Yorum olan: bir ayetin bugünkü bilimsel bir bilgiye işaret ettiği. Al-Muslih bu eşleştirmelerin yalnız kesinleşmiş olgularla yapılmasını ister. Sitedeki konular da bu ölçüyle okunmalıdır.","k":[2]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Mûcize”","url":"https://islamansiklopedisi.org.tr/mucize"},{"ad":"al-Muslih, Scientific Miracles: Guidelines, s. 29-30"}]},"gul":{"bolumler":[{"baslik":"Ayet hangi günü anlatıyor?","paragraflar":[{"m":"Cümle bir zaman bildirir: göğün yarılacağı an.","k":[],"ayet":"55:37","parca":"Gök yarılıp da kızarmış yağ renginde gül gibi olduğu zaman,"},{"m":"İbn Kesîr bu anı kıyamet günü olarak açıklar. Göğün o gün yarılacağını bildiren başka ayetleri de hatırlatır; bunlar Hâkka, Furkân ve İnşikâk surelerindedir.","k":[1]}]},{"baslik":"Gül mü, boya mı, erimiş maden mi?","paragraflar":[{"m":"Eski açıklamalarda ağırlık renktedir. Süddî gül rengini ve yağ tortusunu anar. Mücâhid ise benzetmeyi boyaların renkleriyle açıklar.","k":[1]},{"m":"İbn Kesîr iki şeyi birleştirir: erime ve renk değiştirme. Gök, ısıtılan gümüş gibi eriyecek; kumaşın boyanması gibi kimi zaman kırmızı, kimi zaman sarı, mavi ya da yeşil olacaktır. Ona göre bu değişim o günün dehşetini gösterir.","k":[1]},{"m":"Kelimenin bir anlamı da boyanmış deridir. Kur'an'ın Bilimsel Mucizeleri bu anlamı yağ anlamıyla birlikte verir.","k":[2]}]},{"baslik":"Gül Bulutsusu nedir?","paragraflar":[{"m":"Rosette, uzayda gerçekten var olan bir gaz ve toz bulutudur; teleskop görüntüleri güle benzetilir. NASA onu yaklaşık 5.000 ışık yılı uzakta gösterir. Yani bugün gördüğümüz ışık, oradan yaklaşık 5.000 yıl önce yola çıkmıştır.","k":[3,4]},{"m":"Burası bir yıldız doğum bölgesidir. Bulutun gazından yeni yıldızlar oluşur.","k":[3,4]}]},{"baslik":"Benzetmenin zorlandığı yer","paragraflar":[{"m":"Ayetin çevresi bir sonu, göğün bozulmasını anlatır. Bulutsu ise bir başlangıcı, yıldızların doğuşunu gösterir. Bu yüzden Gül Bulutsusu'nu “ölen yıldızın gülü” diye sunmak yanlış olur.","k":[1,3]},{"m":"Bir fark daha var. Ayet göğün kendisinin değişeceğini söyler. Bulutsu ise bugün göğün küçük bir köşesinde duran tek bir cisimdir ve göğün yarılmasıyla ilgisi yoktur. Onu ayete bağlayan yazar, “yarılma”yı teleskopla uzağa bakmak diye yorumlayarak bu boşluğu kapatmaya çalışır.","k":[2,3]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: okuduğumuz klasik tefsir ayeti kıyametle açıklar. Uzayda güle benzeyen bir bulutsu vardır ve orada yıldızlar doğar.","k":[1,3]},{"m":"Yorum olan: ayetin bu bulutsuyu anlattığı. Ortak nokta gül benzetmesidir; zaman ve olay birbirini tutmaz.","k":[1,2]},{"m":"Bulutsuyu ayetin açıklaması saymak yerine, gül benzetmesini göz önüne getiren güzel bir görüntü olarak görmek daha sağlamdır.","k":[]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, Rahmân 55:37 (quran.com, İngilizce)","url":"https://quran.com/ar-rahman/37/tafsirs/en-tafisr-ibn-kathir"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 55-56"},{"ad":"NASA Photojournal, Gül Bulutsusu (İngilizce)","url":"https://science.nasa.gov/photojournal/every-rose-has-a-thorn/"},{"ad":"NASA, günün gökbilim görüntüsü: NGC 2237, 14 Şubat 2025 (İngilizce)","url":"https://science.nasa.gov/image-article/apod-2025-february-14-a-cosmic-rose-ngc-2237-in-monoceros/"}]},"hiyeroglif":{"id":"hiyeroglif","bolumler":[{"baslik":"Ayet neyi anlatıyor?","paragraflar":[{"m":"Duhân suresi, Firavun'un kavminin geride bıraktığı bahçeleri ve konakları tek tek sayar. Ardından bu görkemin arkasından kimsenin yas tutmadığını söyler:","k":[],"ayet":"44:29","parca":"Gök ve yer onların ardından ağlamadı"},{"m":"İbn Kesîr bunu iyi amelle açıklar. Bu insanların göğe yükselen salih bir ameli de yeryüzünde Allah'a kulluk ettikleri bir yer de yoktu. Bu yüzden yoklukları ne gökte ne yerde hissedildi. Bu açıklama Mısır metinlerine hiç başvurmaz.","k":[1]}]},{"baslik":"Mısır'da gök gerçekten ağlar mıydı?","paragraflar":[{"m":"Evet, bu söz Mısır'ın dinî dilinde vardı. İsis ve Neftis Şarkıları'nda iki tanrıça Osiris'e gök ile yerin onun için ağladığını söyler. Şarkılar Abidos'taki Osiris tapınağında, bir bayramda okunurdu.","k":[2]},{"m":"Benzer bir söz çok daha eski Piramit Metinleri'nde de bulunur. 553 numaralı metin krala şöyle seslenir: “Gök senin için ağlar; yer senin için titrer.” Bu metinlerin ilk örnekleri, MÖ 2686-2181 arasına konan Eski Krallık'ın son döneminde, Unas'ın piramidine yazılmıştır.","k":[3,4]},{"m":"Bu ikinci örnek önemlidir. Sözün Osiris şarkılarıyla sınırlı kalmadığını, ölen kral için de kullanıldığını gösterir. Ayetin kral Firavun'dan söz etmesi, benzerliği daha da dikkat çekici kılar.","k":[2,3]}]},{"baslik":"Bu metni kim okuyabilirdi?","paragraflar":[{"m":"Şarkıların bulunduğu papirüs British Museum'dadır. Teb'de bulunmuştur; sonundaki kayıt MÖ 305 yılını verir. Yazısı, hiyeroglifin elle yazılan biçimi olan hiyeratiktir.","k":[2,5]},{"m":"Bilinen son hiyeroglif yazıt MS 394 tarihlidir ve Philae Tapınağı'ndadır. Kur'an ise 7. yüzyılın başında indi. Arada iki yüzyıldan uzun bir süre vardır.","k":[6]},{"m":"Yazının okunamaması, içindeki her sözün unutulduğu anlamına gelmez. Bir ifade ağızdan ağıza da yaşayabilir. Böyle bir aktarımı gösteren bir belgeye bu çalışmada rastlamadık; ama yazının unutulması tek başına bu ihtimali kapatmaz.","k":[]}]},{"baslik":"Kesin bir cevap mı, ortak bir söyleyiş mi?","paragraflar":[{"m":"Meriç'e göre ayet bu Mısır metnine doğrudan cevap verir. Bunun lehine olan şey, iki tarafta da gök ile yerin birlikte anılması ve konunun Firavun olmasıdır.","k":[2,7]},{"m":"Öte yandan doğanın yas tutması, kolay anlaşılan bir mecazdır. Müfessirler ayeti Mısır ağıtlarını bilmeden de açıklayabilmiştir. Kur'an bir metne cevap verdiğini de söylemez.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Mısır metinlerinde göğün ve yerin ölen için yas tuttuğu söylenir. Kur'an da Firavun'un kavmi için bunun tersini söyler. Hiyeroglif yazı, Kur'an'ın inişinden önce kullanımdan kalkmıştı.","k":[2,3,6]},{"m":"Yorum olan: ayetin bu metinlere bilerek verilmiş bir cevap olduğu. Benzerlik gerçektir ve düşündürücüdür, fakat tek başına aradaki bağı göstermez.","k":[1,7]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, Duhân 44:29 (quran.com, İngilizce)","url":"https://quran.com/tr/%E7%83%9F%E9%9B%BE/29/tafsirs"},{"ad":"İsis ve Neftis Şarkıları, Faulkner çevirisi (attalus.org, İngilizce)","url":"https://attalus.org/egypt/isis_nephthys.html"},{"ad":"Piramit Metinleri, 553. metin, 1365c, Mercer çevirisi (İngilizce)","url":"https://sacred-texts.com/egy/pyt/pyt33.htm"},{"ad":"University College London, Digital Egypt: Piramit Metinleri (İngilizce)","url":"https://www.ucl.ac.uk/museums-static/digitalegypt//literature/religious/pyramid.html"},{"ad":"British Museum, Bremner-Rhind Papirüsü, EA10188,13 (İngilizce)","url":"https://www.britishmuseum.org/collection/object/Y_EA10188-13"},{"ad":"University of Memphis, Philae Tapınağı ve son hiyeroglif yazıt (İngilizce)","url":"https://www.memphis.edu/egypt/resources/colortour/philae2.php"},{"ad":"Meriç, Peygamberliğin İspatı, s. 141"}]},"irem":{"id":"irem","bolumler":[{"baslik":"Fecr suresi neden İrem'i anar?","paragraflar":[{"m":"Sure, güçlü oldukları hâlde yok olan toplulukları art arda hatırlatır: Âd, Semûd ve Firavun. İrem adı Kur'an'da burada, Âd'ın hemen yanında geçer. Anlatılan bir yer tarifi değil, güce güvenmenin sonudur.","k":[1]},{"m":"Ayet İrem'i eşsiz bir güçle anar:","k":[],"ayet":"89:8","parca":"Ki ülkeler içinde onun benzeri yaratılmamıştı,"}]},{"baslik":"Şehir mi, kabile mi?","paragraflar":[{"m":"Müslüman tarihçiler İrem'i önce bir kişi adı olarak tanır: Nuh'un oğlu Sâm'ın soyundan gelen bir ata. Bir görüşe göre Âd'ın bir kolu adını bu atadan almıştır. İslam öncesi şiirde de İrem adlı bir Arap kabilesi geçer.","k":[1]},{"m":"İbn Kesîr, “benzeri yaratılmamış” sözünün binaları değil kabileyi anlattığı görüşünü doğru bulur. İbn Haldûn da bu adda bir şehir olmadığını, İrem'in kabile adı olduğunu savunur.","k":[1,2]},{"m":"En yaygın anlatı ise başkadır: Hadramut ile San'a arasında, Şeddâd'ın kurduğu görkemli bir şehir. Bu anlatı zamanla efsanelerle süslenmiştir. Şehrin kalıntılarını bulduğu söylenen Abdullah b. Kılâbe'nin hikâyesine dayanak yapılan hadis de sahih sayılmaz.","k":[1]}]},{"baslik":"“Direkler” neyi anlatıyor?","paragraflar":[{"m":"Bir açıklamaya göre Âd, sağlam direkler üzerinde yükselen evlerde yaşıyordu. Sitedeki meal parantez içinde “yüksek binaları” der. Başka bir açıklama, bu sözün Âd'ın hükümdarlık evini anlattığıdır.","k":[2]}]},{"baslik":"Yeri için neler söylendi?","paragraflar":[{"m":"İskenderiye ve Dımaşk (Şam) eskiden önerilmiş adaylardandır. Taberî ikisini de kabul etmez, çünkü Kur'an Âd'ı Ahkâf bölgesiyle anar ve bu şehirler o tarife uymaz.","k":[1]},{"m":"Bazı çağdaş araştırmacılar İrem'i Akabe'nin yaklaşık 25 kilometre doğusundaki Rem dağıyla ilişkilendirir. Bu görüş de adayı Yemen'den çok uzağa, Arabistan'ın kuzeybatısına taşır.","k":[1]}]},{"baslik":"Uzaydan bulunan şehir İrem miydi?","paragraflar":[{"m":"1980'lerde belgeselci Nicholas Clapp, efsanelerdeki Ubar'ı aramak için NASA'nın uzmanlarına başvurdu. Uydu ve radar görüntülerindeki eski çöl yolları izlenince Umman'daki Şisr'a varıldı. Kazıda surlar, kuleler ve bir kale ortaya çıktı. Kale, zemindeki kireç taşının çökmesiyle yıkılmış görünüyor.","k":[3,4]},{"m":"Burası günlük (tütsü) taşıyan kervanların durağıydı. NASA'nın bir sayfası yerleşimi MÖ 2800 ile MS 300 arasına koyar; bir başkası çöküşü MS 300-500 arasında gösterir. Efsanelerde Ubar'ın İrem diye de anılması, iki adın birleştirilmesine yol açtı.","k":[3,4]},{"m":"Ancak kazıda yerin adını veren bir yazıt çıkmadı. NASA'dan Ron Blom bilmediklerini açıkça söyler; ona göre burası, efsanedeki şehirden küçük bir ticaret durağıydı. Kazının arkeoloğu Juris Zarins de Ubar'ı bir şehrin değil, bir bölgenin ve halkın adı sayar.","k":[3,5]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Şisr'da çok eski ve önemli bir kervan durağı bulundu. Orada İrem ya da Ubar adını taşıyan bir yazıt ise bulunmadı.","k":[3]},{"m":"Yorum olan: buranın İrem olduğu, hatta İrem'in bir şehir olduğu. Müfessirler bile bu konuda ayrı düşünür. Ayetin ibret mesajı bu tartışmanın sonucuna bağlı değildir.","k":[1,2]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “İrem” (Ömer Faruk Harman)","url":"https://islamansiklopedisi.org.tr/irem"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Fecr 89:8 (quran.com, İngilizce)","url":"https://quran.com/tr/fecr/8/tafsirs"},{"ad":"NASA Earth Observatory, uzay arkeolojisinin kökenleri (İngilizce)","url":"https://earthobservatory.nasa.gov/Features/SpaceArchaeology"},{"ad":"NASA JPL, kayıp şehir Ubar'ın radar görüntüsü, PIA01721 (İngilizce)","url":"https://www.jpl.nasa.gov/images/pia01721-space-radar-image-of-the-lost-city-of-ubar/"},{"ad":"PBS NOVA, Juris Zarins ile söyleşi (İngilizce)","url":"https://www.pbs.org/wgbh/nova/ubar/zarins/"}]},"kevser":{"id":"kevser","bolumler":[{"baslik":"Sure hangi ortamda indi?","paragraflar":[{"m":"Kevser, üç ayetiyle Kur'an'ın en kısa suresidir. Yaygın görüşe göre Mekke döneminde, Âdiyât suresinden sonra indi. Medine'de indiğini söyleyenler de vardır, ama surenin konusu ve üslubu bu görüşü zayıflatır.","k":[1]},{"m":"Bu tarih tartışması konumuz için önemlidir. Sure Mekke'de indiyse, Müslümanların zayıf olduğu yıllarda gelmiş demektir. Genel kanaat, Peygamber'i teselli etmek için indirildiği yönündedir.","k":[1,4]}]},{"baslik":"Ona “ebter” diyen kimdi?","paragraflar":[{"m":"Rivayetler tek bir olayda birleşmez. Birinde bu sözü Âs b. Vâil söyler. Bir başkasında Kureyş müşrikleri, Kâ'b b. Eşref'le konuşurken kendilerini üstün gösterip Peygamber'i böyle niteler. Üçüncüsünde söz, erkek çocuğunun vefatından sonra düşmanlarının ağzından çıkar.","k":[1]},{"m":"Kişiler değişse de ortak nokta aynıdır: Peygamber'in ardında kimsenin kalmayacağı öne sürülmüştür. Sure bu söze karşılık verir ve kelimeyi söyleyenlere çevirir:","k":[1,3],"ayet":"108:3","parca":"Asıl sonu kesik olan, şüphesiz sana hınç besleyendir."}]},{"baslik":"“Ebter” yalnız çocuksuz demek mi?","paragraflar":[{"m":"Sözlükte soyu kesik kişi anlamına gelir. İlk dönem müfessirleri kelimeyi farklı açıklamıştır. Süddî onu erkek evladı olmayan kişi diye anlar. Katâde'ye göre hor ve değersiz kişidir. İkrime ise yalnız kalan kişi der.","k":[1,2]},{"m":"Bazı araştırmacılar anlamı daha geniş tutar: Kesilen şey kişinin davası, ünü ve hayrıdır. Ali Rıza Güneş buna bir gerekçe de gösterir. Mekke'deki müşriklerin çocukları ölmemiş, birçoğu sonradan Müslüman olmuştur. Yani ayet biyolojik soyla sınırlanırsa açıklamak zorlaşır.","k":[2,3]}]},{"baslik":"Kevser: ırmak mı, bol hayır mı?","paragraflar":[{"m":"Kelime sözlükte “pek çok” ve “iyilik, hayır” anlamlarını taşır. Hadislerde Kevser, cennette Peygamber'e vaat edilen bir ırmak olarak anılır.","k":[1]},{"m":"Âlimler bunun yanında daha geniş bir anlam da vermiştir. Peygamberlik, Kur'an, ilim, güzel ahlak, şefaat ve ümmetin çokluğu bu hayırlar arasında sayılır. Surenin gelecekten haber verdiği görüşü, en çok bu geniş anlama dayanır.","k":[1]}]},{"baslik":"Sonra ne oldu?","paragraflar":[{"m":"Peygamber'in çocuklarından kızı Fâtıma'nın soyu devam etti. Onunla alay edenlerin davası ise sürmedi.","k":[1,2]},{"m":"Surenin ortasındaki ayet, bu iki haberin arasında bir görev verir: yalnız Rabbe kulluk etmek ve kurban kesmek. Müfessirler bunu, ibadetin Allah'tan başkasına yapılmaması olarak açıklar.","k":[1,2],"ayet":"108:2","parca":"Şimdi sen Rabbine kulluk et ve kurban kes."}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Sure Peygamber'e bir bolluk verildiğini, ona hınç besleyenin ise sonunun kesik olduğunu söyler. Bugün Peygamber'in adı ve dini yaşamaktadır.","k":[1]},{"m":"Yorum olan: bunun gelecekten verilmiş bir haber sayılması. Meriç böyle okur. Surenin iniş zamanı hakkındaki farklı görüşler ve “ebter” kelimesinin birden çok anlamı, bu okumada göz önünde tutulmalıdır. Sure aynı zamanda bir teselli olarak da anlaşılabilir.","k":[1,2,4]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Kevser Sûresi”","url":"https://islamansiklopedisi.org.tr/kevser-suresi"},{"ad":"Ali Binol, “Kevser suresi bağlamında yeni anlam arayışları”, RumeliDE Dil ve Edebiyat Araştırmaları Dergisi 36 (2023), s. 1126-1152","url":"https://dergipark.org.tr/tr/download/article-file/3447369"},{"ad":"Ali Rıza Güneş, “Tevhit Vurgusu Bağlamında Kevser Suresinin Meali ve Analizi”, Tokat İlmiyat Dergisi 10/2 (2022), s. 537-552","url":"https://dergipark.org.tr/en/download/article-file/2568087"},{"ad":"Meriç, Peygamberliğin İspatı, s. 433"}]},"korunmusluk":{"bolumler":[{"baslik":"Dağınık sayfalardan tek kitaba","paragraflar":[{"m":"İslam kaynaklarına göre vahiy önce dağınık parçalara yazıldı. Hz. Ebû Bekir döneminde bu yazılar bir araya getirildi. Bu ilk derlemeden çoğunlukla “suhuf”, yani sayfalar diye söz edilir.","k":[1]},{"m":"Hz. Osman döneminde, Hz. Hafsa'daki sayfalar esas alınarak yeni nüshalar yazdırıldı. Sureler Fâtiha'dan Nâs'a sıralandı. Kişilerin elindeki özel nüshaların ise yok edilmesi istendi. İbn Mes'ûd ve Ammâr b. Yâsir buna itiraz etti.","k":[1]}]},{"baslik":"Hz. Osman kaç mushaf yazdırdı?","paragraflar":[{"m":"Kaynaklar farklı sayılar verir. Yazım farklarına bakılınca en az altı nüsha olduğu anlaşılıyor: Mekke, Medine, Kûfe, Basra, Şam ve halifenin kendi yanında tuttuğu “imam” mushaf. Yemen, Bahreyn ve Mısır gibi yerlere gönderildiği söylenenler için böyle bir kayıt yok.","k":[1]}]},{"baslik":"Bu nüshalardan biri bugün elimizde mi?","paragraflar":[{"m":"Topkapı ve Taşkent'teki mushaflar için uzun süre bu söylendi. Tayyar Altıkulaç'ın incelemeleri bu iddiayı doğrulamadı. TDV İslâm Ansiklopedisi, bunların da içinde olduğu birkaç eski yazmayı yaklaşık olarak 7. yüzyıl sonu ile 8. yüzyıl arasına yerleştirir.","k":[1]},{"m":"Yani bu yazmalar çok eskidir, ama Hz. Osman'ın yazdırdığı nüshaların kendisi olarak gösterilemiyor.","k":[1]}]},{"baslik":"Birmingham yapraklarını önemli yapan ne?","paragraflar":[{"m":"Birmingham Üniversitesi'ndeki parşömen, 18, 19 ve 20. surelerden bölümler taşır. Yazısı, Arap yazısının erken biçimlerinden olan hicâzîdir.","k":[2]},{"m":"2014'te Oxford Üniversitesi'nde yapılan ölçüm, parşömeni %95,4 olasılıkla 568-645 yılları arasına tarihledi. Bu aralık Hz. Muhammed'in yaşadığı döneme çok yakındır. Üniversite, ölçümün metni değil parşömeni tarihlediğini belirtir. Yazı deriden sonra yazılmış olmalıdır; ne kadar sonra olduğunu bu test söylemez.","k":[2]}]},{"baslik":"Eski yazı bugünkünden neden farklı görünür?","paragraflar":[{"m":"Harekeler ve benzer harfleri ayıran noktalar zamanla geliştirildi. Ebü'l-Esved ed-Düelî harekeleri noktalarla gösterdi. Nasr b. Âsım ve İbn Ya'mer benzer harfleri noktaladı. Halîl b. Ahmed'in katkılarıyla işaretler çoğaldı.","k":[1]},{"m":"Bazı kelimelerin yazılışı da okunuşuna tam uymaz. Kimi âlimler bunu kâtiplerin yetersizliğine, kimileri dönemin yazı alışkanlığına bağladı. Bu yazımın vahye dayandığını savunanlar da oldu.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Kur'an metnini taşıyan çok erken yazmalar var. Birmingham parşömeninin derisi büyük olasılıkla 7. yüzyılın ortasından öncesine ait.","k":[2]},{"m":"Yorum olan: bunun ilahî korumanın sonucu olduğu. Hicr suresindeki söz bir inanç bildirimidir; yazmalar metnin tarihini aydınlatır, bu inancı ise laboratuvar ölçemez.","k":[],"ayet":"15:9","parca":"elbette onu yine biz koruyacağız."}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Mushaf” (Mehmet Emin Maşalı ve diğerleri), c. 31","url":"https://islamansiklopedisi.org.tr/mushaf"},{"ad":"Birmingham Üniversitesi, Birmingham Kur'an yazması nedir? (İngilizce)","url":"https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/what-is"}]},"meni":{"bolumler":[{"baslik":"Ayetler neyi hatırlatıyor?","paragraflar":[{"m":"Bu ayetler insana başlangıcını hatırlatır. İnsan küçük ve önemsiz görünen bir sudan gelmiştir. Diyanet tefsiri İnsân suresinde amacı şöyle açıklar: öldükten sonra dirilmeyi inkâr eden kişi, kendi yaratılış aşamalarından ders almalıdır.","k":[1]},{"m":"Târık suresi de insanı aynı şeye bakmaya çağırır:","k":[],"ayet":"86:5","parca":"İnsan neden yaratıldığına bir baksın!"}]},{"baslik":"“Katışık nutfe”yi nasıl anladılar?","paragraflar":[{"m":"Diyanet tefsiri bu sözü döllenmiş yumurta, yani ana rahminde oluşan embriyo diye açıklar. Bu okumada karışan, erkekten ve kadından gelenlerdir.","k":[1]},{"m":"Bucaille de eski müfessirlerin karışımı erkek ve dişi etkenler olarak anladığını yazar. Meninin kendi bileşenlerini öne çıkaran okuma ise yenidir; Kahire'de yayımlanan Muntakab adlı tefsir gibi modern eserlerde görülür.","k":[2]}]},{"baslik":"Meninin içinde ne var?","paragraflar":[{"m":"Meni, sperm hücreleri ile birkaç bezin salgısının karışımıdır. Hacminin yaklaşık yüzde 60'ı seminal keseciklerden gelir. Kalanın çoğunu prostat, küçük bir bölümünü de idrar yolu yakınındaki bezler üretir.","k":[3]},{"m":"Bir boşalmada yaklaşık 1,5-6 mililitre sıvı çıkar. Her mililitrede genellikle 50-150 milyon sperm bulunur. Buna karşılık yumurtayı tek bir sperm döller.","k":[3]},{"m":"Öteki spermler boşuna değildir. Sayının çok olması döllenme ihtimalini artırır; sayı çok düşünce çocuk sahibi olmak zorlaşır.","k":[3]}]},{"baslik":"Eskiler bu konuda ne düşünüyordu?","paragraflar":[{"m":"Aristoteles'e göre baba, menisiyle oluşumu başlatan ve yönlendiren taraftı. Anne ise malzemeyi, yani âdet kanını veriyordu. Kadının ayrı bir tohumu olduğunu kabul etmiyordu.","k":[4]},{"m":"Galen, Hipokrat'ın yanında yer aldı. Erkeğin de kadının da tohumu olduğunu, çocuğun bu ikisinin karışmasıyla oluştuğunu savundu. Çocuğun iki taraftan da özellik almasını buna bağladı.","k":[5]},{"m":"Yani iki tarafın katkısının karıştığı düşüncesi Kur'an'dan önce de vardı. Bugünkü bilgi ise farklı bir temele dayanır: kadından gelen bir sıvı değil, bir yumurta hücresidir. Genetik bilginin yarısı spermden, yarısı yumurtadan gelir.","k":[5,6]}]},{"baslik":"“Suyun özü” tek bir sperm mi?","paragraflar":[{"m":"Secde 32:8'deki kelime, bir bütünden çıkarılan parçayı anlatır. Bucaille kelimeyi böyle açıklar; hangi çeviri seçilirse seçilsin bir bütünün parçasına işaret ettiğini söyler.","k":[2]},{"m":"Bunu yumurtaya ulaşan sperme bağlamak anlamlı bir okumadır. Fakat ayet sperm hücresini adıyla anmaz ve bir sayı vermez.","k":[]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: meni birçok bezin salgısından oluşan bir karışımdır ve yumurtayı tek bir sperm döller.","k":[3]},{"m":"Yorum olan: katışık sözünün meninin bileşenlerini, öz sözünün de tek spermi anlattığı. Tefsirde öne çıkan başka bir anlam, erkek ve kadından gelenlerin birleşmesidir.","k":[1,2]},{"m":"Târık 86:7'deki sırt ve göğüs kafesi ifadesinin anlamı da tartışmalıdır. Bu yüzden onu kesin bir anatomi bilgisi gibi sunmamak gerekir.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet, Kur'an Yolu tefsiri, İnsân 76:1-2","url":"https://kuran.diyanet.gov.tr/tefsir/%C4%B0ns%C3%A2n-suresi/5592/1-2-ayet-tefsiri"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 134"},{"ad":"ABD Ulusal Kanser Enstitüsü, SEER eğitim sayfası: erkek üreme bezleri (İngilizce)","url":"https://www.training.seer.cancer.gov/anatomy/reproductive/male/glands.html"},{"ad":"Arizona Eyalet Üniversitesi, Embryo Project: Aristoteles, Hayvanların Oluşumu Üzerine (İngilizce)","url":"https://embryo.asu.edu/pages/generation-animals-aristotle-0"},{"ad":"Wikipedia, Galen'in “Meni Üzerine” adlı eseri (İngilizce)","url":"https://en.wikipedia.org/wiki/On_Semen"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 185"}]},"meydan-okuma":{"bolumler":[{"baslik":"Bu konunun adı ne zaman kondu?","paragraflar":[{"m":"Kur'an'ın benzerinin getirilememesine i'câz denir. Kelime “âciz bırakmak” anlamına gelir.","k":[1]},{"m":"Sahabe ve onları izleyen kuşak bunu ayrı bir konu olarak incelemedi. Başlık, hicrî üçüncü (miladi dokuzuncu) yüzyılın başlarından itibaren ele alındı. Kur'an'a yöneltilen eleştiriler ve tefsir çalışmaları bu tartışmayı doğurdu.","k":[1]}]},{"baslik":"Çağrı neye karşı yapıldı?","paragraflar":[{"m":"Meydan okuma, Kur'an'ın uydurulduğunu söyleyenlere yöneltilir. Bir ayette istenen on suredir:","k":[],"ayet":"11:13","parca":"onun gibi uydurulmuş on sure getirin"}]},{"baslik":"Benzeri neden getirilemedi? İki ayrı cevap","paragraflar":[{"m":"Nazzâm'a göre sebep dışarıdadır: Allah, insanların benzerini yapma gücünü ellerinden aldı. Bu görüşe “sarfe” denir. Bâkıllânî başta olmak üzere Sünnî âlimler bunu eleştirdi.","k":[1]},{"m":"Yaygın cevap ise sebebi sözün kendisinde arar. Câhiz bunu erişilmez bir dil olarak anlattı. Rummânî ve Hattâbî söz güzelliğinin yanında insanın iç dünyasındaki etkiye de dikkat çekti.","k":[1]}]},{"baslik":"Söz dizimi neden bu kadar önemli?","paragraflar":[{"m":"Hicrî beşinci (miladi on birinci) yüzyıl bu araştırmaların altın çağı sayılır. Bâkıllânî, eşsiz dizilişin hem bütünde hem tek tek kelimelerde bulunduğunu savundu.","k":[1]},{"m":"Cürcânî “nazım” kavramını geliştirdi: sözün, dil kurallarına uygun biçimde ve anlamı taşıyacak şekilde kurulması. Ona göre asıl önemli olan kelimeden çok anlamdır.","k":[1]}]},{"baslik":"Mucize yalnız dilde mi aranır?","paragraflar":[{"m":"Hayır. Âlimler gelecekten haberleri, ayetler arasında çelişki bulunmamasını ve Hz. Peygamber'in okuma yazma bilmemesini de saydı. Kādî Abdülcebbâr ise gelecek haberlerini meydan okumanın içinde görmedi.","k":[1]},{"m":"Bilimsel işaretler yirminci yüzyılda öne çıktı. TDV maddesi, Kur'an'ın üstünlüğünü en çok iman ve hidayetle ilgili bilgilerde aramanın daha isabetli olduğunu belirtir.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Kur'an bu çağrıyı birden çok yerde yapar. Âlimler de yüzyıllar boyunca onun dilini bu gözle inceledi.","k":[1]},{"m":"Yorum olan: eşsizliğin tam olarak nerede olduğu. Âlimler bu soruya farklı cevaplar verdi.","k":[1]},{"m":"Dil değerlendirmesi ölçü aleti ile yapılmaz; Arapçayı iyi bilmeyi ister. Çeviriden okuyan biri bu tartışmayı ancak uzmanların anlattığı kadar izleyebilir.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “İ'câzü'l-Kur'ân” (Yusuf Şevki Yavuz), c. 21, s. 403-406","url":"https://islamansiklopedisi.org.tr/icazul-kuran"}]},"on-lob":{"bolumler":[{"baslik":"Ayet kime sesleniyor?","paragraflar":[{"m":"Ayetler, kendini yeterli görüp azan ve başkalarını ibadetten alıkoyan bir insanı uyarır. Tefsirlerde bu kişi Ebû Cehil'dir. Uyarı şarta bağlıdır: vazgeçmezse yakalanacaktır.","k":[1]},{"m":"Diyanet'in Kur'an Yolu tefsiri buradan genel bir sonuç da çıkarır. Böyle davranan kişi bir süre serbest bırakılsa bile sonunda karşılığını görür.","k":[1]}]},{"baslik":"Ceza dünyada mı, ahirette mi?","paragraflar":[{"m":"Ayet bunu açıkça söylemez. Bu yüzden tefsire göre ikisini birden kapsadığı düşünülebilir. Ebû Cehil'in Müslümanlar karşısındaki yenilgileri, dünyadaki karşılık olarak anılır.","k":[1]},{"m":"Tefsir, perçemden yakalama sözünü mecaz sayar ve farklı açıklamaları aktarır: cehenneme atılmak, yüzün kararması, alnın damgalanması, alçaltılmak. Bunların hiçbiri beyinle ilgili değildir; hepsi cezanın ağırlığını anlatır.","k":[1]}]},{"baslik":"Beyin taramaları yalanı görebiliyor mu?","paragraflar":[{"m":"Christ ve arkadaşları, insanların yalan söylerken ve doğru söylerken beyin etkinliğini karşılaştıran 12 çalışmayı bir araya getirdi. Yalanda daha çok çalışan bölgelerin çoğu, alnın arkasındaki ön bölgede ya da yakınındaydı.","k":[2]},{"m":"Araştırmacılar yalanda özellikle çalışma belleğinin, yani bilgiyi kısa süre akılda tutma becerisinin önemli göründüğünü yazar. Aynı bölgeler yalanla ilgisi olmayan işlerde de çalışır.","k":[2]},{"m":"Bölgelerin hepsi önde değildir; yan ve arka tarafta, çeper lobunda da yalanla ilişkili alanlar çıkmıştır.","k":[2]}]},{"baslik":"Bu çalışmaların sınırı ne?","paragraflar":[{"m":"Laboratuvarda istenen yalan, gerçek hayattaki yalana benzemeyebilir. İnceleme de ham verileri yeniden çözümlemedi, yayımlanmış sonuçları birleştirdi. Yazarlar, ortak ön bölgelerin yalanda tam olarak ne yaptığını söylemenin zor olduğunu belirtir.","k":[2]},{"m":"Bu yüzden “ön lob yalanın merkezidir” cümlesi, bilimin bugün söylediğinden fazlasını söyler. Bölgelerin çoğu, dikkat ve davranışı yönetme gibi genel zihin işleriyle ortaktır.","k":[2]}]},{"baslik":"Yorum nerede zorlanıyor?","paragraflar":[{"m":"Bilimsel yorum için ölçüt koyan al-Muslih iki şey ister: metindeki işaret açık olmalı ve kelime, ilk muhatapların anladığı anlam gözetilerek okunmalıdır. Burada geçen kelime alın ya da perçemdir. Beyne geçmek için okuyucunun bir adım daha atması gerekir.","k":[3]},{"m":"Yorumu savunan için dikkat çekici olan, yalan ile alnın yan yana gelmesidir. Karşı görüş ise sıfatların kişiye ait olduğunu, alnın da onu temsil ettiğini hatırlatır. Tefsirdeki mecaz açıklaması ikinci okumaya yakındır.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: yalan söylerken beynin ön bölgeleri de çalışır. Ayet ise ibadeti engelleyen, yalancı ve günahkâr bir insanı uyarır.","k":[1,2]},{"m":"Yorum olan: “alın” kelimesinin beynin ön lobunu anlattığı. Ayet beyinden söz etmez, bilim de yalana ayrılmış tek bir merkez göstermez.","k":[2,3]},{"m":"Bu benzerlik üzerinde düşünülebilir. Ama ayetin asıl sözü beyin hakkında değil, insanın yaptıklarından sorumlu olduğu hakkındadır.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet, Kur'an Yolu Tefsiri, Alak 15-16","url":"https://kuran.diyanet.gov.tr/tefsir/Alak-suresi/6121/15-16-ayet-tefsiri"},{"ad":"Christ ve ark., yalan üzerine 12 beyin görüntüleme çalışmasının birleşik incelemesi, Cerebral Cortex 19/7 (2009), s. 1557-1566 (İngilizce)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC2693617"},{"ad":"al-Muslih, Scientific Miracles: Guidelines, s. 30-31"}]},"orumcek":{"bolumler":[{"baslik":"Benzetme neyi anlatıyor?","paragraflar":[{"m":"Ayette iki taraf yan yana konur. Bir yanda Allah'tan başkasına güvenip ona sığınanlar, öbür yanda kendine yuva kuran örümcek vardır. İkisi de bir yere dayanır, ama dayandıkları şey onları korumaz.","k":[]},{"m":"Söz bir dilekle kapanır. Asıl mesele, insanın neye güvendiğini bilmesidir:","k":[],"ayet":"29:41","parca":"Keşke bilselerdi!"}]},{"baslik":"Müfessirler çürüklüğü nasıl açıkladı?","paragraflar":[{"m":"Mehmet Demirci'nin derlediği tefsirlerde ortak düşünce şudur: ev, içindekini korumak içindir; örümceğin evi bunu yapamaz.","k":[1]},{"m":"Râzî, güvenilen putları ne barındıran ne de oturmaya elverişli olan bu eve benzetir. Kurtubî, dil bilgini Ferrâ'dan yuvanın koruyamayacağı açıklamasını aktarır. Hicâzî bir evden beklenenleri sayar: gölge, sıcağa ve soğuğa karşı korunma, düşmandan sakınma. Örümcek ağı bunların hiçbirini vermez.","k":[1]},{"m":"Konyalı Vehbi başka bir yöne bakar: örümcek onca emekle ördüğü evi sonra bırakıp gider, emeği boşa çıkar.","k":[1]}]},{"baslik":"Çürük olan ip mi, ev mi?","paragraflar":[{"m":"Demirci, ayetin ipten değil evden söz ettiğine dikkat çeker. İpliğin dayanıklı olması bu yüzden ayetle çelişmez. Sağlam bir malzemeden de korumayan bir ev yapılabilir.","k":[1]},{"m":"Bu ayrım eski tefsirlerle de uyuşur. Onlar da zayıflığı daha çok evin işe yaramamasıyla anlatır.","k":[1]}]},{"baslik":"Erkek örümcek hiç ağ örmez mi?","paragraflar":[{"m":"Örer. Nebraska Üniversitesi'nin tanıttığı bir araştırma, ağını avının üzerine atan bir örümceği inceler. Bu türde erkekler de gençken ağla avlanır. Erişkin olunca ağla avlanmayı bırakıp yerde dolaşarak dişi ararlar; dişiler ise avlanmayı sürdürür.","k":[2]},{"m":"Bu, Hiç Tükenmeyen Mucize'nin genel anlatımına uyan bir örnektir. Kitap da erkeklerin gençken ağ ördüğünü, sonra işin dişilere kaldığını yazar. Yine de tek bir örnekten bütün örümcekler için kural çıkmaz.","k":[2,3]}]},{"baslik":"Dişi fiil bir işaret mi?","paragraflar":[{"m":"Demirci öyle düşünür: fiilin dişi kipte gelmesini, evi dişi örümceğin kurduğuna işaret sayar ve Râzî'nin başka bir ayetteki benzer açıklamasına dayanır.","k":[1]},{"m":"Karşı görüş de güçlüdür; kelimenin Arapçada çoğunlukla dişil kullanıldığı sayfadaki soru-cevaplarda anlatılır.","k":[]},{"m":"Demirci bir uyarı da yapar: Kur'an'ı bütün bilimleri içeren bir ansiklopedi gibi okumak doğru değildir. Yorumda geçici kuramlara değil, kesinleşmiş bilgiye dayanmak gerekir.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: ayet bir benzetmedir ve müfessirler zayıflığı evin korumamasıyla açıklar. Bazı türlerde erişkin erkeğin ağla avlanmayı bıraktığı da gözlenmiştir.","k":[1,2]},{"m":"Yorum olan: dişi fiilin bu biyoloji bilgisini haber verdiği. Dilbilgisi başka bir açıklamaya da izin verir.","k":[]},{"m":"Benzetmenin gücü bu tartışmaya bağlı değildir. Korumayan bir eve sığınma fikri, örümcek ağını görmüş herkes için açıktır.","k":[]}]}],"kaynaklar":[{"ad":"Mehmet Demirci, “Zağlul en-Neccar'ın Tefsiru'l-Ayati'l-Kevniyye'si Örneğinde Ankebut Suresi 41. Ayetin İlmî Tefsir Geleneği Bağlamında Tahlili”, KSÜ İlahiyat Fakültesi Dergisi 25 (2015), s. 123-146","url":"https://dergipark.org.tr/tr/download/article-file/211633"},{"ad":"Nebraska-Lincoln Üniversitesi, ağ atan örümceklerin erişkinlikte küçülen gözleri, 2017 (İngilizce)","url":"https://news.unl.edu/article/jeepers-creepers-massive-spider-eyes-shrink-25-in-adulthood"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 170"}]},"parmak-izi":{"bolumler":[{"baslik":"Ayet hangi soruya cevap veriyor?","paragraflar":[{"m":"Kıyâme suresi Mekke'de indi. Ana konusu ölümden sonra dirilmedir. İlk bölümü kıyamet gününü, kendini kınayan nefsi ve Allah'ın insanı yeniden bir araya getirme gücünü anlatır.","k":[1]},{"m":"Üçüncü ayet, dirilmeye inanmayan insanın düşüncesini soru olarak dile getirir:","k":[],"ayet":"75:3","parca":"İnsan, kendisinin kemiklerini biraraya toplayamayacağımızı mı sanır?"},{"m":"Bazı kaynaklar bu ayetleri Adî b. Rebîa ile ilişkilendirir. Aktarıldığına göre Adî kıyameti sormuş, sonra da çürümüş kemiklerin toplanmasını akla sığdıramadığı için, görse bile inanmayacağını söylemiştir. TDV maddesinin yazarı, surenin amacının bu olayla sınırlı olmadığını belirtir.","k":[1]}]},{"baslik":"Neden parmak uçları?","paragraflar":[{"m":"Dördüncü ayet bu şüpheye karşılık verir ve kemiklerden bedenin en uçtaki, ince parçalarına geçer. Diyanet'in Kur'an Yolu tefsirine göre burada edebî bir anlatım vardır: parmaklar anılır, bedenin tamamı kastedilir.","k":[2]},{"m":"Ayetteki “tesviye” kelimesi üzerinde de durulur. Tefsire göre bu, parmak kemiklerinin toplanmasını anlattığı gibi, parmaklara bütün özelliklerinin eksiksiz geri verilmesi anlamına da gelebilir.","k":[2]}]},{"baslik":"Parmak izi yorumunu kimler benimsiyor?","paragraflar":[{"m":"Bu okuma bugünkü başvuru eserlerinde de yer bulur. Kur'an Yolu, avuç içi ve parmak ucu çizgilerini her insanın “kişilik şifresi” sayar ve parmakların özellikle anılmasını bu inceliğe bağlar. TDV maddesi de ayeti, Celal Kırca'nın çalışmasına dayanarak parmak iziyle ve suçluların belirlenmesiyle ilişkilendirir.","k":[1,2]},{"m":"Ancak ayetin kendisi çizgilerden ya da kimlik tespitinden söz etmez. Bağlantıyı kuran, “parmak uçları” sözünü bugünkü bilgiyle okuyan yorumcudur.","k":[]}]},{"baslik":"Eskiler parmak izini biliyor muydu?","paragraflar":[{"m":"Kullanımı çok eskidir. Çin'de, belki de milattan önce 300 dolaylarında, el ve parmak izleri kimlik göstergesi olarak kullanılıyordu. Çin'de milattan önce 221-206 arasındaki Qin döneminden bir belge, el izinin delil sayıldığını anlatır. Belgelerin gerçek olduğunu göstermek için parmak izi basılmış kil mühürler de kullanılıyordu.","k":[3]},{"m":"Yani ize kişiyi tanıtan bir işaret gözüyle bakmak, Kur'an'ın indiği dönemden önce dünyanın bir bölgesinde biliniyordu. Bu bilginin o günün Arabistan'ında bulunup bulunmadığı konusunda okuduğumuz kaynaklar bir şey söylemez.","k":[3]}]},{"baslik":"Bilim konuyu ne zaman ele aldı?","paragraflar":[{"m":"Nehemiah Grew 1684'te parmak ucu çizgilerini ayrıntılı biçimde tarif etti. J. C. A. Mayer 1788'de bu çizgilerin kişiye özgü olduğunu yazan ilk kişi oldu.","k":[3]},{"m":"Henry Faulds 1880'de izlerin suç yerinde kimlik bulmaya yarayabileceğini bir dergide anlattı. Francis Galton'ın 1892 tarihli kitabı, izlerin kişiye özgü ve kalıcı olduğu düşüncesini yerleştirdi. Aynı yıl Arjantin'de bir cinayet ilk kez parmak iziyle çözüldü.","k":[3]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: ayet dirilmeyi anlatır ve parmak uçlarını özellikle anar. Parmak izi de bugün kimlik tespitinde kullanılan ayırt edici bir özelliktir.","k":[1,3]},{"m":"Yorum olan: ayetin parmak izine işaret ettiği. Çağdaş tefsirlerde yeri olan bir okumadır; ama ayetin açık sözü değildir.","k":[1,2]},{"m":"Ayetin ana mesajı bu yoruma bağlı değildir. İnsanı en ince ayrıntısına kadar yeniden var etmek, parmak izi hiç anılmasa da anlaşılır.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Kıyâme Sûresi” (İlyas Üzüm), c. 25, s. 515-516","url":"https://islamansiklopedisi.org.tr/kiyame-suresi"},{"ad":"Diyanet, Kur'an Yolu Tefsiri, Kıyâmet 3-4","url":"https://kuran.diyanet.gov.tr/tefsir/K%C4%B1y%C3%A2met-suresi/5554/3-4-ayet-tefsiri"},{"ad":"ABD Ulusal Adalet Enstitüsü (NIJ), The Fingerprint Sourcebook, 1. bölüm: tarihçe (İngilizce)","url":"https://www.ojp.gov/pdffiles1/nij/225321.pdf"}]},"petrol":{"bolumler":[{"baslik":"Ayetler neyin içinde geçiyor?","paragraflar":[{"m":"A'lâ suresi Allah'ın adını yüceltme çağrısıyla başlar. Ardından O'nun işleri sayılır: yaratmak, düzene koymak, ölçü vermek, yol göstermek. Otlağın yeşermesi ve kararması bu sıranın son halkasıdır.","k":[]},{"m":"Süleyman Ateş, bu iki ayette dünya hayatının geçiciliğine dair bir mesaj da görür. Ama bunun ayetin temel anlamı olmadığını ekler.","k":[1]}]},{"baslik":"Müfessirler kararan otu nasıl anladı?","paragraflar":[{"m":"Ayette geçen “gusâ”, selin ya da rüzgârın sürüklediği kuru çerçöp demektir. “Ahvâ” ise siyaha çalan rengi anlatır.","k":[1]},{"m":"İbn Kesîr tefsirinde İbn Abbas'ın açıklaması çok kısadır: ot kurumuş ve değişmiştir.","k":[2]},{"m":"Taberî, bitkinin aşırı kuruyunca karardığını söyler. Râzî siyahlığa üç sebep sayar: soğuk hava, selin kiri ve rüzgârın tozu.","k":[1]},{"m":"Başka bir okuma da vardır. Ferrâ “ahvâ” kelimesini otlağın canlı hâline bağlar; yani koyu renk, kurumadan önceki otu anlatır. Taberî bunu kabul etmez, Zemahşerî ise iki okumayı da mümkün görür.","k":[1]}]},{"baslik":"Petrolden önce kömür denmişti","paragraflar":[{"m":"Ayeti yakıtla açıklama fikri yeni sayılmaz. 1889'da ölen İskenderânî, bu ayetlerin kömürün oluşumuna işaret ettiğini savunmuştu. Bu görüş sonradan bazı modern âlimlerin de ilgisini çekti.","k":[1,3]},{"m":"Serkan Ünal bu iddiayı ayrıntılı inceler. Ona göre ayetin açık anlamı, otlağın kuruyup siyahımsı çerçöpe dönmesidir. Kömür anlamı ise en fazla uzak ve zorlamalı bir işaret olarak savunulabilir. Makale petrolü ele almaz.","k":[1]}]},{"baslik":"Bitkiden kömür, algden petrol","paragraflar":[{"m":"Ağaç gövdesi, dal, yaprak ve kök gibi kara bitkisi kalıntıları gömülünce kömüre dönüşür. Sıra bellidir: turba, linyit, taş kömürü, antrasit. Süre, ısı ve basınç arttıkça kömür bir sonraki basamağa geçer.","k":[4]},{"m":"Petrolün ham maddesi ise daha çok suda yaşayan algler ve benzeri küçük canlılardır. Üzerlerinde çamur biriktikçe Yer'in ısısı onları yavaşça “pişirir”. Isı fazla olursa petrol de parçalanıp doğal gaza döner.","k":[4]},{"m":"Bu ayrım yorum için önemlidir. Ayette anılan otlak bir kara bitkisidir; bilim açısından petrolden çok kömüre yakındır.","k":[4]}]},{"baslik":"Petrol sel gibi mi akar?","paragraflar":[{"m":"Yer altında petrol nehri yoktur. Petrol oluştuğu kayadan basınçla çıkar ve çoğunlukla yukarıdaki gözenekli kayaya geçer. Geçirimsiz bir katmana rastlarsa altında hapsolur. Orada gaz üstte, petrol ortada, su altta durur.","k":[5]},{"m":"Önü kesilmeyen petrolün çoğu sonunda yüzeye sızar. Bu doğal sızıntılar sondajdan bağımsızdır; yani kara, yağlı bir sıvının yerden çıkması eski insanların da görebileceği bir olaydı.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: petrol ve kömür, çok eski canlıların gömülüp dönüşmesiyle oluştu. Klasik müfessirler ise ayette kuruyup kararan otu gördü.","k":[1,4]},{"m":"Yorum olan: ayetin petrole işaret ettiği. Ayette yer altı, yakıt ya da uzun bir süre geçmez. Otlaktan petrole giden bağ, bilimsel açıdan da zayıftır.","k":[1,4]},{"m":"Bu, sitedeki konular içinde ihtiyatla okunması gerekenlerden biridir. Ayetin gözle görülen anlamı kendi başına açıktır: yeşeren her şey bir gün solar.","k":[]}]}],"kaynaklar":[{"ad":"Serkan Ünal, “A'lâ Sûresi 4 ve 5. Âyetlerin Kömürün Teşekkülüne İşaret Ettiği Savının Hanefî Delâlet Teorisi Işığında İncelenmesi”, FSM İlmî Araştırmalar 22 (2023), s. 435-460","url":"https://dergipark.org.tr/en/download/article-file/3614905"},{"ad":"İbn Kesîr tefsiri, A'lâ 87:5 (quran.com, İngilizce)","url":"https://quran.com/tr/ala/5/tafsirs/en-tafisr-ibn-kathir"},{"ad":"Aynı makalenin DergiPark tanıtım sayfası ve özeti","url":"https://dergipark.org.tr/tr/pub/fsmia/article/1408531"},{"ad":"Penn State, EARTH 104: Kömür, petrol ve gaz nasıl oluşur (İngilizce)","url":"https://courses.ems.psu.edu/earth104/node/584"},{"ad":"Maricopa Colleges, Petrol ders kitabı bölümü (İngilizce)","url":"https://open.maricopa.edu/hazards/chapter/10-4-petroleum/"}]},"pulsar":{"bolumler":[{"baslik":"Sure bu yeminle neye hazırlanıyor?","paragraflar":[{"m":"Kur'an'da yıldızlar sıkça anılır. Yıldızlara yemin edilir, onlarla yol bulunduğu ve gökyüzünün onlarla süslendiği söylenir. Târık suresi de böyle bir yeminle açılır.","k":[2]},{"m":"Yeminin ardından söz insana döner. Surede her insanın yaptıklarını kaydeden bir meleğin bulunduğu, insanın yeniden diriltilip hesap vereceği anlatılır. Yani yıldız, surenin asıl konusuna açılan kapıdır.","k":[1]},{"m":"Bir rivayete göre sure, Hz. Peygamber amcası Ebû Tâlib ile otururken bir yıldızın kayması üzerine inmiştir. Bu rivayet İbn Abbas'tan aktarılır.","k":[1]}]},{"baslik":"Müfessirler “târık” deyince ne anladı?","paragraflar":[{"m":"İbn Kesîr tefsirinin muhtasarında kelime geceyle açıklanır. Katâde ve başkalarına göre yıldıza bu ad, gece göründüğü ve gündüz gizlendiği için verilmiştir. Aynı kökten bir kelime, eve gece ansızın gelmek için de kullanılır.","k":[3]},{"m":"Üçüncü ayetteki niteleme için İbn Abbas “aydınlatan” der. İkrime buna, yıldızın şeytanı yakması anlamını da ekler. Bu açıklamalarda düzenli bir vuruştan söz edilmez.","k":[3]},{"m":"TDV İslâm Ansiklopedisi ise “târık” kelimesini “parlak yıldız” diye karşılar.","k":[1]}]},{"baslik":"İlk pulsar nasıl bulundu?","paragraflar":[{"m":"Cambridge'deki radyo teleskobu kaynağı ilk kez 6 Ağustos 1967'de kaydetti. Sinyalin vuruşlardan oluştuğu ise 28 Kasım'da görüldü. Vuruşlar yaklaşık bir saniye ve üçte bir arayla geliyordu.","k":[4]},{"m":"Bu düzen o kadar şaşırtıcıydı ki kaynağa şakayla “küçük yeşil adamlar” dendi. Bulgu Şubat 1968'de duyuruldu. Thomas Gold daha sonra bunların hızla dönen nötron yıldızları olduğunu gösterdi.","k":[4,5]},{"m":"Nötron yıldızları fikri yeni değildi; 1933'te öngörülmüştü. Ama pulsarlar bulunana kadar hiçbiri gözlenmemişti.","k":[5]}]},{"baslik":"Vuruş gerçekte nedir?","paragraflar":[{"m":"Yakıtı biten büyük bir yıldızın çekirdeği çöker. Geriye Güneş kadar kütlesi olan, ama yalnız 20 kilometre kadar genişlikte bir cisim kalabilir. Buna nötron yıldızı denir.","k":[6]},{"m":"Bu cismin manyetik kutuplarından ışıma demetleri çıkar. Yıldız döndükçe demet, deniz feneri gibi çevreyi tarar. Demet Dünya'ya her değdiğinde bir vuruş kaydederiz.","k":[6]},{"m":"Demek ki yıldız bir yere çarpmaz ve bir tokmak gibi vurmaz. “Vuruş”, dönen demetin bizde bıraktığı izin adıdır.","k":[6]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Ayetler gece görünen, ışığıyla karanlığı delen bir yıldızı anar. Pulsarlar da 1967'den beri bilinen, düzenli vuruşlarla fark edilen gerçek yıldız kalıntılarıdır.","k":[3,4,6]},{"m":"Yorum olan: Ayetteki yıldızın pulsar olduğu. Bu okuma kelimenin kökündeki “vurma” anlamına dayanır. Burada aktarılan eski açıklamalar ise gece görünmeyi ve parlaklığı öne çıkarır. Ayet bir yıldız türü ya da vuruş düzeni bildirmediği için eşleştirme bir anlam benzerliği olarak kalır.","k":[3]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Târık Sûresi” (Bekir Topaloğlu), c. 40, s. 22-23","url":"https://islamansiklopedisi.org.tr/tarik-suresi"},{"ad":"TDV İslâm Ansiklopedisi, “Yıldız” (Yavuz Unat), c. 43, s. 534-538","url":"https://islamansiklopedisi.org.tr/yildiz"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Târık 86:1-10 (quran.com, İngilizce)","url":"https://quran.com/tr/tarik/3/tafsirs"},{"ad":"Cambridge Üniversitesi, pulsarların keşfi (İngilizce)","url":"https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars"},{"ad":"Amerikan Fizik Derneği (APS), fizik tarihinde bu ay: ilk pulsar, 2006 (İngilizce)","url":"https://www.aps.org/apsnews/2006/02/this-month-in-physics-history"},{"ad":"NASA, Imagine the Universe: nötron yıldızları ve pulsarlar (İngilizce)","url":"https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html"}]},"rum":{"bolumler":[{"baslik":"Mekke neden uzaktaki bir savaşı konuşuyordu?","paragraflar":[{"m":"Savaş Arabistan'ın dışındaydı ama Mekke'de taraflar vardı. Müslümanlar, kitap ehli olan Bizanslıların kazanmasını istiyordu. Müşrikler ise puta tapan İranlıların yanındaydı.","k":[1]},{"m":"İranlılar üstün gelince müşrikler bunu Müslümanlara karşı kullanmak istedi. Surenin ilk ayetleri bu ortamda indi.","k":[1]}]},{"baslik":"Bizans ne kadar kötü durumdaydı?","paragraflar":[{"m":"Kayıplar peş peşe geldi. İranlılar 612'de Antakya'yı, 613'te Şam'ı, 614'te Kudüs'ü aldı.","k":[2]},{"m":"Ardından Mısır'ın bir bölümü de elden çıktı. Mısır başkentin tahıl deposuydu. İmparator Herakleios bir ara başkenti Kartaca'ya taşımayı ciddi olarak düşündü; patrik ve halk onu kalmaya ikna etti.","k":[3]}]},{"baslik":"Durum nasıl tersine döndü?","paragraflar":[{"m":"Herakleios 622'de karşı saldırıya geçti ve ilk zaferlerini kazandı. Yine de tehlike bitmedi: 626'da Avarlar ile İranlılar Konstantinopolis'i kuşattı. Herakleios şehri savunmak için ordusunun üçte birini geri göndermişti. Şehir dayandı.","k":[2,3]},{"m":"Aralık 627'de büyük bir İran ordusu Ninova yakınında yenildi. 628'de İran şahı II. Hüsrev'i kendi oğlu tahttan indirdi. Herakleios 630'da, İranlıların Kudüs'ten götürdüğü ve Hristiyanların kutsal saydığı haçı şehre geri getirdi.","k":[2]}]},{"baslik":"Savaşın geçtiği yakın yer neresi?","paragraflar":[{"m":"Müfessirler bu yer için farklı adlar verir. Râzî, Arap diyarına en yakın yer der. Mukâtil ve Beydâvî, Ürdün ile Filistin tarafını gösterir. Taberî ve Nesefî ise Şam'ı anar.","k":[4]},{"m":"Hepsinin ortak yanı, Arabistan'ın kuzeyindeki komşu toprakları göstermeleridir. Bu, savaşın bilinen seyriyle uyuşur.","k":[2,4]}]},{"baslik":"Ayet başka türlü de okunmuş mu?","paragraflar":[{"m":"Evet, bunu bilmek gerekir. Yaygın okuyuşta Rumlar önce yenilir, sonra galip gelir. Fiillerin seslendirilişi değişince anlam ters döner: Rumlar önce galip gelir, sonra yenilir. Bu okumada Rumları yenecek olanlar Müslümanlardır.","k":[4]},{"m":"Karakaş ve Yaşar, bu ikinci okumanın sonradan ortaya çıkmış olabileceğini söyler. Gerekçeleri, Müslümanlarla kitap ehli arasındaki ilişkinin zamanla bozulmasıdır.","k":[4]},{"m":"İniş tarihi de tartışmalıdır. Aynı yazarlar 615-616 yıllarını verir. TDV maddesi ise Mekke döneminin sonlarını gösterir. Tarih geç alınırsa ayetin inişinden zafere kadar geçen süre kısalır.","k":[1,4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Bizans ağır yenilgiler aldı, sonra toparlandı ve savaşı üstün bitirdi.","k":[2,3]},{"m":"Yorum olan: hangi zaferin haber verilen zafer sayılacağı ve sürenin hangi yıldan başlatılacağı. İslam kaynakları zaferin Medine döneminde gerçekleştiğini aktarır.","k":[1]},{"m":"Yaygın okuyuşa göre ayet, yenilgiyi kabul edip dönüşü haber verir. Hesabın yılı yılına yapılamaması ise iniş tarihinin kesin bilinmemesindendir.","k":[1,4]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Rûm Sûresi” (M. Kâmil Yaşaroğlu), c. 35, s. 230-231","url":"https://islamansiklopedisi.org.tr/rum-suresi"},{"ad":"Livius.org, Herakleios (İngilizce)","url":"https://www.livius.org/articles/person/heraclius/"},{"ad":"World History Encyclopedia, Herakleios (İngilizce)","url":"https://www.worldhistory.org/Heraclius/"},{"ad":"Hilal Başak Karakaş ve Hüseyin Yaşar, “Rûm Suresi Bağlamında VII. Yüzyıl Doğu Roma-İran Savaşlarının İncelenmesi”, Ekev Akademi Dergisi 24/84 (2020), s. 291-300","url":"https://dergipark.org.tr/en/download/article-file/2575433"}]},"ruzgar":{"bolumler":[{"baslik":"“Aşılayıcı” ne demek?","paragraflar":[{"m":"Ayette “aşılayıcı” diye çevrilen kelime, aşılama ve dölleme anlamındaki “ilkāh” ile aynı kökten gelir. Bu kök asıl olarak bitkilerin polen taşınarak döllenmesini ve erkek hayvanın dişiyi döllemesini anlatır.","k":[1]},{"m":"Kelime bugün de kullanılır. “Sunî ilkāh”, bir teknik yardımıyla gebe bırakma demektir.","k":[1]}]},{"baslik":"Ayetin devamı neden önemli?","paragraflar":[{"m":"Ayet rüzgârların hemen ardından gökten inen suyu anar:","k":[],"ayet":"15:22","parca":"gökten bir su indirdik de onunla su ihtiyacınızı karşıladık"},{"m":"Yani aşılama sözü ile yağmur aynı ayette yan yana durur. Rûm 48'de de rüzgârların bulutu kaldırdığı, sonra yağmurun çıktığı söylenir. Kelimenin bulutlarla ilgili anlaşılmasına bu yakınlık kapı açar.","k":[]}]},{"baslik":"Bitkiler mi, bulutlar mı?","paragraflar":[{"m":"TDV İslâm Ansiklopedisi ayetin iki türlü yorumlandığını yazar. Birincisine göre rüzgâr bitkileri döllendirir. İkincisine göre artı ve eksi elektrik yüklü bulutları buluşturur ve yağmura dönüştürür. Madde hangisinin doğru olduğuna karar vermez.","k":[1]},{"m":"Bucaille de iki yolu açık bırakır. Ona göre söz ya polen taşımayı anlatır ya da yağmur taşımayan bir bulutun yağmur verir hâle gelmesine benzetmedir.","k":[2]},{"m":"Elektrik yükünden söz eden yorum ancak modern çağda kurulabilirdi. Yani ayetin bugünkü açıklamalarının bir kısmı, okurun kendi çağından getirdiği bilgiyi taşır.","k":[]}]},{"baslik":"O dönemde aşılama biliniyor muydu?","paragraflar":[{"m":"Evet, hurma için biliniyordu. Hurma ağaçları çiçek döneminde elle döllendirilirdi ve hadislerde bu iş için aynı kökten kelimeler kullanılır. Kök, dişi devenin gebe kalması için de geçer.","k":[1]},{"m":"Demek ki ayeti ilk duyanlar kelimeye yabancı değildi. Dikkat çekici olan, bu işin rüzgâra bağlanmasıdır.","k":[]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Ayet rüzgârları aşılama kökünden bir kelimeyle anar. Rüzgâr polen taşır, bulutları da bir yerden bir yere götürür.","k":[1,2,3]},{"m":"Yorum olan: Kelimenin polene mi, bulutlara mı, yoksa ikisine birden mi baktığı. Kaynaklar bu konuda tek bir cevapta birleşmez.","k":[1,2]},{"m":"Ayet, polenin yapısı ya da bulutun fiziği hakkında ayrıntı vermez. Söylediği, rüzgârın verimli kılan bir işi olduğudur. Bilimsel ayrıntıyı ona sonradan okurlar ekler.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “İlkāh” (Faruk Beşer), c. 22, s. 115-117","url":"https://islamansiklopedisi.org.tr/ilkah"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 116, 118"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 118"}]},"sayisal":{"bolumler":[{"baslik":"Kur'an'ın kelimelerini saymak yeni mi?","paragraflar":[{"m":"Hayır. Ayetleri, kelimeleri ve harfleri sayma işi sahabe döneminde başladı, sonraki kuşakta sürdü. Bu konuda kitaplar yazıldı; en önemlilerinden biri Ebû Amr ed-Dânî'nin (ö. 444) eseridir.","k":[1]},{"m":"Ğanim Kadduri el-Hamd'ın incelemesine göre bu ilk âlimler sayılardan bir mucize iddiası çıkarmadı.","k":[1]}]},{"baslik":"Sayımlar neden birbirinden farklı?","paragraflar":[{"m":"Ayet sayısı Kûfe sayımında 6236, Basra sayımında 6204, Şam sayımında 6226'dır. Kelime sayısı için de 77.437 ve 76.641 gibi farklı rakamlar aktarılır.","k":[1]},{"m":"Bu, metnin farklı olduğu anlamına gelmez. Fark, nerede durulacağından ve neyin ayrı birim sayılacağından doğar. İhlâs suresi bunun kolay bir örneğidir: bazı sayımlarda dört, bazılarında beş ayettir. Sayı, sayma kuralına bağlıdır.","k":[1]}]},{"baslik":"Kelime çiftleri fikri nereden geldi?","paragraflar":[{"m":"Abdürrezzâk Nevfel, 1975'te Kahire'de basılan üç ciltlik eserinde eş sayıda geçen kelimeleri topladı. En bilinen örneği dünya ve âhiret kelimeleridir; ikisi için de 115 sayısını verdi.","k":[1]},{"m":"El-Hamd, Nevfel'in rakamlarının çoğunu doğru bulur ve bu çalışmayı 19 iddiasından ayrı tutar. Zıt anlamlı kelimelerin eşit sayıda geçmesini de dikkate değer görür.","k":[1]}]},{"baslik":"19 iddiası neden eleştirildi?","paragraflar":[{"m":"Bu iddiayı 1970'lerden başlayarak Reşad Halife yaydı. Surelerin başındaki harflerin 19'un katları kadar geçtiğini ve 19'un Kur'an'ın ortak böleni olduğunu söyledi. Dayanaklarından biri Müddessir suresindeki on dokuz sayısıydı. Müfessirler bu sayıyı cehennemde görevli melekler diye açıklar.","k":[1]},{"m":"İtirazların merkezinde sayma yöntemi var. Besmele yazılışta 19, okunuşta 18 harf eder. Alak suresinin 19 ayet olması da her sayımda geçerli değildir: Mekke ve Medine sayımında 20, Şam sayımında 18 ayettir. El-Hamd, 19'u temel alan başka bir kitapta da bazı ayet sonlarının tutarsız biçimde sayıldığını gösterir.","k":[1]}]},{"baslik":"Bir sayı uyumu nasıl tartılır?","paragraflar":[{"m":"Üç soru işe yarar. Sayma kuralı sonuca bakılmadan önce mi kondu? Aynı kural bütün kelimelere uygulandı mı? Tutmayan örnekler de gösterildi mi?","k":[]},{"m":"Bu sorular önemlidir, çünkü tekil, çoğul ve ekli biçimler arasında seçim yapıldıkça olası sonuçların sayısı artar. Seçenek çoğaldıkça bir uyumun rastlantıyla çıkması da kolaylaşır.","k":[]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: kelimeler sayılabilir ve bir kural konduğunda sonucu herkes denetleyebilir. Farklı kurallar farklı sayılar verir.","k":[1]},{"m":"Yorum olan: bulunan uyumların bilerek yerleştirilmiş bir işaret olduğu. Müslüman araştırmacılar bu konuda aynı görüşte değildir. El-Hamd sayı uyumunun bir yönünü gerçek görür, 19 iddiasını ise kuruntu sayar. Ona göre bu iddianın çürütülmesi Kur'an'ın değerinden bir şey eksiltmez.","k":[1]}]}],"kaynaklar":[{"ad":"Ğanim Kadduri el-Hamd, “Kur'an-ı Kerim'in Sayı İ'cazı Tevehhüm mü Gerçek mi?”, çev. Halil Sağlamoğlu, KSÜ İlahiyat Fakültesi Dergisi 25 (2015), s. 147-174","url":"https://dergipark.org.tr/en/download/article-file/211634"}]},"sudan":{"bolumler":[{"baslik":"Su, ayetlerde nerede anılıyor?","paragraflar":[{"m":"Kur'an'da “su” anlamına gelen mâ kelimesi 63 ayette geçer. Yağmur, nehir, pınar ve deniz bu kelimeyle anlatılır. Bazı ayetlerde ise kelime, insanın yaratıldığı nutfeye (meniye) işaret eder.","k":[1]},{"m":"Konumuzdaki üç ayetin bağlamı aynı değildir. Enbiyâ 30, göklerle yerin ayrılmasını anlattıktan sonra canlıların sudan yaratıldığını söyler ve insanları düşünmeye çağırır. Furkân 54 insandan ve akrabalık bağlarından söz eder. Nûr 45 ise canlıların çeşitliliğini öne çıkarır:","k":[],"ayet":"24:45","parca":"İşte bunlardan kimi karnı üstünde sürünür, kimi iki ayağı üstünde yürür, kimi dört ayağı üstünde yürür..."}]},{"baslik":"Tefsirler “sudan” sözünü nasıl anlıyor?","paragraflar":[{"m":"Diyanet'in Kur'an Yolu tefsiri, Muhammed Esed'in üç yönlü açıklamasını aktarır. Su, canlı türlerinin ilk ortaya çıktığı ortamdır. Bilinen sıvılar içinde hayatın doğup gelişmesine uygun özellikler yalnız suda vardır. Hücrenin canlı maddesinin büyük bölümü de sudur.","k":[2]},{"m":"Aynı açıklama ayetten bir birlik düşüncesi de çıkarır. Evrenin başlangıçtaki birliği ve canlıların ortak temeli, tek bir yaratma planına ve tek bir yaratıcıya işaret eder. Bu, bilimsel bir ölçüm değil, inanç alanına ait bir sonuçtur.","k":[2]},{"m":"Başka bir okuma suyu nutfe olarak anlar. Karaçam'ın Elmalılı'dan aktardığına göre bu okumada bir güçlük vardır: “her canlı” sözü bitkileri de kapsıyorsa, suyu asıl anlamıyla almak gerekir.","k":[3]}]},{"baslik":"Bedenimizin ne kadarı su?","paragraflar":[{"m":"ABD Jeoloji Araştırmaları Kurumu'nun (USGS) verdiği rakamlara göre yetişkin bir insanın bedeninin en fazla yaklaşık yüzde 60'ı sudur. Yeni doğan bebekte bu oran yüzde 78 dolayındadır, bir yaşında yüzde 65'e iner.","k":[4]},{"m":"Oran organdan organa değişir. Beyin ve kalpte yaklaşık yüzde 73, akciğerlerde yüzde 83, kemiklerde ise yüzde 31'dir.","k":[4]},{"m":"Su bedende durup bekleyen bir dolgu değildir. Besinleri ve mineralleri çözer, kanla taşır, vücut ısısını düzenler ve atıkların dışarı çıkmasına yardım eder.","k":[4]}]},{"baslik":"Suyu hayatın kaynağı saymak eski bir düşünce mi?","paragraflar":[{"m":"Evet, bu düşüncenin Kur'an'dan önce de örnekleri vardır. Babil'in yaratılış metni Enuma Eliş'te düzenli evren, sulardan oluşan bir karmaşadan doğar. Tevrat'ın yaratılış anlatımı da sulu bir başlangıçla açılır. Hint ve Yunan düşüncesinde su, varlığın ilk maddesi sayılmıştır.","k":[5]},{"m":"Bu yüzden “suyun hayatla bağını o çağda kimse düşünmemişti” demek doğru olmaz. Öte yandan bu anlatılar birbirinin aynısı değildir. Onlar çoğunlukla evrenin sulardan doğuşunu konu eder; Enbiyâ 30'un bu bölümü ise doğrudan canlılardan söz eder.","k":[5]},{"m":"Bir ayrım daha gerekir. Suyun hayat için vazgeçilmez olduğunu görmek için alet gerekmez, susuz kalan bitkiyi izlemek yeter. Hücrenin içindeki suyu ölçmek ise çok daha sonraki bir bilginin işidir.","k":[]}]},{"baslik":"“Suda başladı” sözü ne kadar kesin?","paragraflar":[{"m":"Burada iki cümleyi ayırmak gerekir. “Canlıların yapısında bol su var” sözü ölçülebilen bir bilgidir. “Hayat ilk kez suda ortaya çıktı” sözü ise çok uzak bir geçmiş hakkındadır. Bucaille bile bunun hiçbir zaman doğrulanamayacağını, ama lehinde birçok gerekçe bulunduğunu yazar.","k":[4,6]},{"m":"Sudan yaratılmak, canlıda sudan başka bir şey bulunmadığı anlamına da gelmez. Kur'an Yolu tefsiri, insanın su içeren özel bir çamurdan yaratıldığını hatırlatarak ayetleri birlikte okur.","k":[2]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: su, insan bedeninin en büyük parçalarından biridir ve hücrelerin yapısında yer alır.","k":[4]},{"m":"Yorum olan: ayetin hücredeki su oranını ya da hayatın denizdeki başlangıcını anlattığı. Kelime bu okumalara açıktır; nutfe anlamı da tefsirlerde yer alır.","k":[1,2,3]},{"m":"Ayetin sözüyle bugünkü bilgi arasında bir uyum görülebilir. Bu uyumu kesin bir kanıt gibi değil, üzerinde düşünmeye değer bir buluşma olarak sunmak daha sağlamdır.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Su” (Hacı Mehmet Günay), c. 37, s. 432-443","url":"https://islamansiklopedisi.org.tr/su"},{"ad":"Diyanet, Kur'an Yolu tefsiri, Enbiyâ 21:30-33","url":"https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-33-ayet-tefsiri"},{"ad":"Karaçam, En Büyük Mucize, s. 464"},{"ad":"ABD Jeoloji Araştırmaları Kurumu (USGS), sendeki su: su ve insan bedeni (İngilizce)","url":"https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body"},{"ad":"TDV İslâm Ansiklopedisi, “Su”, diğer dinlerde (Salime Leyla Gürkan), c. 37","url":"https://islamansiklopedisi.org.tr/su"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 85"}]},"tavan":{"bolumler":[{"baslik":"Ayet nerede geçiyor?","paragraflar":[{"m":"Enbiyâ suresinin 30-33. ayetleri evrene bakmaya çağırır. Göklerle yerin ayrılması, su, dağlar, gök, gece ile gündüz, Güneş ile Ay art arda anılır. “Korunmuş tavan” sözü bu dizinin içindedir.","k":[1]},{"m":"Ayetin ikinci yarısı bir sitemdir. İnsanların bu işaretlere bakıp geçtiği söylenir:","k":[],"ayet":"21:32","parca":"Onlar ise, gökyüzünün ayetlerinden yüz çevirirler."}]},{"baslik":"Tavan neyden korunuyor?","paragraflar":[{"m":"Diyanet'in yayımladığı Kur'an Yolu tefsiri benzetmeyi iki alanda düşünür: atmosfer ve daha ötedeki uzay. Uzay için söylediği, gök cisimlerinin merkezkaç kuvvet ve kütle çekimiyle dengede tutulduğu, böylece dağılmaktan korunduğudur.","k":[1]},{"m":"Tefsir bu noktada Fâtır suresine gönderir. Orada göklerin ve yerin düzenini Allah'ın ayakta tuttuğu anlatılır:","k":[1],"ayet":"35:41","parca":"Şüphesiz Allah gökleri ve yeri, nizamları bozulmasın diye tutuyor."},{"m":"Bu okumada korunan, göğün kendisidir. Atmosferin insanı koruması ise ayrı bir okumadır.","k":[]}]},{"baslik":"Gökten ne kadar taş yağıyor?","paragraflar":[{"m":"NASA'ya göre Dünya'ya her gün yaklaşık 44 ton göktaşı malzemesi düşer. Bir futbol sahasından küçük kayaların çoğu atmosferde parçalanır. İlk kütlenin genellikle yüzde 5'inden azı yere ulaşır.","k":[2]},{"m":"Koruma sınırsız değildir. 2013'te Rusya'nın Çelyabinsk kenti üzerinde bir gök cismi yaklaşık 22 kilometre yüksekte patladı; çoğu cam kırıklarından olmak üzere 1.600'den fazla kişi yaralandı. Yaklaşık 65 milyon yıl önceki dev çarpmanın da dinozorların yok oluşunda payı olduğu düşünülüyor.","k":[2]}]},{"baslik":"Görünmeyen kalkan: manyetik alan","paragraflar":[{"m":"Dünya'yı saran manyetik bölge, Güneş'ten sürekli esen parçacık akımına ve Güneş fırtınalarına karşı gezegeni korur. Yüksek enerjili parçacıkların bir kısmını da yakalar.","k":[3]},{"m":"Yakalanan parçacıklar, Dünya'nın çevresinde halka biçimli iki kuşak oluşturur. Bunları 1958'de James Van Allen buldu. Kuşakların kendisi tehlikelidir: astronotlar buradan hızla geçmek zorundadır, uyduların elektroniği de özel koruma ister.","k":[3]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: atmosfer küçük gök cisimlerinin çoğunu parçalar, manyetik alan da zararlı parçacıklara karşı kalkan olur. İkisi de büyük bir çarpmaya karşı tam güvence vermez.","k":[2,3]},{"m":"Yorum olan: ayetin bu iki kalkanı anlattığı. Ayet göğün korunduğunu söyler, neyden ve nasıl korunduğunu açıklamaz. Atmosferi de uzaydaki dengeyi de düşünen tefsirler vardır.","k":[1]}]}],"kaynaklar":[{"ad":"Kur'an Yolu tefsiri, Enbiyâ 30-33 (Diyanet İşleri Başkanlığı)","url":"https://kuran.diyanet.gov.tr/tefsir/Enbiy%C3%A2-suresi/2513/30-ayet-tefsiri"},{"ad":"NASA, göktaşları hakkında bilgiler (İngilizce)","url":"https://science.nasa.gov/solar-system/meteors-meteorites/facts/"},{"ad":"NASA, Van Allen kuşakları (İngilizce)","url":"https://science.nasa.gov/biological-physical/stories/van-allen-belts/"}]},"tebbet":{"bolumler":[{"baslik":"Sure hangi olay üzerine indi?","paragraflar":[{"m":"Sure Mekke'de, İslam'ın ilk yıllarında indi. TDV maddesine göre Hz. Peygamber'e en yakın akrabasını uyarması emredilmişti. O da Safâ tepesine çıkıp Kureyş'i çağırdı. Amcası Ebu Leheb onu herkesin önünde azarladı. Sure bunun ardından indi.","k":[1]},{"m":"Ebu Leheb maddesi ise daha geniş bir arka plan verir: ailenin uzun süren eziyetleri. İki anlatım birbirini dışlamaz.","k":[1,2]}]},{"baslik":"Bir amca nasıl düşman oldu?","paragraflar":[{"m":"Asıl adı Abdüluzzâ, künyesi Ebu Utbe idi. Ebu Leheb “alev babası” demektir. Bu adı ona babası vermişti; yüzünün parlaklığı ya da öfkelenince yanaklarının kızarması sebep gösterilir.","k":[2]},{"m":"Peygamberlikten önce araları iyiydi. İki oğlu, Hz. Peygamber'in iki kızıyla evlendirilmişti. Sonra her şey değişti. Ebu Leheb onu yalancılıkla suçladı, peşinden gidip sözlerini yalanladı, evini taşlattı. Surenin inmesinden sonra oğullarına eşlerini boşattı.","k":[2]},{"m":"Hâşimoğulları boykot edilince kendi ailesini bırakıp karşı tarafa geçti. Kabile bağının çok güçlü olduğu bir toplumda bu dikkat çekici bir tutumdu.","k":[2]}]},{"baslik":"Karısı surede neden anılıyor?","paragraflar":[{"m":"Karısı Ümmü Cemîl de bu düşmanlığa katılıyordu. Hz. Peygamber'in geçeceği yola dikenler serdiği aktarılır. Surenin son iki ayeti onun hakkındadır:","k":[1],"ayet":"111:4","parca":"Odun taşıyıcı olarak karısı da (ateşe girecek)."}]},{"baslik":"Haber nasıl sonuçlandı?","paragraflar":[{"m":"Ebu Leheb Bedir savaşına katılmadı, yerine başka birini gönderdi. Yenilgi haberinden birkaç gün sonra Mekke'de bulaşıcı bir hastalıktan öldü. Oğulları hastalık korkusuyla cenazesine yaklaşmadı; onu ücretle tutulan kişiler gömdü.","k":[2]},{"m":"Surenin inişi ile bu ölüm arasında yaklaşık on yıl vardır. Bu süre içinde iman etmedi. Aile ise bütünüyle onun yolunda kalmadı: kızı Dürre Medine'ye hicret etti.","k":[1,2]}]},{"baslik":"Müfessirler bunu nasıl değerlendirdi?","paragraflar":[{"m":"Bu okuma yeni değildir. Mâtürîdî, sureyi peygamberliğin ilk delilleri arasında sayar. Birinci gerekçesi, Ebu Leheb'in sonunun önceden bildirilmesi ve onun inkâr üzere ölmesidir.","k":[1]},{"m":"Diğer gerekçeleri ortamla ilgilidir. Müslümanlar çok azken Hâşimoğulları'nın ileri gelenine böyle sert bir söz söylenmiştir. Üstelik bu sert söz, nezaketiyle bilinen bir peygamberin dilinden duyulmuştur.","k":[1]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Tarih kaynaklarının aktardığı: sure Ebu Leheb hayattayken indi, o da iman etmeden öldü.","k":[1,2]},{"m":"Yorum olan: bunun bir gelecek haberi sayılması. İlk üç ayetin üslubu bedduadır; iman etmeyeceği sonucu, ateşe gireceği sözünden çıkarılır.","k":[1]},{"m":"Karşı görüş, inatçı bir düşmanın tavrını sürdürmesinin zaten beklenebileceğini söyler. Öbür yandan insanlar değişebiliyordu: Ebu Leheb'in iki oğlu, Mekke'nin fethinden sonra Müslüman oldu.","k":[2]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Tebbet Sûresi” (Abdulhamit Birışık), c. 40, s. 212","url":"https://islamansiklopedisi.org.tr/tebbet-suresi"},{"ad":"TDV İslâm Ansiklopedisi, “Ebû Leheb” (Mehmet Ali Kapar), c. 10, s. 178-179","url":"https://islamansiklopedisi.org.tr/ebu-leheb"}]},"uclar":{"bolumler":[{"baslik":"Söz kime söyleniyor?","paragraflar":[{"m":"Ra'd 41 bir soruyla başlar: görmediler mi? Muhammet Yılmaz'ın bu ayet üzerine makalesine göre soru, inkâr edenleri uyarır ve bir şeyin gerçekleşeceğine dikkat çeker. Enbiyâ 44'ün sonunda da benzer bir soru vardır:","k":[1],"ayet":"21:44","parca":"Şu halde, üstün gelen onlar mı?"},{"m":"Bu bağlam, eksilmenin bir güç kaybı olarak anlaşılmasına kapı açar.","k":[1]}]},{"baslik":"Eski müfessirler ne dedi?","paragraflar":[{"m":"Yaygın açıklamalardan biri fetihtir. Buna göre eksilen, Mekke müşriklerinin toprağı ve gücüdür; İslam yayıldıkça onların alanı daralır.","k":[1]},{"m":"İkinci açıklama yıkılıştır: mamur yerlerin harap olması, güçlü toplumların çökmesi. Râzî bu anlamın ayetin öncesiyle uyumlu olduğunu söyler.","k":[1]},{"m":"Başka açıklamalar da vardır. Kimi rivayetler ayeti âlimlerin ve toplumun seçkinlerinin ölümüyle, kimileri nüfusun ve ürün bereketinin azalmasıyla açıklar. İbn Abbas, Mücâhid ve Dahhâk gibi isimler birden çok görüşle birlikte anılır.","k":[1]},{"m":"Bir ayrıntı da indiği dönemdir. Ra'd suresinin Mekke'de mi Medine'de mi indiği tartışmalıdır. Makale Mekke görüşünün ağır bastığını yazar.","k":[1]}]},{"baslik":"Yeni okumalar nasıl ortaya çıktı?","paragraflar":[{"m":"Son dönemde bazı yazarlar ayeti yeryüzünün kendisiyle açıkladı. Makale bu okumaları sıralar: kutuplardaki basıklık, yer kabuğunun daralması, levha hareketleri, erozyon, eriyen buzullar ve çölleşme.","k":[1]},{"m":"Yılmaz bunları eski yorumların tamamlayıcısı sayar, ama ayetin öncelikle mecazî anlamda okunmasını ister. Henüz ispatlanmamış bilimsel görüşlere Kur'an'ın şahit gösterilmemesi gerektiğini de söyler.","k":[1]}]},{"baslik":"Dünya neden basık?","paragraflar":[{"m":"17. yüzyılın sonunda İngiliz bilginler, Newton'un kütle çekimi ve Dünya'nın dönüşünden yola çıkarak basık bir Dünya öngördü. Fransızlar ise uzun, yumurta gibi bir Dünya düşünüyordu. Ekvatora ve kuzeye gönderilen ölçüm ekipleri basık şekli doğruladı.","k":[2]},{"m":"Yani basıklık dönüşle ilgilidir. Uçlardan parça parça kopan bir şeyin sonucu değildir.","k":[2]}]},{"baslik":"Dünya gerçekten madde kaybediyor mu?","paragraflar":[{"m":"Evet, ama çok az. Bir hesaba göre atmosferden yılda yaklaşık 90.000 ton hidrojen ve helyum kaçar. ESA, üst atmosferden kaçan madde için günde yaklaşık 90 ton değerini verir; bu yılda 33.000 ton kadardır. Tahminler birbirinden farklıdır.","k":[3,4]},{"m":"Dünya bir yandan da madde kazanır. Göktaşı kaynaklı malzemenin yılda yaklaşık 50.000 ton olduğu tahmin edilir. Yılda 90.000 tonluk kayıp hesabı doğruysa kayıp kazançtan fazladır. Yine de bu hızla bir milyar yılda Dünya, kütlesinin yalnız milyarda sekizini yitirir.","k":[3]},{"m":"Kaçan şey de karaların kenarı değildir, atmosferin üst katmanlarındaki gazdır.","k":[3,4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Dünya kutuplardan basıktır ve uzaya az miktarda gaz kaçırır. Ayetin fetih, yıkılış ve âlimlerin ölümü gibi eski açıklamaları vardır.","k":[1,2,4]},{"m":"Yorum olan: Ayetin basıklığa, gaz kaybına ya da kıyıların sular altında kalmasına işaret ettiği. Bu okumalar yenidir ve birbirinden farklı olayları anlatır. Ayetin bağlamına en yakın duran anlam, inkâr edenlerin güç kaybıdır.","k":[1]}]}],"kaynaklar":[{"ad":"Muhammet Yılmaz, “‘Yeryüzünün Etrafından Eksiltilmesi’: Ra‘d Sûresi 41. Âyet Üzerine Bir İnceleme”, Sakarya Üniversitesi İlahiyat Fakültesi Dergisi 15/28 (2013)","url":"https://dergipark.org.tr/tr/download/article-file/192170"},{"ad":"NOAA, jeodezinin tarihi (İngilizce)","url":"https://oceanservice.noaa.gov/education/tutorial_geodesy/geo02_hist.html"},{"ad":"Astronomy dergisi, Dünya kütle kazanıyor mu, kaybediyor mu?, Şubat 2017 (İngilizce)","url":"https://www.astronomy.com/science/is-the-earth-gaining-or-losing-mass/"},{"ad":"ESA, Dünya'dan kaçan atmosfer nereye gidiyor? (İngilizce)","url":"https://sci.esa.int/web/cluster/-/58029-where-does-earth-s-leaking-atmosphere-go"}]},"uyku":{"bolumler":[{"baslik":"Mağaradakiler kimdi?","paragraflar":[{"m":"Kıssa, putperest bir toplumda Allah'a inanan birkaç genci anlatır. Gençler taşlanma ya da zorla dinlerinden döndürülme tehlikesi karşısında bir mağaraya sığınır. Köpekleriyle birlikte derin bir uykuya dalar ve yıllar sonra uyanırlar.","k":[1]},{"m":"Hıristiyan kaynaklarında benzer bir anlatı vardır: Efes'in yedi uyurları. Orada gençler İmparator Decius'un baskısından kaçar. Uyanınca içlerinden biri şehre iner; elindeki eski para şaşkınlığa yol açar. TDV maddesine göre iki anlatının ana hatları uyuşur. Kur'an imparatorun adını vermez.","k":[1]}]},{"baslik":"Ne kadar uyudular, mağara nerede?","paragraflar":[{"m":"Surede üç yüz yıl ve buna eklenen dokuz yıl geçer. Dokuz yıllık fark, güneş ve ay takvimleri arasındaki farkla açıklanabilir. Bazı müfessirler ise bu sayının, konuyu tartışan insanların sözü olduğunu düşünür; gerçek süreyi Allah bilir. Hıristiyan rivayetlerinde de 158 yıldan 353 yıla kadar değişen süreler vardır.","k":[1]},{"m":"Mağara için Efes, Tarsus ve Amman yakını gibi yerler öne sürülür. Kur'an yeri bildirmez. Râzî de yerin kesin olarak bilinemeyeceğini söyler.","k":[1]}]},{"baslik":"Uyuyan insan sesleri duyar mı?","paragraflar":[{"m":"Ayetteki “kulağa vurmak” sözü, duymanın engellenmesi diye açıklanır.","k":[2]},{"m":"Bugünkü araştırmalar uykuda duyuların tümüyle kapanmadığını gösteriyor. Beynin ortasındaki talamus, uykuda beyin kabuğuna giden bilgiyi azaltan bir kapı gibi düşünülür. Yine de uyaranlar en azından ilk duyu bölgelerine ulaşır.","k":[3]},{"m":"Ses yeterince güçlüyse uykuyu böler ve insanı uyandırır. Kokular bunu insanda daha az yapar. Derin ve uzun bir uyku anlatılırken kulağın anılması bu yüzden yerinde bir ayrıntıdır; ama gürültünün insanı uyandırdığını herkes gündelik hayattan da bilir.","k":[3]}]},{"baslik":"Yatak yarası ne zamandır biliniyor?","paragraflar":[{"m":"Ayet, uyuyan gençler için şu ayrıntıyı verir:","k":[],"ayet":"18:18","parca":"Onları sağa sola çevirirdik."},{"m":"Uzun süre hareketsiz yatmanın yara açtığı çok eskiden beri görülüyordu. Beş bin yıldan eski bazı Mısır mumyalarında basınç yarası bulundu. Hipokrat, felçli hastalardaki yaraları tarif etti.","k":[4]},{"m":"Yaranın basınçla ilişkisi ise çok daha sonra sınandı. Brown-Séquard on dokuzuncu yüzyılda kobaylarla yaptığı çalışmada, basınç önlenince yaranın oluşmadığını gösterdi.","k":[4]},{"m":"Hemşire Doreen Norton'ın 1950'lerdeki araştırması, hastayı çevirerek basıncı azaltmanın en iyi korunma ve tedavi yolu olduğunu ortaya koydu. Bunun ardından hastaları en az iki saatte bir çevirmek hemşirelikte yerleşti.","k":[5]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: uzun süre aynı yanda yatmak yara açabilir ve basıncı azaltmak bunu önlemeye yardım eder. Uyuyan beyin de sesi bir ölçüde işlemeyi sürdürür.","k":[3,4,5]},{"m":"Yorum olan: ayetlerin bu tıbbi bilgileri öğretmek için indiği. Yaranın kendisi eskiden beri biliniyordu; ayet de çevirmenin sebebini söylemez.","k":[4]},{"m":"Yüzyıllar süren bu uyku, kıssada olağanüstü bir olaydır ve tıpla açıklanması beklenmez. Çevrilme ayrıntısı bugünkü bakım bilgisiyle uyumlu, dikkat çekici bir ayrıntı olarak okunabilir.","k":[]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Ashâb-ı Kehf” (İsmet Ersöz), c. 3, s. 465-467","url":"https://islamansiklopedisi.org.tr/ashab-i-kehf"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 44"},{"ad":"Gaeta ve Wilson (2022), uyku ve koku duyusu derlemesi (İngilizce)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9813672"},{"ad":"Basınç yaraları üzerine derleme, tarihçe bölümü, PMC3495374 (İngilizce)","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3495374"},{"ad":"İngiliz Geriatri Derneği (BGS), Doreen Norton (İngilizce)","url":"https://bgs.org.uk/node/3343"}]},"yeralti":{"bolumler":[{"baslik":"Ayet suyu niçin anlatıyor?","paragraflar":[{"m":"Zümer 21 kısa bir yolculuk çizer. Su gökten iner, yerdeki kaynaklara girer, ekinleri yeşertir. Sonra ekin sararır ve ufalanır. Ayetin son sözü bir derstir:","k":[],"ayet":"39:21","parca":"Şüphesiz bunlarda akıl sahipleri için bir öğüt vardır."},{"m":"İbn Kesîr tefsiri bu dersi dünya hayatına bağlar. Hayat da ekin gibi yeşerir, güzelleşir, yaşlanır ve biter. Yani ayetin ana konusu su bilimi değil, geçiciliktir; su bu anlatımın ilk basamağıdır.","k":[1]}]},{"baslik":"Müfessirler kaynak suyunu nasıl açıkladı?","paragraflar":[{"m":"Aynı tefsirde Saîd b. Cübeyr ve Şa'bî'nin görüşü aktarılır: yeryüzündeki bütün suyun aslı göktendir. Saîd b. Cübeyr bunu karla açıklar. Kar dağlarda birikir, dibe yerleşir, kaynaklar da dağların eteğinden çıkar.","k":[1]},{"m":"Bu bilgi önemlidir. Yağış ile kaynak arasındaki bağ, modern bilimden sonra ayete eklenmiş bir okuma değildir; klasik tefsirde de vardır.","k":[1]}]},{"baslik":"Bugün ne biliyoruz?","paragraflar":[{"m":"Yağmurun ve eriyen karın bir kısmı toprağa sızar. Bunun bir bölümü yüzeye yakın kalır, bir bölümü derindeki su taşıyan katmanları besler. Kumlu toprak suyu killi topraktan hızlı emer. Dik yamaçta ve betonda ise suyun çoğu akıp gider.","k":[2]},{"m":"Yeraltındaki su düzeyi bir yamaçta ya da vadi tabanında yüzeye ulaşırsa orada kaynak çıkar. Kaynağın gücü, kayadaki açıklıkların büyüklüğüne, yeraltındaki basınca, besleyen alanın genişliğine ve yağışa bağlıdır.","k":[3]},{"m":"Yolculuğun süresi çok değişir. Yağışlı bir kıyı ovasında sığ su hemen yenilenebilir. ABD'nin Teksas ve New Mexico eyaletlerinin altındaki büyük su katmanının bugünkü hızla dolması ise yüzyıllar sürer.","k":[2]}]},{"baslik":"Bu bağ ne zaman ölçüldü?","paragraflar":[{"m":"Eski dünyada tek bir görüş yoktu. Aristo'dan önceki bazı Yunan düşünürleri su döngüsünü büyük ölçüde doğru anlatmıştı. Aristo onlara karşı çıktı. Büyük nehirlerin suyunun yağışla açıklanamayacak kadar çok olduğunu düşünüyordu.","k":[4]},{"m":"Bu itiraza sayıyla cevap 17. yüzyılda geldi. Pierre Perrault 1674'te yayımlanan kitabında, yağışın yaklaşık altıda birinin nehirleri beslemeye yettiğini gösterdi. Edme Mariotte bu yöntemi 1686'da geliştirdi.","k":[4]},{"m":"İlginç bir ayrıntı: Perrault bu hesabı yaptığı hâlde kaynakların kökeni konusunda Aristo'nun yeraltı buharlaşması fikrini bırakmadı. Doğru ölçüm, eski açıklamayı bir anda silmedi.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: kaynakları besleyen su, yağmur ve kar olarak yere inip toprağa sızan sudur. Ayet de gökten inen su ile yerdeki kaynakları art arda anar.","k":[2,3]},{"m":"Yorum olan: bunun, o çağda bilinemeyecek bir bilgi olduğu. Doğruya yakın görüşler daha önce de vardı. Ayet sızmanın nasıl olduğunu, ne kadar sürdüğünü ya da miktarını anlatmaz.","k":[4]},{"m":"Ayetin suyu kaynaklara bağlaması bugünkü bilgiyle uyumludur. Bundan ötesi okuyanın değerlendirmesidir.","k":[]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsiri, Zümer 39:21 (quran.com, İngilizce)","url":"https://quran.com/39/21/tafsirs"},{"ad":"ABD Jeoloji Araştırmaları Kurumu (USGS), suyun toprağa sızması (İngilizce)","url":"https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"},{"ad":"ABD Jeoloji Araştırmaları Kurumu (USGS), kaynaklar ve su döngüsü (İngilizce)","url":"https://www.usgs.gov/water-science-school/science/springs-and-water-cycle"},{"ad":"Barontini ve Settura, Hydrology and Earth System Sciences 24 (2020) (İngilizce)","url":"https://hess.copernicus.org/articles/24/1907/2020/"}]},"yorunge":{"bolumler":[{"baslik":"“Felek” ne demektir?","paragraflar":[{"m":"Kelimenin kökeni çok eskidir. TDV İslâm Ansiklopedisi onu Akkadcada iğ ağırşağı, yani ip eğirirken dönen yuvarlak parça anlamındaki bir kelimeye bağlar. Kelime zamanla yıldızların döndüğü yer için kullanılmıştır.","k":[1]},{"m":"Bu iki ayette felek, gök cisimlerinin üzerinde hareket ettiği yolu anlatır. Aynı kökten gelen “fülk” ise gemi demektir. Bu da ayetteki yüzme benzetmesini akla getirir.","k":[1]}]},{"baslik":"Eski müfessirler bunu nasıl anladı?","paragraflar":[{"m":"İbn Kesîr, yüzmeyi göklerdeki yörüngelerde dönmek diye açıklar. İbn Abbas ve ilk nesillerden başkalarının yörüngeyi dönen bir çıkrığa benzettiğini aktarır.","k":[2]},{"m":"Feleğin ne olduğu ise tartışılmıştır. Dahhâk'a göre felek bir cisim değildir, gezegenlerin döndüğü yerdir. Çoğunluk ise onu gezegenleri taşıyan, saydam ve dönen bir cisim saymıştır. Fahreddin er-Râzî, Arapçada dönen her şeye felek dendiğini belirtir.","k":[1]}]},{"baslik":"Güneş nereye akıyor?","paragraflar":[{"m":"Yâsîn 38'deki “belirlenen yer” için İbn Kesîr iki açıklama verir. Birincisi bir yerdir: Arş'ın altı. İkincisi bir zamandır: Güneş'in kıyamette dolacak olan süresi.","k":[2]},{"m":"İbn Mes'ûd ve İbn Abbas'tan farklı bir okuyuş da aktarılır. O okuyuşa göre Güneş'in duracağı bir yer yoktur; kıyamete kadar durmadan hareket eder.","k":[2]},{"m":"Süre anlamı, Zümer suresindeki şu ifadeyle de yan yana okunabilir:","k":[],"ayet":"39:5","parca":"Her biri belli bir süreye kadar akıp gider."}]},{"baslik":"O çağda gökyüzü nasıl düşünülüyordu?","paragraflar":[{"m":"Batlamyus'a dayanan eski astronomide Dünya ortada hareketsiz dururdu. Çevresinde iç içe dokuz küre vardı. Ay, Merkür, Venüs, Güneş, Mars, Jüpiter ve Satürn'ün her birinin kendi küresi bulunurdu.","k":[1]},{"m":"Yani Güneş'in ve Ay'ın döndüğü fikri biliniyordu. Gökte her gün görülen hareket de bunu düşündürür. Ayetin farkı ayrıntılı bir model kurmamasıdır: küre sayısı vermez, neyin çevresinde dönüldüğünü söylemez.","k":[1]}]},{"baslik":"Bugün ne biliyoruz?","paragraflar":[{"m":"Güneş, gezegenleriyle birlikte Samanyolu'nun merkezi çevresinde dolanır. Ortalama hızı saatte 720.000 kilometredir. Bir tur yaklaşık 230 milyon yıl sürer.","k":[3]},{"m":"Güneş aynı zamanda kendi ekseni etrafında döner. Katı olmadığı için her yeri aynı hızla dönmez: ekvatorunda bir dönüş yaklaşık 25, kutuplarında 36 Dünya günüdür.","k":[3]},{"m":"Türkçe kaynaklardan birinin Vega yönündeki hareket için yazdığı saatte 720.000 kilometre, NASA'nın galaksi çevresindeki dolanım için verdiği hızla aynıdır.","k":[3,4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Ayetler Güneş'in ve Ay'ın hareket ettiğini, her birinin kendi yolunda yüzdüğünü söyler. Bugünkü astronomiye göre de ikisi gerçekten hareket hâlindedir.","k":[2,3]},{"m":"Yorum olan: Bu hareketin Güneş'in galaksi çevresindeki yolculuğu olduğu. Ayet galaksiden, hızdan ya da merkezden söz etmez. Eski müfessirler de aynı sözleri kendi çağlarının gök bilgisiyle anlamıştır.","k":[1,2]}]}],"kaynaklar":[{"ad":"TDV İslâm Ansiklopedisi, “Felek” (İlhan Kutluer), c. 12, s. 303-306","url":"https://islamansiklopedisi.org.tr/felek"},{"ad":"İbn Kesîr tefsirinin muhtasarı, Yâsîn 36:38-40 (quran.com, İngilizce)","url":"https://quran.com/tr/yasin/38/tafsirs/en-tafisr-ibn-kathir"},{"ad":"NASA, Güneş hakkında bilgiler (İngilizce)","url":"https://science.nasa.gov/sun/facts"},{"ad":"Kur'an'ın Bilimsel Mucizeleri, s. 17"}]},"yukselme":{"bolumler":[{"baslik":"Ayette iki kalp yan yana","paragraflar":[{"m":"Ayet bir karşıtlık kurar. Bir yanda açılan, ferahlayan bir gönül vardır, öbür yanda iyice daralan bir gönül. Göğe çıkma sözü ikincisini anlatmak için gelir:","k":[],"ayet":"6:125","parca":"kimi de saptırmak isterse göğe çıkıyormuş gibi kalbini iyice daraltır."},{"m":"İbn Kesîr açılmayı, İslam'ın kişiye kolay gelmesi ve ona yönelme isteğinin güçlenmesi diye açıklar. İbn Abbas'tan da kalbin tevhide ve imana açılması anlamı aktarılır.","k":[1]},{"m":"Daralma ise kişinin doğru yolu kabul edecek hâlde olmamasıdır. Faydalı iman böyle bir kalbe yol bulamaz.","k":[1]}]},{"baslik":"Müfessirler “göğe çıkma”yı nasıl anladı?","paragraflar":[{"m":"İkrime'nin İbn Abbas'tan aktardığı açıklama imkânsızlığa dayanır. İnsan nasıl göğe çıkamazsa, Allah izin vermedikçe iman da o kalbe giremez.","k":[1]},{"m":"Saîd b. Cübeyr, İslam'ın o kalpte her yolu kapalı bulduğunu söyler. Taberî de sözü, imana kapanmış kalp için verilmiş bir örnek sayar.","k":[1]},{"m":"Bu açıklamalarda hava, basınç ya da nefes geçmez. Benzetmenin gücü, yapılamayacak bir işin zorluğundan gelir.","k":[1]}]},{"baslik":"Yükseldikçe hava neden azalır?","paragraflar":[{"m":"Yere yakın hava, üstündeki havanın ağırlığıyla sıkışır. Yukarı çıktıkça bu ağırlık azalır ve hava seyrelir. Bütün havanın yaklaşık yüzde 99'u ilk 30 kilometrededir.","k":[2]},{"m":"ABD Ulusal Okyanus ve Atmosfer Dairesi'ne (NOAA) göre 3.000-4.500 metre arasında hava, çoğu insanın yeterli oksijen almakta zorlanacağı kadar incelir.","k":[2]}]},{"baslik":"Bu, o dönemde bilinebilir miydi?","paragraflar":[{"m":"Zorlanmanın başladığı yükseklik, yüksek dağların boyudur. Bunu yaşamak için uçağa binmek gerekmez. Bucaille da Arap Yarımadası'nda iki milden (yaklaşık 3.200 metreden) yüksek zirveler bulunduğunu hatırlatır.","k":[2,3]},{"m":"Nefesin daraldığını hissetmek ile sebebini bilmek ise ayrı şeylerdir. Hiç Tükenmeyen Mucize'nin verdiği bilgiye göre hava basıncını ilk kez Torricelli 1643'te ölçtü.","k":[4]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: yükseldikçe hava seyrelir ve nefes almak zorlaşır. Ayetin konusu da imana açılan ve kapanan kalptir.","k":[1,2]},{"m":"Yorum olan: benzetmenin bu nefes darlığına dayandığı. Daralma ile yükselmenin yan yana gelmesi bu okumayı anlaşılır kılar. Yine de İbn Kesîr'in aktardığı eski açıklamalar başka bir noktaya, insanın göğe çıkamamasına bakar.","k":[1,4]},{"m":"İki okuma da ayetin verdiği derse zarar vermez. Biri çekilen sıkıntıyı, öteki aşılamayan engeli öne çıkarır.","k":[]}]}],"kaynaklar":[{"ad":"İbn Kesîr tefsirinin muhtasarı, En'âm 6:125 (quran.com, İngilizce)","url":"https://quran.com/tr/enam/125/tafsirs"},{"ad":"NOAA NESDIS, atmosfer neden uzaya dağılmaz? (İngilizce)","url":"https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-the-atmosphere-not-drift-space"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 122"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 152"}]},"yuvarlak":{"bolumler":[{"baslik":"Ayetler neyi anlatıyor?","paragraflar":[{"m":"Zümer 5, göklerin ve yerin yaratılışından söz eder. Ardından geceyle gündüzün birbirini örtmesini, Güneş'in ve Ay'ın emir altında oluşunu sayar. Nâziât 30 da yaratılışı anlatan ayetlerin arasındadır.","k":[]},{"m":"İki ayet de Dünya'nın biçimini doğrudan söylemez. Yuvarlaklık sonucu, ayetlerdeki iki fiilin anlamından çıkarılır.","k":[1]}]},{"baslik":"Gece “sarılınca” neden yuvarlaklık akla geliyor?","paragraflar":[{"m":"Zümer 5'teki fiilin adı “tekvîr”dir. Asıl anlamı bir şeyi döndürerek sarmaktır. Süleyman Ateş bunu ip yumağı sarmaya benzetir: Dünya döndükçe aydınlık yüzün üstüne karanlık sarılır.","k":[1]},{"m":"İbn Useymîn de gece ile gündüzün birbirinin çevresinde dolanmasından yerin yuvarlak olması gerektiği sonucunu çıkarır. Buna karşılık gece ve gündüzün Dünya'nın dönmesiyle oluştuğunu benimsemez. Aynı fiilden yola çıkanlar bile her noktada birleşmez.","k":[1,2]}]},{"baslik":"“Dehâ” düz mü demek, yuvarlak mı?","paragraflar":[{"m":"Mehmet Kubat, düz Dünya iddiasını inceleyen makalesinde iki okumayı da aktarır. Düz Dünya'yı savunanlar kelimeyi yayıp düzleştirmek diye anlar. Onlara göre yuvarlak bir şey için “döşedi” denmezdi.","k":[1]},{"m":"Makaleye göre Fahreddin er-Râzî ise kelimeyi deve kuşu yumurtası ve çocuğun topu yerde yuvarlaması gibi kullanımlarla ilişkilendirir. Kubat'ın kendi sonucu da yuvarlaklık yönündedir.","k":[1]},{"m":"Yayılma ile yuvarlaklık birbirini dışlamak zorunda değildir. İbn Useymîn, başka bir ayette yerin yayıldığının söylenmesini yeryüzünün bize düz görünmesiyle açıklar.","k":[2]}]},{"baslik":"Dünya'nın yuvarlak olduğu ne zamandan beri biliniyor?","paragraflar":[{"m":"NOAA'ya göre MÖ 500 dolaylarında bilginlerin çoğu Dünya'nın küre olduğunu düşünüyordu. Düz Dünya görüşü ise bazı bölgelerde bin yıl kadar daha sürmüş olabilir. Yani bilgi Kur'an'dan önce vardı, fakat her yerde aynı ölçüde yaygın değildi.","k":[3]},{"m":"Müslüman astronomlar küre biçimini erken dönemden beri kabul etti. Halife Me'mûn zamanında ölçümler yapıldı ve çevre için 40.000 kilometreye yakın değerler bulundu. Bîrûnî, bir dağdan ufka bakarak yarıçapı yaklaşık 6.576 kilometre hesapladı.","k":[4]}]},{"baslik":"Tam olarak nasıl bir şekil?","paragraflar":[{"m":"Bugünkü değerlere göre ekvator yarıçapı 6.378, kutup yarıçapı 6.357 kilometredir. Aradaki fark 21 kilometredir. Gözle bakıldığında Dünya neredeyse kusursuz bir küre gibi görünür.","k":[4]},{"m":"17. yüzyılda bu konuda bir tartışma yaşandı. Fransız bilginler Dünya'nın yumurta gibi uzun, Newton'u izleyenler ise basık olduğunu savundu. Peru'da ve İsveç ile Finlandiya sınırında yapılan ölçümler basık şekli doğruladı.","k":[3]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: Dünya kutuplardan hafifçe basık bir küredir. Zümer 5'teki fiil sarmayı anlatır ve bu anlatım yuvarlak bir Dünya ile uyumludur.","k":[1,4]},{"m":"Yorum olan: Ayetlerin Dünya'nın şeklini haber verdiği. Bu, kelimelerin çağrışımından çıkarılan bir sonuçtur; ayetler “yer yuvarlaktır” demez. “Dehâ” için yaymak ve döşemek anlamı da güçlüdür. Yumurta benzetmesi ise ölçülen şekle tam uymaz.","k":[1,3]}]}],"kaynaklar":[{"ad":"Mehmet Kubat, “Kur'ân'ın Öğretisi ve Modern Bilimin Verileri Işığında ‘Düz Dünya Teorisi’nin Tartışılması”, Mesned İlahiyat Araştırmaları Dergisi 10/2 (2019), s. 321-352","url":"https://dergipark.org.tr/en/download/article-file/889747"},{"ad":"Abdurrahim Kızılşeker, “el-Kenzu's-Semîn Tefsîrinde İlmî İ'câza Dair İki Mesele: Dünyanın Dönmesi ve Yuvarlaklığı”, e-Şarkiyat İlmî Araştırmalar Dergisi 10/4 (2018), s. 1473-1491","url":"https://dergipark.org.tr/en/download/article-file/619676"},{"ad":"NOAA, jeodezinin tarihi (İngilizce)","url":"https://oceanservice.noaa.gov/education/tutorial_geodesy/geo02_hist.html"},{"ad":"TDV İslâm Ansiklopedisi, “Yer” (Mustafa Çağrıcı, Yavuz Unat), c. 43, s. 476-482","url":"https://islamansiklopedisi.org.tr/yer"}]},"zaman":{"bolumler":[{"baslik":"Üç ayet, üç ayrı konu","paragraflar":[{"m":"Bu ayetler çoğu zaman yan yana anılır, ama aynı şeyi anlatmazlar. Hac 47, azabın hemen gelmesini isteyenlere cevap verir. Vaadin gecikmesi, sözden dönüldüğü anlamına gelmez:","k":[],"ayet":"22:47","parca":"Allah vadinden asla dönmez."},{"m":"Secde 5 işlerin düzenlenip Allah'a yükselmesinden, Meâric 4 ise meleklerin ve Ruh'un yükselmesinden söz eder. İlk ikisinde bin, üçüncüsünde elli bin yıl geçer.","k":[]}]},{"baslik":"“Bin yıl gibi” ne demek?","paragraflar":[{"m":"Hac 47'deki “gibi” sözü bir karşılaştırma kurar. İnsana çok uzun gelen bir süre, Allah katında öyle değildir. Ayetin ilk mesajı budur: insan acele eder, ama ölçü onun ölçüsü değildir.","k":[],"ayet":"22:47","parca":"Rabbinin nezdinde bir gün sizin saymakta olduklarınızdan bin yıl gibidir."}]},{"baslik":"Elli bin yıl neyi gösteriyor?","paragraflar":[{"m":"Müfessirler bu sayıda birleşmedi. Kimi onu dünyanın ömrüyle, kimi kıyamet gününün uzunluğuyla, kimi de ahiretteki hesapla açıkladı.","k":[1]},{"m":"Diyanet'in Kur'an Yolu tefsiri bu açıklamaları ikna edici bulmaz. Ona göre sayı mecazdır: yükselinen makamların ne kadar yüce olduğunu anlatır. Bu okumada elli bin yıl, saatle ölçülecek bir süre değildir.","k":[1]}]},{"baslik":"Görelilik bu konuya nasıl girdi?","paragraflar":[{"m":"Einstein'ın kuramına göre zaman herkes için aynı hızda akmaz. Çok hızlı giden biri için daha az zaman geçer. Güçlü çekim de zamanı yavaşlatır.","k":[2]},{"m":"Bazı İslam âlimleri, ayetlerin asıl anlamının yanında buna da işaret ettiğini düşünür.","k":[3]},{"m":"Konu akademik çalışmalarda da ele alınıyor. Büşra Özdemir'in 2024 tarihli makalesi, Hac 47 için klasik tefsirlerin söylediklerini inceler ve bunların özel görelilikle nasıl ilişkilendirilebileceğini tartışır.","k":[4]}]},{"baslik":"Benzerlik nerede bitiyor?","paragraflar":[{"m":"Görelilikte zaman farkı, hız ve çekim gibi ölçülebilen nedenlere bağlıdır. Ayetler ise hızdan ya da çekimden söz etmez; Allah katındaki ölçüyü ve yükselişi anlatır.","k":[2]},{"m":"Üstelik “yevm” kelimesi uzun bir dönem anlamına da gelebilir. Bucaille, Secde ve Meâric ayetlerini göreliliğe başvurmadan, bu anlama örnek olarak verir.","k":[5]}]},{"baslik":"Peki ne söyleyebiliriz?","paragraflar":[{"m":"Kesin olan: ayetler insanın gün ölçüsünün mutlak olmadığını söyler. Fizik de zamanın akışının harekete ve çekime göre değiştiğini gösterir.","k":[2]},{"m":"Yorum olan: ayetlerin bu fizik kuralını anlattığı. Bin ve elli bin sayılarından bir hız hesabı çıkarmak ayetin söylediğinin ötesine geçer. Sayıyı mecaz ya da uzun bir dönem olarak anlayanlar da vardır.","k":[1,5]},{"m":"İki anlatım arasında bir yakınlık kurulabilir. Ama ayetlerin ana konusu fizik değil, Allah'ın yüceliği ve vaadidir.","k":[]}]}],"kaynaklar":[{"ad":"Diyanet İşleri Başkanlığı, Kur'an Yolu Tefsiri, Meâric 70:1-4, c. 5, s. 453-454","url":"https://kuran.diyanet.gov.tr/tefsir/Me%C3%A2ric-suresi/5376/1-4-ayet-tefsiri"},{"ad":"Kur'an Hiç Tükenmeyen Mucize, s. 68"},{"ad":"Karaçam, En Büyük Mucize, s. 438"},{"ad":"Büşra Özdemir, Hac 22/47 ve özel görelilik üzerine makale, Genç Mütefekkirler Dergisi 5/3 (2024), s. 852-867 (özetinden)","url":"https://dergipark.org.tr/en/pub/gemder/article/1542396"},{"ad":"Bucaille, The Bible, The Qur'an and Science, s. 91-92"}]}};
 const TEMELBASTA=true;
 /* ================= ALTERNATİF TASARIMLAR · ORTAK PARÇALAR =================
@@ -11824,12 +11824,18 @@ section = function (s) {
 demirPage = section;
 { const a = about; about = function () { document.body.className = 'hak'; boya(KAT[0]); a(); listeKur6(); }; }
 
-/* ================= 2.5B WEBGL DİORAMA & ETKİLEŞİMLİ SVG ETİKET MOTORU =================
-   Tüm 4 tasarımda (örnek 1–4) eski 2B kanvas çizimlerini (sahneBaslat / demirSahne)
-   yüksek çözünürlüklü derinlik-paralaks WebGL2 diorama, atmosferik parçacık katmanı
-   ve fare/dokunma/adım senkronlu jilet gibi SVG callout etiketleriyle değiştirir.
-   (Rûm haritası MODS.rum üzerinde korunur; Tebbet & Kevser dini hassasiyet gereği
-   temsili fotoğrafsız kutsal geometrik ışık sahnesi olarak sunulur.) */
+window.KM_STEPS_DATA={"aci":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"","te":"The verse","se":""}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yüzeyel yanık","s":"Yüzeyel yanıklar orta derecede…","te":"Superficial burn","se":"Superficial burns can be moderately…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Derin kısmi kalınlık","s":"Kısmi kalınlıkta yanığı olan hasta…","te":"Deep partial thickness","se":"A patient with a partial-thickness…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Tam kalınlık","s":"StatPearls'a göre bu derinlikte…","te":"Full thickness","se":"According to StatPearls, the nerves…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yoruma göre bağlantı","s":"Nafis'e göre ayet, acının…","te":"Connection, as an interpre","se":"According to Nafis, the verse…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Ayet gün gelecek diyerek ahiretteki…","te":"Caution","se":"The verse says We will drive them…"}]}],"ari":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İlham","s":"Rabbin bal arısına: Dağlardan…","te":"Inspiration","se":"And your Lord inspired to the bee…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Ev edin","s":"Arapçada arının erkeği de dişisi de…","te":"Make homes","se":"In Arabic both the male and the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Altıgen petek","s":"Altıgen hücre, en çok balı…","te":"Hexagonal honeycomb","se":"The hexagonal cell is the shape…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ye ve yollara gir","s":"Her meyveden ye ve yollara gir…","te":"Eat and enter the paths","se":"The verbs eat from every fruit and…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Dansla yol tarifi","s":"Kovana dönen arı, dansıyla…","te":"Directions by dance","se":"A bee returning to the hive tells…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Karınlarından","s":"karınlarından kelimesinin sonundaki…","te":"From their bellies","se":"The pronoun -ha at the end of the…"}]}],"ayrilma":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Bitişik hal","s":"İnkar edenler, göklerle yer bitişik…","te":"A joined state","se":"Have those who disbelieved not…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tek bir madde","s":"Big Bang modelinde evren ilk…","te":"A single substance","se":"In the Big Bang model the universe…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Yarılıp ayrılma","s":"Fatk sözcüğü bitişik bir nesneyi…","te":"Splitting apart","se":"The word fatq is used for splitting…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Geriye kalan iz","s":"Hoyle'un bulunmaz sandığı fosil…","te":"The trace left behind","se":"The fossil radiation that Hoyle…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Duman halindeki gök","s":"Sonra duman halinde olan göğe…","te":"The heaven as smoke","se":"Then He directed Himself to the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Gaz bulutundan yıldızlara","s":"Gaz bulutundaki sıkışmalar ve…","te":"From gas cloud to stars","se":"The contractions and condensations…"}]}],"berzah":[{"f":[0.44,0.46],"z":1.04,"p":[{"u":0.3,"v":0.39,"lx":0.26,"ly":0.25,"t":"TATLI SU","s":"Üst akıntı ve nehir","te":"FRESH WATER","se":"River & upper current"},{"u":0.66,"v":0.46,"lx":0.73,"ly":0.74,"t":"TUZLU DENİZ","s":"Yüksek yoğunluklu alt su","te":"SALT SEA","se":"Denser saline layer"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hemen karışmazlar","s":"Tuzlu deniz suyuyla tatlı nehir…","te":"They do not mix at once","se":"It is a well-known and common…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Karışma çok açıklarda","s":"Bucaille'e göre Mississippi ve…","te":"Mixing happens far offshor","se":"According to Bucaille, in very…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Aradaki engel","s":"Rahmân 20: Aralarında bir engel…","te":"The barrier between them","se":"Ar-Rahman 20: Between them is a…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Boğazdaki iki deniz","s":"Kaynağa göre iki deniz…","te":"Two seas at the strait","se":"The source says each sea keeps its…"}]}],"bulut":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ağır bulutlar","s":"Ayetler bulutlardan ağır bulutlar…","te":"Heavy clouds","se":"The verses speak of heavy clouds"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Rüzgâr sürer","s":"Aktarılan anlatımda cumulonimbus…","te":"The wind drives","se":"In the quoted account, cumulonimbus…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Birleşme","s":"Küçük bulutlar daha büyük bir bulut…","te":"Merging","se":"Small clouds merge to form a bigger…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Yığılma","s":"Birleşme sonucu bulutun içinde…","te":"Piling up","se":"As a result of the merging, the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Damla ve dolu","s":"Bulut atmosferin daha serin…","te":"Droplets and hail","se":"When the cloud extends into the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Şimşek","s":"Ayet yağış ve dolu ile şimşeği…","te":"Lightning","se":"The verse mentions rain and hail…"}]}],"ciftler":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Her şeyden çift","s":"Zâriyât suresi, düşünüp öğüt…","te":"Pairs of everything","se":"And of all things We created two…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bitkilerde eşlik","s":"Ezvac kelimesinin kökü zevc, yani…","te":"Pairs in plants","se":"The root of the word azwaj is zawj…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Çiçek tozundan tohuma","s":"Erkek üreme hücreleri çiçek tozu…","te":"From pollen to seed","se":"Male reproductive cells are carried…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Meyve ve eş organlar","s":"Her meyve erkek ve dişi organların…","te":"Fruit and paired organs","se":"Every fruit implies male and female…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Bilmedikleri çiftler","s":"Kaynaklar bunu atomaltı…","te":"Pairs they did not know","se":"The sources link this to the paired…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kuark çiftleri","s":"Kuarklar ve leptonlar da çiftler…","te":"Quark pairs","se":"Quarks and leptons also come in…"}]}],"dag-hareket":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Sabit sanılan dağ","s":"Ayet, dağların yerinde durur…","te":"The mountain thought to be","se":"The verse says the mountains are…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bulut gibi yürüyüş","s":"Sen dağları görürsün de, onları…","te":"Walking like clouds","se":"And you see the mountains, thinking…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Wegener'in önerisi","s":"Alfred Wegener, kıtaların başta bir…","te":"Wegener's proposal","se":"Alfred Wegener proposed that the…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Levhalar","s":"Yerkabuğunu oluşturan parçalar…","te":"Plates","se":"The pieces that make up the Earth's…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yılda birkaç santim","s":"Levhalar yılda birkaç santimetre…","te":"A few centimeters a year","se":"The plates move a few centimeters a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sözcük benzerliği","s":"Kitap ayeti sürüklenirler diye…","te":"A similarity of words","se":"The book translates the verse as…"}]}],"dag-kazik":[{"f":[0.47,0.38],"z":1.04,"p":[{"u":0.46,"v":0.25,"lx":0.63,"ly":0.23,"t":"DAĞLAR","s":"Yüzey kütlesi ve zirveler","te":"MOUNTAINS","se":"Surface mass and peaks"},{"u":0.5,"v":0.56,"lx":0.26,"ly":0.72,"t":"YER KABUĞU","s":"Tortul kaya katmanları","te":"CRUST","se":"Sedimentary rock strata"}]},{"f":[0.5,0.48],"z":1.05,"p":[{"u":0.5,"v":0.28,"lx":0.27,"ly":0.25,"t":"ÇADIR KAZIĞI","s":"Gömülü sabitleyici · Nebe 78:7","te":"TENT PEG","se":"Anchored stabilizer · 78:7"},{"u":0.5,"v":0.68,"lx":0.73,"ly":0.73,"t":"GÖMÜLÜ KISIM","s":"Yüzey altında kalan derinlik","te":"BURIED SHAFT","se":"Anchored deep in strata"}]},{"f":[0.5,0.52],"z":1.06,"p":[{"u":0.5,"v":0.24,"lx":0.27,"ly":0.23,"t":"GÖRÜNEN ZİRVE","s":"Yüzey üstü kütle","te":"VISIBLE PEAK","se":"Mass above surface"},{"u":0.5,"v":0.74,"lx":0.73,"ly":0.74,"t":"DERİN KÖK","s":"İzostatik uzantı","te":"DEEP ROOT","se":"Isostatic root"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Kalınlaşan kabuk","s":"Kitap kabuğa çoğunlukla 5 km…","te":"The thickening crust","se":"The book gives mostly 5 km, and 35…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Katmanları kaynaştırma","s":"Kitap, köklerin kabuk tabakalarını…","te":"Fusing the layers","se":"The book writes that the roots fuse…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sarsılmama","s":"Ayetler dağların yerleştirilme…","te":"Not shaking","se":"The verses give the purpose of the…"}]}],"dalga":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yüzey","s":"Güneş ışığı önce bulutlara çarpar…","te":"Surface","se":"Sunlight first hits the clouds and…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"50 metre","s":"Kaynağa göre teknoloji olmadan 50…","te":"50 meters","se":"The source says 50 meters cannot be…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Işık söner","s":"Derine indikçe ışık renklerine…","te":"The light fades","se":"As one goes deeper, light is…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"200 metre","s":"Kaynağa göre burası kapkaranlıktır","te":"200 meters","se":"The source calls this pitch dark…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İç dalgalar","s":"Yoğunluğu farklı katmanlar arasında…","te":"Internal waves","se":"Internal waves form between layers…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1000 metre","s":"1000 metrenin altı Dünya'nın en…","te":"1000 meters","se":"Below 1000 meters is among the…"}]}],"demir":[{"f":[0.5,0.5],"z":1.04,"p":[{"u":0.5,"v":0.48,"lx":0.26,"ly":0.27,"t":"METEORİT","s":"Kozmik demir-nikel çekirdeği","te":"METEORITE","se":"Cosmic iron-nickel core"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"15 milyon °C","s":"Güneş'in çekirdeği","te":"15 million °C","se":"The Sun's core"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Yaklaşık 3 milyar °C","s":"Dev bir yıldız","te":"About 3 billion °C","se":"A giant star"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Patlama","s":"Yıldız demiri taşıyamaz","te":"Explosion","se":"The star cannot hold the iron"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Uzay","s":"Demir uzaya dağılır","te":"Space","se":"The iron scatters into space"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Dünya","s":"Demir Dünya'ya ulaşır","te":"Earth","se":"The iron reaches Earth"}]}],"direksiz":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet ne diyor?","s":"Ra'd 2 gökleri direksiz olarak…","te":"What does the verse say?","se":"Ar-Ra'd 2 speaks of Him who erected…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Direkli gök fikri","s":"Eski çağlarda gökyüzü, direklerle…","te":"The idea of a sky on pilla","se":"In ancient times the sky was…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Birinci okunuş","s":"Bu ayetler, gök kubbenin direklerle…","te":"First reading","se":"These verses overturn the belief…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"İkinci okunuş","s":"İbni Abbas, Mücahid ve İkrime…","te":"Second reading","se":"Ibn Abbas, Mujahid and Ikrima held…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Çekim ve denge","s":"Gök cisimlerinin dengesi kütlelerin…","te":"Gravity and balance","se":"The balance of celestial bodies…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Kitaba göre o dönemde göğün direkli…","te":"Caution","se":"According to the book, whether the…"}]}],"embriyo":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Nutfe","s":"Kelime çok az miktarda sıvıyı ifade…","te":"Nutfah","se":"The word denotes a very small…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Alaka","s":"Kelimenin asıl anlamı yapışıp…","te":"Alaqah","se":"The basic meaning of the word is…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Mudğa","s":"Çiğnenmiş et anlamına gelir","te":"Mudghah","se":"It means chewed flesh"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"İzâm","s":"Embriyodaki kıkırdak doku sonradan…","te":"Izam","se":"The cartilage tissue in the embryo…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Lahm","s":"Kaynağa göre kaslar kemikleşmeden…","te":"Lahm","se":"The source says muscles form after…"}]}],"firavun":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Deniz kapanır","s":"Kutsal Kitap'ta Firavun ve ordusu…","te":"The sea closes","se":"In the Bible Pharaoh and his army…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bedenin akıbeti","s":"Kutsal Kitap bedenin akıbetini…","te":"The fate of the body","se":"The Bible does not record the fate…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"1881","s":"Kraliyet mumyaları iki büyük…","te":"1881","se":"The royal mummies came to light in…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"1898","s":"Merneptah'ın mumyası Loret…","te":"1898","se":"Merneptah’s mummy was found by…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"1907","s":"Mumyanın sargılarını 8 Temmuz…","te":"1907","se":"Elliot Smith unwrapped the mummy on…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1975","s":"Haziran 1975'te radyografi ve…","te":"1975","se":"In June 1975 it was examined with…"}]}],"genisleme":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"7. yüzyıl","s":"Zâriyât 51:47: Göğü kendi…","te":"7th century","se":"Adh-Dhariyat 51:47: And the heaven…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Durağan evren görüşü","s":"Kaynağa göre 20","te":"The static universe view","se":"According to the source, until the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Friedmann ve Lemaître","s":"Evrenin genişlediği 20","te":"Friedmann and Lemaître","se":"The expansion of the universe was…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"1929","s":"Gökadaların birbirinden uzaklaştığı…","te":"1929","se":"Galaxies were observed moving away…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Einstein görüşünü değiştir","s":"Önce Lemaître'e katılmayan Einstein…","te":"Einstein changes his view","se":"Einstein, who at first disagreed…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Fon ışınımı","s":"Penzias ve Wilson, 1965'te Big…","te":"Background radiation","se":"Penzias and Wilson found the…"}]}],"geri-donduren":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Diyanet Vakfı meali ayeti Dönüş…","te":"Verse","se":"Saheeh International renders the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kelime","s":"Ayetteki kelime recidir ve geri…","te":"The word","se":"The word in the verse is raj' and…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Su buharı","s":"Troposfer, su buharının uzaya…","te":"Water vapor","se":"The troposphere prevents water…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Zararlı ışınlar","s":"Kaynak, ozonun ultraviyole…","te":"Harmful rays","se":"The source writes that ozone…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Radyo dalgaları","s":"İyonosfer, kısa dalga radyo…","te":"Radio waves","se":"The ionosphere reflects shortwave…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Parçacıklar","s":"Manyetosfer, Güneş'ten ve uzaydan…","te":"Particles","se":"The magnetosphere deflects most…"}]}],"gul":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet ve bağlamı","s":"Rahmân suresinde gökyüzünün…","te":"The verse and its context","se":"Surah Ar-Rahman describes the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kelimeler","s":"in-şekkat yarılmak, dihân ise…","te":"The words","se":"Inshaqqat means to split open, and…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Müfessirlerin okuması","s":"Ayet, kıyamet anında gökyüzünün…","te":"The commentators' reading","se":"The verse describes the state of…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Teleskop yorumu","s":"Gökyüzünün yarılması, teleskoplarla…","te":"The telescope interpretati","se":"The splitting of the sky can also…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Rosette Nebula","s":"Gül şeklini andıran bu gaz ve toz…","te":"Rosette Nebula","se":"This cloud of gas and dust…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yıldızların sonu","s":"Yıldızlar yakıtı bitince…","te":"The end of stars","se":"When stars run out of fuel they…"}]}],"hiyeroglif":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Duhân 29","s":"Firavun'un kavminin geride…","te":"Ad-Dukhan 29","se":"After listing what Pharaoh's people…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Osiris ağıdı","s":"MÖ 305 civarına tarihlenen…","te":"The Osiris lament","se":"Songs on a hieratic papyrus dated…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Unutuluş","s":"Hiyerogliflerin okunma bilgisi…","te":"Forgotten","se":"The knowledge of how to read…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Rosetta, 1799","s":"Napolyon ordusunun askerleri, 15…","te":"Rosetta, 1799","se":"On 15 July 1799, soldiers of…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Champollion, 1822","s":"Champollion buluşunu 27 Eylül…","te":"Champollion, 1822","se":"Champollion announced his discovery…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hâmân","s":"Kur'an Firavun'un adını vermez","te":"Haman","se":"The Qur'an does not give Pharaoh's…"}]}],"irem":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Soru","s":"Fecr suresinin 6","te":"The question","se":"Have you not considered how your…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Direkli şehir","s":"Ayet bu kavimle birlikte direkleri…","te":"Iram of the pillars","se":"[With] Iram - who had lofty pillars"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Benzersiz","s":"Ayet, ülkeler içinde bunun bir…","te":"Without equal","se":"The likes of whom had never been…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Hud'un çağrısı","s":"Hûd 11:53'te Hud'un kavmi ona bize…","te":"Hud's call","se":"In Hud 11:53 Hud's people tell him…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Âd'dan sonrası","s":"Âd'ın ardından gelenlere, ovalarda…","te":"After 'Ad","se":"And remember when He made you…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kaynakların sınırı","s":"Âd, yok edilen topluluklar arasında…","te":"Limits of the sources","se":"'Ad is mentioned among the…"}]}],"korunmusluk":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"622","s":"Zaman çizgisinin başı: hicret","te":"622","se":"The start of the timeline: the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"44 mushaf","s":"Hicrî ilk yüzyıla ait olan ya da…","te":"44 mushafs","se":"44 mushafs (Qur'an manuscripts) or…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Karbon testleri","s":"24 mushafın karbon testi sonucu…","te":"Carbon tests","se":"24 mushafs have carbon-test results"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dünyaya dağılmış","s":"Bu yazmalar bugün farklı ülkelerin…","te":"Scattered across the world","se":"Today these manuscripts are kept in…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Sıra aynı mı?","s":"Meriç'e göre sıra bugünkü…","te":"Is the order the same?","se":"According to Meriç the order is the…"}]}],"meni":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Atılan bir su","s":"Ayetler insanın atılan, akıtılan…","te":"A fluid that is ejected","se":"The verses say that man was created…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Karışım","s":"Meni","te":"A mixture","se":"Semen is a mixture of the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Nutfe: az bir kısım","s":"Nutfe, kova boşaltılınca dipte…","te":"Nutfah: a small part","se":"Nutfah describes the small amount…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sulale: seçilmiş öz","s":"Secde 32:8'deki sülâle kelimesi bir…","te":"Sulalah: the chosen essenc","se":"The word sulalah in As-Sajdah 32:8…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Cinsiyet","s":"Çocuğun cinsiyeti X ya da Y…","te":"Sex","se":"A child's sex is determined by the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sulb ve terâib","s":"Târık 86:7'deki sulb ve terâib…","te":"Sulb and tara'ib","se":"The words sulb and tara'ib in…"}]}],"meydan-okuma":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Benzeri bir söz","s":"Tûr 52:34: Eğer doğru iseler onun…","te":"A statement like it","se":"At-Tur 52:34: Then let them produce…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"On sure","s":"Hûd 11:13: onun gibi uydurulmuş on…","te":"Ten surahs","se":"Hud 11:13: bring ten surahs like it…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Bir sure","s":"Yûnus 10:38 ve Bakara 2:23: onun…","te":"One surah","se":"Yunus 10:38: bring forth a surah…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Karşılık gelmedi","s":"Çağdaşları Kur'an'ın seviyesine…","te":"No answer came","se":"Instead of producing a statement…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İnsanlar ve cinler","s":"İsrâ 17:88: insü cin bir araya…","te":"Humans and jinn","se":"Al-Isra 17:88: mankind and the jinn…"}]}],"on-lob":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Alak suresinde, vazgeçmeyen kişinin…","te":"The verse","se":"No! If he does not desist, We will…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Alın ve sıfatları","s":"16","te":"The forelock and its attri","se":"A lying, sinning forelock"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Modern yorum","s":"Zindânî ve Moore gibi modern…","te":"A modern interpretation","se":"Modern authors such as al-Zindani…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sınama ölçütleri","s":"Bilimsel olgu kesin ortaya konmuş…","te":"Criteria for testing","se":"A scientific fact must be…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Anlam ve temkin","s":"Metin ilk muhataplarının anlayışına…","te":"Meaning and caution","se":"The text should be read according…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sonuç","s":"Ayet beyni anmaz","te":"Conclusion","se":"The verse does not mention the…"}]}],"orumcek":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yuva edinen","s":"Örümcek bir yuva edinir","te":"The one who takes a home","se":""}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Ağı genelde dişi örer","s":"Ağ örenler genelde dişilerdir","te":"Mostly females weave webs","se":"Those who weave webs are generally…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Sağlam ip","s":"Örümcek ipliği aynı ağırlıktaki…","te":"Strong thread","se":"Spider silk is stronger than steel…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ufak bir değme","s":"Örümcek evi, ufacık bir dokunuşla…","te":"A slight touch","se":"The spider's house is so weak that…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İçindekiler için de güvens","s":"Bazı türlerde dişi örümcek…","te":"Unsafe even for those insi","se":"In some species the female spider…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Benzetme","s":"","te":"The parable","se":""}]}],"parmak-izi":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İnsanın şüphesi","s":"Ayet, insanın kemiklerinin bir…","te":"Man's doubt","se":"Does man think that We will not…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Cevap","s":"Diyanet mealinde cevap, parmak…","te":"The answer","se":"Yes"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Neden parmak ucu?","s":"Ayette parmak uçlarını anlatan…","te":"Why the fingertip?","se":"The specific choice of the word…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Kişiye özgü","s":"Karaçam, parmak uçlarının çok ince…","te":"Unique to each person","se":"Karaçam writes that the fingertips…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Kriminolojide kullanım","s":"Birçok olay, kriminoloji bilimiyle…","te":"Use in criminology","se":"Many cases are resolved in…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Bu yorum taradığımız kitaplardan…","te":"Caution","se":"Of the books we scanned, only…"}]}],"petrol":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Otlak","s":"Kaynağın çevirisine göre ayet…","te":"Pasture","se":"The verse speaks of bringing out…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Çürüme","s":"Organik kalıntılar deniz yatağında…","te":"Decay","se":"Organic remains decay on the sea…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Kara sel","s":"Sonra da onu kapkara bir sel…","te":"Black flood","se":"And [then] makes it black stubble"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Göç","s":"Petrol çoğunlukla oluştuğu yerden…","te":"Migration","se":"Petroleum mostly migrates away from…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Birikme","s":"Petrol gözenekli kayada ilerler","te":"Accumulation","se":"Petroleum moves through porous rock…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İlk kuyular","s":"Önceleri petrol yüzeye sızdığı…","te":"The first wells","se":"Petroleum used to be collected…"}]}],"pulsar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Gece ve bir yıldız","s":"Târık suresi göğe ve târıka yeminle…","te":"Night and a star","se":"Surah At-Tariq begins with an oath…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tark","s":"Târık, tark kökünden gelir","te":"Tark","se":"Tariq comes from the root tark…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"1967","s":"Cambridge'de Jocelyn Bell, kalp…","te":"1967","se":"At Cambridge, Jocelyn Bell picked…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dönen nötron yıldızı","s":"Sinyallerin kaynağı çok hızlı dönen…","te":"A spinning neutron star","se":"The source of the signals was very…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"15-20 km","s":"Kaynağa göre pulsarın çapı 15-20…","te":"15-20 km","se":"According to the source, a pulsar…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Delen yıldız","s":"Târık 3: (O, karanlığı) delen…","te":"The piercing star","se":"At-Tariq 3: It is the piercing star"}]}],"ruzgar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Çiçekte çift","s":"Kaynağa göre çiçeklerde erkek ve…","te":"A pair in the flower","se":"The source says flowers have male…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Polen yolculuğu","s":"Polenler, çiçek tozları ve tohumlar…","te":"The journey of pollen","se":"Pollen, flower dust and seeds are…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Köpüklenen deniz","s":"Köpüklenen denizden havaya küçük…","te":"The foaming sea","se":"Tiny salty particles enter the air…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Yükselen parçacıklar","s":"Rüzgârın karadan sürüklediği…","te":"Rising particles","se":"These particles, mixed with the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Buhar toplanır","s":"Su buharı bu parçacıkların…","te":"Vapour gathers","se":"Water vapour condenses around these…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İki yorum","s":"Bucaille iki olası yorum verir…","te":"Two interpretations","se":"Bucaille gives two possible…"}]}],"sayisal":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İddia","s":"Kaynağa göre tekil gün kelimesi…","te":"The claim","se":"By the source's count, the singular…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Çoğul ve türevler","s":"Çoğul ve ikil günler toplam 30 kez…","te":"Plurals and derivatives","se":"The plural and dual days occur 30…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Ay ve yıl","s":"Tekil ay (şehr) kelimesi 12 kez…","te":"Moon and year","se":"The singular month (shahr) occurs…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Deniz ve kara","s":"Kara 12, deniz 32 kez geçer (0,375)","te":"Sea and land","se":"Land occurs 12 times and sea 32…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Hangi biçimler?","s":"Sayılan biçim her örnekte değişir…","te":"Which forms?","se":"The form counted differs in each…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Bilimsel olgu kesin olmalı ve metin…","te":"Caution","se":"A scientific fact must be…"}]}],"sudan":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Başlangıç: bitişik gök ve ","s":"Enbiyâ 30, göklerin ve yerin önce…","te":"The beginning: heaven and ","se":"Al-Anbiya 30 states that the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"“Her canlı şeyi sudan”","s":"Diyanet Vakfı meali: İnkar edenler…","te":"“Every living thing from w","se":"Have those who disbelieved not…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"“Ma'”: su ve sıvı","s":"Su diye çevrilen mâ' kelimesi…","te":"“Ma'”: water and liquid","se":"The word ma', translated as water…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Hücrenin içinde su","s":"Kaynağa göre hücrelerin %60-80'i…","te":"Water inside the cell","se":"According to the source, cells are…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Suda ortaya çıkan hayat","s":"Bucaille'e göre en eski canlılar…","te":"Life that originated in wa","se":"According to Bucaille the oldest…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hayvan ve insan","s":"Allah, her canlıyı sudan yarattı","te":"Animal and human being","se":"Allah has created every [living]…"}]}],"tavan":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Biz, gökyüzünü korunmuş bir tavan…","te":"Verse","se":"And We made the sky a protected…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Gazdan kabuk","s":"Atmosfer, 10 bin km’ye varan…","te":"A shell of gas","se":"The atmosphere is described as a…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Meteor bombardımanı","s":"Uzaydan her gün çok sayıda meteor…","te":"Meteor bombardment","se":"Many meteors come from space every…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Zararlı ışınlar","s":"Atmosfer Güneş'ten gelen zararlı…","te":"Harmful rays","se":"The atmosphere holds back the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Manyetik kalkan","s":"Dünya'nın manyetik alanı, yüklü…","te":"Magnetic shield","se":"The Earth's magnetic field is a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yoruma açık kapsam","s":"Gök kelimesi uzayı da kapsayabilir","te":"Scope open to interpretati","se":"The word sky may also cover space"}]}],"uclar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İki ayet","s":"Ra'd 41 ve Enbiyâ 44, yeryüzünün…","te":"Two verses","se":"Ar-Ra'd 41 and Al-Anbiya 44 state…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kutup basıklığı","s":"Dünya'nın ekvator yarıçapı 6378,5…","te":"Polar flattening","se":"The Earth's equatorial radius is…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Süren bir süreç mi?","s":"Kaynak eksiltiyoruz fiilinden…","te":"An ongoing process?","se":"From We are reducing the source…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Madde kaybı","s":"Dünya, çevresinden az da olsa…","te":"Loss of matter","se":"The Earth continuously loses a…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Azalan kara","s":"Kutup buzulları eridikçe deniz…","te":"Shrinking land","se":"As the polar ice caps melt, sea…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yorum payı","s":"Üç okuma tek kaynağa aittir","te":"Room for interpretation","se":"All three readings come from a…"}]}],"uyku":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Mağarada uyku","s":"Kehf suresi, gençlerin mağarada…","te":"Sleep in the cave","se":"So We cast [a cover of sleep] over…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kulağa vurmak","s":"Vurduk fiili kulakla birlikte…","te":"Striking the ear","se":"The verb struck, used with the ear…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Uykuda kulak","s":"Uyku sırasında kulak dış dünyayı…","te":"The ear in sleep","se":"During sleep the ear keeps sensing…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sağa sola","s":"Ayet, uykudaki gençlerin sağa sola…","te":"To the right and left","se":"And We turned them to the right and…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Basınç yaraları","s":"Uzun süre aynı pozisyonda yatmak…","te":"Pressure sores","se":"Lying in the same position for a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yorum ve bağlam","s":"Anlatılan olağanüstü bir uyku…","te":"Interpretation and context","se":"What is narrated is a story of an…"}]}],"yeralti":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Thales: rüzgârla taşan oky","s":"Thales, okyanus suyunun rüzgârların…","te":"Thales: ocean thrust up by","se":"Thales thought that ocean water…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Platon: büyük girdap","s":"Platon da bu görüşü paylaşıyor…","te":"Plato: a great whirlpool","se":"Plato shared this view and thought…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Aristo: yeraltı gölleri","s":"Aristo'ya göre toprak buharı…","te":"Aristotle: underground lak","se":"Vapour from the ground condensed in…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Uzun süren yaygınlık","s":"Aristo'nun görüşü Orta Çağ'a…","te":"A long-lasting view","se":"Aristotle's view dominated the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet: kaynaklara yerleştir","s":"Görmedin mi? Allah gökten bir su…","te":"The verse: placed in sprin","se":"Do you not see that Allah sends…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1580: Palissy","s":"Su döngüsünün ilk belirgin…","te":"1580: Palissy","se":"The first clear explanation of the…"}]}],"yorunge":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Dünya merkezli bakış","s":"İnsanlar uzun süre Güneş'in…","te":"Earth-centered view","se":"For a long time people thought the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Güneş merkezli bakış","s":"Kopernik, Kepler ve Galileo ile…","te":"Sun-centered view","se":"With Copernicus, Kepler and Galileo…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Güneş de yol alır","s":"Güneş, gezegenleriyle birlikte…","te":"The Sun travels too","se":"The Sun, together with its planets…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ay'ın menzilleri","s":"Yâsîn 39: Ay için menziller takdir…","te":"The Moon’s phases","se":"Ya-Sin 39: We have determined for…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Her biri bir felekte","s":"Her biri bir yörüngede yüzerler","te":"Each in an orbit","se":""}]}],"yukselme":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayetin bağlamı","s":"Allah kimi doğru yola iletmek…","te":"Context of the verse","se":"So whoever Allah wants to guide…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Benzetme","s":"Ruhsal darlık yaşayan kişi…","te":"The simile","se":"A person experiencing spiritual…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Basınç düşer","s":"Gökyüzüne doğru yükseldikçe…","te":"Pressure drops","se":"As one rises toward the sky…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Oksijen azalır","s":"Yukarı çıkıldıkça azalan oksijenin…","te":"Oxygen decreases","se":"It is written that the oxygen that…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Eşikler","s":"3000-5000 m arasında nefes zorluğu…","te":"Thresholds","se":"Difficulty breathing is felt…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tartışma","s":"Arabistan'daki yüksek dağlar…","te":"Debate","se":"Given the high mountains of Arabia…"}]}],"yuvarlak":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Gece ve gündüz","s":"Zümer 39:5: Geceyi gündüzün üzerine…","te":"Night and day","se":"Az-Zumar 39:5: He wraps the night…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sarmak fiili","s":"Bu fiil başa sarık sarmak için de…","te":"The verb to wrap","se":"The verb is also used for winding a…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Küremsi yapı","s":"Gecenin gündüzün üzerine, gündüzün…","te":"A sphere-like structure","se":"The night being wound over the day…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dehâ kelimesi","s":"Nâziât 30: Ondan sonra da yerküreyi…","te":"The word deha","se":"An-Nazi'at 30: And after that He…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Devekuşu yumurtası","s":"Kaynağa göre aynı kökten kelimeler…","te":"The ostrich egg","se":"According to the source, words from…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tartışma","s":"Kelime döşeyip düzledi diye de…","te":"The debate","se":"The word has also been understood…"}]}],"zaman":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayetler","s":"Hac 47 bir günün bin yıl gibi…","te":"The verses","se":"Al-Hajj 47 speaks of a day that is…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İtiraz","s":"Bu ayetler yüzyıllarca bu nasıl…","te":"The objection","se":"For centuries these verses were met…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Özel Görelilik","s":"Hız arttıkça zaman yavaşlar","te":"Special Relativity","se":"As speed increases time slows down"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Çekim alanı","s":"Genel Görelilik'e göre zaman büyük…","te":"Gravitational field","se":"Time passes more slowly in large…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Uçak deneyi","s":"Kitaba göre uçaktaki saat…","te":"The airplane experiment","se":"According to the book, the clock on…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Farklı okuma","s":"Ayetlerdeki yevm kelimesi bir gün…","te":"A different reading","se":"The word yawm in the verses may…"}]}]};
+
+/* ================= 2.5B ÇOKLU ADIM WEBGL2 DİORAMA, KATMAN AYRIŞTIRMA & CANLI FİZİK MOTORU =================
+   - 37 figüratif konuda her adım (1..N) için ayrı hiper-fotogerçekçi plaka:
+     * Adım 1: gorseller/konu/<id>.webp  (+ gorseller/depth/<id>.webp)
+     * Adım 2..N: gorseller/adim/<id>-<step>.webp  (+ gorseller/depth/adim/<id>-<step>.webp)
+   - Çift dokulu (dual-texture) WebGL2 shader ile adım geçişlerinde 3B katman ayrıştırmalı
+     (depth-stratified peel/settle) morphing ve altın topoğrafik tarama dalgası.
+   - 60fps sürekli canlı bilimsel hareket katmanı (.dio-fx): meteor, yörünge, pulsar demeti,
+     iç dalga, manto konveksiyonu, sinir atımı, biyometrik tarama, akustik perde vb.
+   - Film şeridi (.dio-strip) ile herhangi bir adıma tek tıkla doğrudan geçiş.
+   - Tebbet & Kevser dini hassasiyet gereği fotoğrafsız 6 farklı canlı kutsal geometri sahnesi sunar. */
 
 (function () {
   const SACRED_IDS = new Set(['tebbet', 'kevser']);
@@ -11846,228 +11852,83 @@ demirPage = section;
     'ari': 'bio', 'orumcek': 'bio', 'parmak-izi': 'bio'
   };
 
-  // [u, v] -> normalize görüntü koordinatları (0..1)
-  // [lx, ly] -> etiket rozetinin konumu (sahne yüzdesi 0..1)
-  const CURATED = {
-    'dag-kazik': [
-      { f: [0.47, 0.38], z: 1.04, p: [
-        { u: 0.46, v: 0.25, lx: 0.63, ly: 0.23, t: 'DAĞLAR', s: 'Yüzey kütlesi ve zirveler' },
-        { u: 0.50, v: 0.56, lx: 0.26, ly: 0.72, t: 'YER KABUĞU', s: 'Tortul kaya katmanları' }
-      ]},
-      { f: [0.54, 0.46], z: 1.08, p: [
-        { u: 0.46, v: 0.24, lx: 0.29, ly: 0.22, t: 'DAĞLAR', s: 'Yüzeydeki görünen kesim' },
-        { u: 0.77, v: 0.43, lx: 0.75, ly: 0.26, t: 'KAZIK', s: 'Gömülü sabitleyici · Nebe 78:7' }
-      ]},
-      { f: [0.50, 0.62], z: 1.15, p: [
-        { u: 0.50, v: 0.76, lx: 0.72, ly: 0.75, t: 'DERİN KÖK', s: 'İzostatik kök · mantoya uzanır' },
-        { u: 0.33, v: 0.57, lx: 0.26, ly: 0.33, t: 'KABUK TABAKASI', s: 'Kıvrımlı kayaçlar' }
-      ]},
-      { f: [0.52, 0.52], z: 1.10, p: [
-        { u: 0.47, v: 0.69, lx: 0.27, ly: 0.74, t: 'MANTO DENGESİ', s: 'Alt katman basıncı' },
-        { u: 0.76, v: 0.44, lx: 0.76, ly: 0.29, t: 'ÇADIR KAZIĞI', s: 'Üstteki görünen, alttaki gömülü' }
-      ]},
-      { f: [0.49, 0.50], z: 1.05, p: [
-        { u: 0.46, v: 0.25, lx: 0.27, ly: 0.24, t: 'ZİRVE', s: 'Denge sağlayan kütle' },
-        { u: 0.50, v: 0.75, lx: 0.71, ly: 0.76, t: 'SABİTLEYİCİ KÖK', s: 'Gökten-yere kesit bakışı' }
-      ]}
-    ],
-    'demir': [
-      { f: [0.50, 0.50], z: 1.04, p: [
-        { u: 0.50, v: 0.48, lx: 0.26, ly: 0.27, t: 'METEORİT', s: 'Kozmik demir-nikel çekirdeği' }
-      ]},
-      { f: [0.45, 0.44], z: 1.12, p: [
-        { u: 0.38, v: 0.46, lx: 0.25, ly: 0.28, t: 'GÜNEŞ YETERSİZ', s: '15 milyon °C demire yetmez' }
-      ]},
-      { f: [0.62, 0.38], z: 1.14, p: [
-        { u: 0.68, v: 0.32, lx: 0.72, ly: 0.25, t: 'DEV YILDIZ', s: 'Yaklaşık 3 milyar °C çekirdek' }
-      ]},
-      { f: [0.52, 0.48], z: 1.08, p: [
-        { u: 0.76, v: 0.54, lx: 0.74, ly: 0.74, t: 'SÜPERNOVA', s: 'Patlama ile uzaya saçılım' }
-      ]},
-      { f: [0.55, 0.50], z: 1.15, p: [
-        { u: 0.57, v: 0.45, lx: 0.73, ly: 0.28, t: 'KRİSTAL DOKU', s: 'Widmanstätten demir deseni' }
-      ]},
-      { f: [0.48, 0.52], z: 1.04, p: [
-        { u: 0.44, v: 0.54, lx: 0.27, ly: 0.75, t: 'DEMİR İNDİRİLDİ', s: 'Hadîd 57:25 · dış uzay kökeni' }
-      ]}
-    ],
-    'berzah': [
-      { f: [0.36, 0.45], z: 1.08, p: [
-        { u: 0.30, v: 0.39, lx: 0.26, ly: 0.25, t: 'TATLI / AZ TUZLU SU', s: 'Güneşli nehir & üst akıntı' }
-      ]},
-      { f: [0.50, 0.48], z: 1.12, p: [
-        { u: 0.50, v: 0.48, lx: 0.72, ly: 0.26, t: 'BERZAH · ENGEL', s: 'Rahmân 55:20 · hemen karışmaz' }
-      ]},
-      { f: [0.64, 0.46], z: 1.10, p: [
-        { u: 0.68, v: 0.46, lx: 0.73, ly: 0.74, t: 'TUZLU DENİZ', s: 'Yüksek yoğunluklu alt akıntı' }
-      ]},
-      { f: [0.50, 0.50], z: 1.08, p: [
-        { u: 0.50, v: 0.40, lx: 0.27, ly: 0.24, t: 'YOĞUNLUK SINIRI', s: 'Haloklin kırılma kuşağı' },
-        { u: 0.50, v: 0.72, lx: 0.72, ly: 0.76, t: 'BOĞAZ TABANI', s: 'Kayaç deniz eşiği' }
-      ]},
-      { f: [0.50, 0.48], z: 1.04, p: [
-        { u: 0.32, v: 0.40, lx: 0.26, ly: 0.26, t: 'ATLANTİK', s: 'Düşük tuzluluk' },
-        { u: 0.68, v: 0.44, lx: 0.74, ly: 0.26, t: 'AKDENİZ', s: 'Yüksek tuzluluk' }
-      ]}
-    ],
-    'dalga': [
-      { f: [0.48, 0.28], z: 1.10, p: [
-        { u: 0.48, v: 0.24, lx: 0.27, ly: 0.23, t: 'YÜZEY DALGASI', s: 'Güneş ışığının ulaştığı katman' }
-      ]},
-      { f: [0.50, 0.49], z: 1.14, p: [
-        { u: 0.52, v: 0.48, lx: 0.73, ly: 0.27, t: 'İÇ DALGA', s: 'Yoğunluk sınırında gizli dev dalga' }
-      ]},
-      { f: [0.50, 0.62], z: 1.10, p: [
-        { u: 0.50, v: 0.70, lx: 0.28, ly: 0.75, t: 'KARANLIK DERİNLİK', s: 'Nûr 24:40 · üst üste karanlıklar' }
-      ]},
-      { f: [0.50, 0.48], z: 1.04, p: [
-        { u: 0.48, v: 0.48, lx: 0.72, ly: 0.74, t: 'PİKNOKLİN', s: 'İki su katmanı arasındaki yüzey' }
-      ]}
-    ],
-    'tavan': [
-      { f: [0.50, 0.36], z: 1.08, p: [
-        { u: 0.50, v: 0.25, lx: 0.27, ly: 0.23, t: 'KORUYUCU TAVAN', s: 'Enbiyâ 21:32 · atmosfer kalkanı' }
-      ]},
-      { f: [0.68, 0.28], z: 1.14, p: [
-        { u: 0.72, v: 0.26, lx: 0.74, ly: 0.25, t: 'METEOR KALKANI', s: 'Sürtünmeyle zararsız yanma' }
-      ]},
-      { f: [0.35, 0.38], z: 1.12, p: [
-        { u: 0.28, v: 0.34, lx: 0.27, ly: 0.73, t: 'MANYETOSFER', s: 'Güneş rüzgârlarını saptırır' }
-      ]},
-      { f: [0.50, 0.52], z: 1.04, p: [
-        { u: 0.52, v: 0.58, lx: 0.72, ly: 0.75, t: 'YERYÜZÜ', s: 'Yaşam için korunmuş kubbe' }
-      ]}
-    ],
-    'dag-hareket': [
-      { f: [0.50, 0.36], z: 1.06, p: [
-        { u: 0.58, v: 0.27, lx: 0.28, ly: 0.24, t: 'DAĞ SİLSİLESİ', s: 'Duruyor sanılan kütle' }
-      ]},
-      { f: [0.46, 0.62], z: 1.14, p: [
-        { u: 0.44, v: 0.68, lx: 0.27, ly: 0.75, t: 'MANTO AKIMI', s: 'Kıtaları taşıyan yavaş hareket' }
-      ]},
-      { f: [0.56, 0.48], z: 1.10, p: [
-        { u: 0.62, v: 0.46, lx: 0.74, ly: 0.27, t: 'FAY SINIRI', s: 'Levha hareketiyle yükselen dağlar' }
-      ]},
-      { f: [0.50, 0.50], z: 1.04, p: [
-        { u: 0.50, v: 0.64, lx: 0.72, ly: 0.75, t: 'BULUT GİBİ GEÇİŞ', s: 'Neml 27:88 · tektonik sürüklenme' }
-      ]}
-    ],
-    'embriyo': [
-      { f: [0.22, 0.54], z: 1.14, p: [{ u: 0.18, v: 0.56, lx: 0.26, ly: 0.28, t: 'NUTFE', s: 'İlk mikroskobik damla' }] },
-      { f: [0.38, 0.50], z: 1.14, p: [{ u: 0.38, v: 0.50, lx: 0.30, ly: 0.25, t: 'ALAKA', s: 'Rahim duvarına tutunan' }] },
-      { f: [0.56, 0.46], z: 1.14, p: [{ u: 0.56, v: 0.46, lx: 0.66, ly: 0.25, t: 'MUDĞA', s: 'Çiğnenmiş et görünümü' }] },
-      { f: [0.76, 0.42], z: 1.14, p: [{ u: 0.76, v: 0.42, lx: 0.73, ly: 0.74, t: 'İZÂM · KEMİK', s: 'Kıkırdak taslakların sertleşmesi' }] },
-      { f: [0.52, 0.48], z: 1.03, p: [{ u: 0.74, v: 0.46, lx: 0.72, ly: 0.26, t: 'LAHM · DOKU', s: 'Mü’minûn 23:14 · gelişim sırası' }] }
-    ],
-    'yeralti': [
-      { f: [0.50, 0.32], z: 1.08, p: [{ u: 0.50, v: 0.26, lx: 0.27, ly: 0.24, t: 'YAĞMUR VE KAYNAK', s: 'Zümer 39:21 · gökten inen su' }] },
-      { f: [0.46, 0.56], z: 1.14, p: [{ u: 0.42, v: 0.58, lx: 0.26, ly: 0.74, t: 'GEÇİRİMLİ KAYA', s: 'Kireçtaşı süzülme katmanı' }] },
-      { f: [0.60, 0.62], z: 1.14, p: [{ u: 0.62, v: 0.62, lx: 0.73, ly: 0.74, t: 'AKİFER', s: 'Doğal yeraltı su deposu' }] },
-      { f: [0.50, 0.48], z: 1.04, p: [{ u: 0.55, v: 0.52, lx: 0.72, ly: 0.26, t: 'PINARLAR', s: 'Yeraltından yüzeye çıkış' }] }
-    ],
-    'petrol': [
-      { f: [0.50, 0.30], z: 1.08, p: [{ u: 0.48, v: 0.26, lx: 0.27, ly: 0.24, t: 'YEŞİL HAVZA', s: 'Önceki canlı ve bitki örtüsü' }] },
-      { f: [0.50, 0.54], z: 1.12, p: [{ u: 0.52, v: 0.52, lx: 0.73, ly: 0.26, t: 'GEÇİRİMSİZ KAPAK', s: 'Antiklinal kayaç tuzağı' }] },
-      { f: [0.52, 0.66], z: 1.16, p: [{ u: 0.52, v: 0.68, lx: 0.28, ly: 0.75, t: 'HAM PETROL', s: 'Sıkışmış karanlık organik rezerv' }] },
-      { f: [0.50, 0.50], z: 1.04, p: [{ u: 0.52, v: 0.66, lx: 0.72, ly: 0.75, t: 'A’LÂ 87:4-5', s: 'Karanlık çör çöpe dönüşüm' }] }
-    ],
-    'irem': [
-      { f: [0.50, 0.36], z: 1.08, p: [{ u: 0.50, v: 0.30, lx: 0.27, ly: 0.24, t: 'SÜTUNLU İREM', s: 'Fecr 89:7 · yükselen sütunlar' }] },
-      { f: [0.50, 0.62], z: 1.14, p: [{ u: 0.48, v: 0.65, lx: 0.28, ly: 0.75, t: 'GÖMÜLÜ KATMAN', s: 'Kum altındaki antik yapı temelleri' }] },
-      { f: [0.58, 0.48], z: 1.10, p: [{ u: 0.64, v: 0.48, lx: 0.73, ly: 0.27, t: 'ARABİSTAN ÇÖLÜ', s: 'Ubar / Şisr kazı analojisi' }] },
-      { f: [0.50, 0.48], z: 1.04, p: [{ u: 0.50, v: 0.35, lx: 0.72, ly: 0.74, t: 'ZAMANLA ÖRTÜLEN ŞEHİR', s: 'Kum tabakaları altında izler' }] }
-    ],
-    'firavun': [
-      { f: [0.28, 0.46], z: 1.12, p: [{ u: 0.26, v: 0.42, lx: 0.26, ly: 0.26, t: 'KIZILDENİZ', s: 'Suların kapandığı kıyı kesiti' }] },
-      { f: [0.66, 0.48], z: 1.14, p: [{ u: 0.68, v: 0.46, lx: 0.73, ly: 0.26, t: 'KRALLAR VADİSİ', s: '1881 / 1898 kraliyet buluntuları' }] },
-      { f: [0.52, 0.56], z: 1.06, p: [{ u: 0.62, v: 0.60, lx: 0.72, ly: 0.75, t: 'KORUNAN BEDEN', s: 'Yûnus 10:92 · tarihsel ibret' }] }
-    ],
-    'genisleme': [
-      { f: [0.50, 0.46], z: 1.04, p: [{ u: 0.50, v: 0.44, lx: 0.27, ly: 0.25, t: 'ZÂRİYÂT 51:47', s: '“Elbette genişleticiyiz”' }] },
-      { f: [0.46, 0.50], z: 1.12, p: [{ u: 0.42, v: 0.50, lx: 0.27, ly: 0.74, t: 'GÖKADALAR', s: 'Birbirinden uzaklaşan uzay dokusu' }] },
-      { f: [0.58, 0.42], z: 1.10, p: [{ u: 0.64, v: 0.36, lx: 0.73, ly: 0.26, t: '1929 · HUBBLE', s: 'Gözlemle doğrulanan genişleme' }] }
-    ],
-    'yorunge': [
-      { f: [0.50, 0.46], z: 1.05, p: [{ u: 0.50, v: 0.46, lx: 0.27, ly: 0.25, t: 'FELEK', s: 'Yâsîn 36:40 · kendi yörüngesi' }] },
-      { f: [0.60, 0.44], z: 1.12, p: [{ u: 0.62, v: 0.42, lx: 0.73, ly: 0.27, t: 'GALAKTİK HAREKET', s: 'Güneş’in de kendi rotası var' }] }
-    ],
-    'pulsar': [
-      { f: [0.50, 0.46], z: 1.06, p: [{ u: 0.50, v: 0.46, lx: 0.28, ly: 0.25, t: 'TÂRIK 86:1-3', s: '“Vuran, kapıyı çalan” yıldız' }] },
-      { f: [0.60, 0.36], z: 1.14, p: [{ u: 0.62, v: 0.34, lx: 0.73, ly: 0.27, t: 'DÜZENLİ VURUŞ', s: '1967 · radyo sinyal demeti' }] }
-    ],
-    'zaman': [
-      { f: [0.50, 0.48], z: 1.05, p: [{ u: 0.50, v: 0.48, lx: 0.28, ly: 0.26, t: 'YEVM', s: 'Gün veya uzun zaman dönemi' }] },
-      { f: [0.58, 0.42], z: 1.12, p: [{ u: 0.64, v: 0.40, lx: 0.73, ly: 0.74, t: 'GÖRELİLİK', s: 'Zaman gözlemciye göre değişir' }] }
-    ],
-    'on-lob': [
-      { f: [0.38, 0.44], z: 1.12, p: [{ u: 0.34, v: 0.42, lx: 0.27, ly: 0.25, t: 'ÖN LOB · NÂSİYE', s: 'Alak 96:15-16 · karar ve planlama' }] },
-      { f: [0.54, 0.48], z: 1.06, p: [{ u: 0.52, v: 0.48, lx: 0.73, ly: 0.74, t: 'SİNİR AĞI', s: 'Prefrontal korteks bağlantıları' }] }
-    ],
-    'parmak-izi': [
-      { f: [0.50, 0.48], z: 1.08, p: [{ u: 0.50, v: 0.48, lx: 0.27, ly: 0.25, t: 'BENÂN · PARMAK UCU', s: 'Kıyâme 75:4 · benzersiz kıvrımlar' }] },
-      { f: [0.56, 0.56], z: 1.14, p: [{ u: 0.58, v: 0.56, lx: 0.73, ly: 0.74, t: 'KİŞİYE ÖZGÜ', s: 'Bireysel iz yapısı' }] }
-    ],
-    'hiyeroglif': [
-      { f: [0.50, 0.46], z: 1.08, p: [{ u: 0.50, v: 0.34, lx: 0.27, ly: 0.25, t: 'ANTİK KABARTMA', s: 'Üç katmanlı taş yazıt analojisi' }] },
-      { f: [0.50, 0.62], z: 1.12, p: [{ u: 0.50, v: 0.66, lx: 0.73, ly: 0.75, t: '1822 ÇÖZÜM', s: 'Dilin yeniden okunması' }] }
-    ],
-    'ari': [
-      { f: [0.50, 0.46], z: 1.06, p: [{ u: 0.50, v: 0.46, lx: 0.27, ly: 0.25, t: 'İŞÇİ ARILAR', s: 'Nahl 16:68-69 · dişi kip fiiller' }] },
-      { f: [0.60, 0.58], z: 1.12, p: [{ u: 0.62, v: 0.60, lx: 0.73, ly: 0.75, t: 'PETEK GEOMETRİSİ', s: 'Altıgen verimli mimari' }] }
-    ],
-    'korunmusluk': [
-      { f: [0.50, 0.48], z: 1.05, p: [{ u: 0.50, v: 0.44, lx: 0.28, ly: 0.25, t: 'ERKEN MUSHAFLAR', s: 'Hicr 15:9 · ilk yüzyıl yazmaları' }] },
-      { f: [0.58, 0.56], z: 1.10, p: [{ u: 0.60, v: 0.60, lx: 0.73, ly: 0.74, t: 'KARBON TESTİ', s: 'Parşömen tarih aralıkları' }] }
-    ]
-  };
+  const VARIANT_VIEWS = [
+    null,
+    { f: [0.30, 0.36], z: 1.24, objPos: '24% 30%', cssFilter: 'contrast(1.08) saturate(0.88) brightness(0.96)' },
+    { f: [0.70, 0.38], z: 1.28, objPos: '78% 34%', cssFilter: 'contrast(1.12) sepia(0.18) brightness(0.95)' },
+    { f: [0.50, 0.72], z: 1.26, objPos: '50% 80%', cssFilter: 'contrast(1.18) brightness(0.90) saturate(0.94)' },
+    { f: [0.32, 0.64], z: 1.30, objPos: '28% 68%', cssFilter: 'contrast(1.14) sepia(0.12) brightness(0.98)' },
+    { f: [0.66, 0.52], z: 1.18, objPos: '70% 50%', cssFilter: 'contrast(1.10) saturate(0.82) brightness(1.02)' }
+  ];
 
-  function getStepSpec(id, stepIdx, stepMeta) {
-    const isEn = document.documentElement.lang === 'en';
-    const list = CURATED[id];
-    const cleanT = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
-    const cleanS = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 44);
-    if (list && list.length) {
-      const base = list[Math.min(stepIdx, list.length - 1)];
-      if (!isEn) return base;
-      // İngilizce sayfalarda Türkçe etiket sızmasın; kamera ve pin koordinatları korunur
-      const first = (base.p && base.p[0]) || { u: base.f[0], v: base.f[1], lx: 0.27, ly: 0.25 };
-      return {
-        f: base.f,
-        z: base.z,
-        p: cleanT ? [{ u: first.u, v: first.v, lx: first.lx, ly: first.ly, t: cleanT, s: cleanS }] : []
-      };
+  function hasBespokePlate(id, stepIdx) {
+    if (SACRED_IDS.has(id)) return false;
+    if (stepIdx <= 0) return true;
+    const set = window.KM_ADIM_SET;
+    if (set && typeof set.has === 'function') {
+      return set.has(`${id}-${stepIdx + 1}`);
     }
-    // Diğer konular için SAHNE_METIN'den deterministik sinematik odak & etiket
-    const angles = [
-      { f: [0.48, 0.46], z: 1.04, u: 0.46, v: 0.44, lx: 0.27, ly: 0.25 },
-      { f: [0.55, 0.44], z: 1.10, u: 0.58, v: 0.44, lx: 0.73, ly: 0.26 },
-      { f: [0.45, 0.54], z: 1.12, u: 0.42, v: 0.56, lx: 0.27, ly: 0.74 },
-      { f: [0.54, 0.54], z: 1.09, u: 0.56, v: 0.58, lx: 0.73, ly: 0.74 }
-    ];
-    const a = angles[stepIdx % angles.length];
+    return false;
+  }
+
+  function getStepAssets(id, stepIdx) {
+    const kmRoot = window.KM_ROOT || './';
+    if (SACRED_IDS.has(id)) return { img: '', depth: '', variant: 0 };
+    const baseImg = (typeof KRESIM !== 'undefined' && KRESIM[id]) ? KRESIM[id] : `${kmRoot}gorseller/konu/${id}.webp`;
+    const baseDepth = `${kmRoot}gorseller/depth/${id}.webp`;
+    if (stepIdx <= 0) {
+      return { img: baseImg, depth: baseDepth, variant: 0 };
+    }
+    if (!hasBespokePlate(id, stepIdx)) {
+      return { img: baseImg, depth: baseDepth, variant: ((stepIdx - 1) % 5) + 1 };
+    }
+    const sno = stepIdx + 1;
     return {
-      f: a.f,
-      z: a.z,
-      p: cleanT ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: cleanT, s: cleanS }] : []
+      img: `${kmRoot}gorseller/adim/${id}-${sno}.webp`,
+      depth: `${kmRoot}gorseller/depth/adim/${id}-${sno}.webp`,
+      variant: 0
     };
   }
 
-  function buildSacredSvg() {
-    const rays = [];
-    for (let i = 0; i < 8; i++) {
-      const ang = i * 45;
-      rays.push(`<rect x="120" y="120" width="160" height="160" fill="none" stroke="rgba(224,178,98,0.38)" stroke-width="1" transform="rotate(${ang} 200 200)"/>`);
+  function getStepSpec(id, stepIdx, stepMeta) {
+    const isEn = document.documentElement.lang === 'en';
+    const data = window.KM_STEPS_DATA && window.KM_STEPS_DATA[id];
+    const variant = (!SACRED_IDS.has(id) && stepIdx > 0 && !hasBespokePlate(id, stepIdx))
+      ? ((stepIdx - 1) % 5) + 1
+      : 0;
+    const vv = variant ? VARIANT_VIEWS[variant] : null;
+    if (data && data.length) {
+      const base = data[Math.min(stepIdx, data.length - 1)];
+      const pins = (base.p || []).map(item => ({
+        u: item.u, v: item.v, lx: item.lx, ly: item.ly,
+        t: isEn ? (item.te || item.t) : item.t,
+        s: isEn ? (item.se || item.s) : item.s
+      }));
+      return {
+        f: vv ? vv.f.slice() : (base.f || [0.5, 0.48]),
+        z: vv ? Math.max(base.z || 1.05, vv.z) : (base.z || 1.05),
+        p: pins,
+        variant
+      };
     }
-    return `<svg class="dio-sacred-svg" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="184" fill="none" stroke="rgba(224,178,98,0.22)" stroke-width="1" stroke-dasharray="3 7"/>
-      <circle cx="200" cy="200" r="144" fill="none" stroke="rgba(224,178,98,0.32)" stroke-width="1.2"/>
-      <circle cx="200" cy="200" r="113" fill="none" stroke="rgba(224,178,98,0.18)" stroke-width="1"/>
-      ${rays.join('')}
-      <circle cx="200" cy="200" r="76" fill="none" stroke="rgba(224,178,98,0.28)" stroke-width="1"/>
-    </svg>`;
+    const cleanT = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
+    const cleanS = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 42);
+    const angles = [
+      { f: [0.49, 0.46], z: 1.04, u: 0.46, v: 0.44, lx: 0.27, ly: 0.26 },
+      { f: [0.51, 0.46], z: 1.08, u: 0.56, v: 0.44, lx: 0.73, ly: 0.26 },
+      { f: [0.49, 0.52], z: 1.10, u: 0.44, v: 0.54, lx: 0.27, ly: 0.74 },
+      { f: [0.51, 0.50], z: 1.08, u: 0.58, v: 0.52, lx: 0.73, ly: 0.74 }
+    ];
+    const a = angles[stepIdx % angles.length];
+    return {
+      f: vv ? vv.f.slice() : a.f,
+      z: vv ? vv.z : a.z,
+      p: cleanT ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: cleanT, s: cleanS }] : [],
+      variant
+    };
   }
 
-  // WebGL Shader kaynakları
+  // ---- Çift Dokulu WebGL2 3B Katman Ayrıştırmalı Shader ----
   const VS_SRC = `
     attribute vec2 aPos;
     varying vec2 vUv;
@@ -12080,15 +11941,24 @@ demirPage = section;
   const FS_SRC = `
     precision mediump float;
     varying vec2 vUv;
-    uniform sampler2D uImg;
-    uniform sampler2D uDepth;
+    uniform sampler2D uImgA;
+    uniform sampler2D uDepthA;
+    uniform sampler2D uImgB;
+    uniform sampler2D uDepthB;
     uniform vec2 uRes;
-    uniform vec2 uImgSize;
+    uniform vec2 uImgSizeA;
+    uniform vec2 uImgSizeB;
     uniform vec2 uPointer;
-    uniform vec2 uFocus;
-    uniform float uZoom;
+    uniform vec2 uFocusA;
+    uniform vec2 uFocusB;
+    uniform float uZoomA;
+    uniform float uZoomB;
+    uniform float uMix;
+    uniform float uDir;
     uniform float uTime;
     uniform float uStrength;
+    uniform float uVariantA;
+    uniform float uVariantB;
 
     vec2 coverUv(vec2 uv, vec2 res, vec2 imgSize, float zoom, vec2 focus) {
       vec2 screen = res / max(res.y, 1.0);
@@ -12098,44 +11968,99 @@ demirPage = section;
       vec2 scale = sAsp > tAsp ? vec2(1.0, tAsp / sAsp) : vec2(sAsp / tAsp, 1.0);
       vec2 p = (uv - 0.5) * scale / max(zoom, 1.0);
       vec2 fOff = (focus - 0.5) * (1.0 - 1.0 / max(zoom, 1.0)) * 0.85;
-      // Görsel y ekseni ters
       return vec2(0.5 + p.x + fOff.x, 0.5 - p.y + fOff.y);
     }
 
-    float sampDepth(vec2 uv) {
-      return texture2D(uDepth, clamp(uv, 0.002, 0.998)).r;
+    vec4 sampleLayered(sampler2D imgT, sampler2D depT, vec2 baseUv, vec2 shift, float peelOffset, float variant) {
+      float d0 = texture2D(depT, clamp(baseUv, 0.002, 0.998)).r;
+      // 3 katmanlı jeolojik/optik ayrışma (geçiş sırasında ve derinlik-katman varyantlarında)
+      float tier = step(0.34, d0) + step(0.67, d0) - 1.0; // -1, 0, +1
+      float isVar = step(0.5, variant);
+      // Varyant modunda ön/orta/arka katmanları kalıcı olarak hafifçe ayrıştır
+      float varAngle = variant * 1.37;
+      vec2 varExplode = isVar * vec2(sin(varAngle) * 0.019 * tier, cos(varAngle * 0.7) * 0.022 * tier);
+      vec2 peel = vec2(peelOffset * tier * 0.032, peelOffset * (d0 - 0.48) * 0.055) + varExplode;
+      vec2 uv = baseUv - shift * (d0 - 0.34) + peel;
+      float d1 = texture2D(depT, clamp(uv, 0.002, 0.998)).r;
+      uv = baseUv - shift * (mix(d0, d1, 0.65) - 0.34) + peel * 0.85;
+      float d2 = texture2D(depT, clamp(uv, 0.002, 0.998)).r;
+      uv = clamp(baseUv - shift * (d2 - 0.34) + peel * 0.72, 0.002, 0.998);
+      vec3 col = texture2D(imgT, uv).rgb;
+      float eps = 0.006;
+      float dx = texture2D(depT, clamp(uv + vec2(eps, 0.0), 0.002, 0.998)).r - texture2D(depT, clamp(uv - vec2(eps, 0.0), 0.002, 0.998)).r;
+      float dy = texture2D(depT, clamp(uv + vec2(0.0, eps), 0.002, 0.998)).r - texture2D(depT, clamp(uv - vec2(0.0, eps), 0.002, 0.998)).r;
+      vec3 norm = normalize(vec3(-dx * 3.8, dy * 3.8, 1.0));
+      vec3 lightDir = normalize(vec3(0.42 + uPointer.x * 0.75 + sin(uTime * 0.55) * 0.12, 0.52 - uPointer.y * 0.55, 0.85));
+      float spec = pow(max(dot(norm, lightDir), 0.0), 14.0);
+      col += vec3(0.95, 0.77, 0.44) * spec * smoothstep(0.18, 0.85, d2) * 0.095;
+
+      // Bespoke plaka beklenirken (V4.1) katman-analiz optik tonlama ve altın topoğrafik izohipsler
+      if (isVar > 0.5) {
+        float luma = dot(col, vec3(0.299, 0.587, 0.114));
+        float e1 = (d2 - 0.34) / 0.018;
+        float e2 = (d2 - 0.67) / 0.018;
+        float edgeTier = max(exp(-e1 * e1), exp(-e2 * e2));
+        float topoFreq = variant > 3.5 ? 11.0 : 8.5;
+        float topoLine = smoothstep(0.90, 0.985, abs(sin((d2 + sin(uTime * 0.25) * 0.008) * 3.14159265 * topoFreq)));
+        float gradEdge = clamp(length(vec2(dx, dy)) * 5.2, 0.0, 1.0);
+        if (variant < 1.5) {
+          // 1: Soğuk arduvaz-altın derinlik kesiti
+          col = mix(col, vec3(luma * 0.78, luma * 0.92, luma * 1.06), 0.36);
+          col += vec3(0.42, 0.78, 0.82) * edgeTier * 0.18 + vec3(0.90, 0.72, 0.38) * topoLine * 0.10;
+        } else if (variant < 2.5) {
+          // 2: Sıcak kehribar kabartma vurgusu
+          col = mix(col * 1.04, vec3(luma * 1.12, luma * 0.94, luma * 0.74), 0.32);
+          col += vec3(0.94, 0.74, 0.36) * (edgeTier * 0.22 + gradEdge * 0.16);
+        } else if (variant < 3.5) {
+          // 3: Yüksek kontrast obsidyen tabaka röntgeni
+          col = pow(max(col, vec3(0.001)), vec3(1.18)) * 0.94;
+          col = mix(col, vec3(luma * 0.82, luma * 0.86, luma * 0.94), 0.28);
+          col += vec3(0.92, 0.74, 0.40) * (topoLine * 0.15 + edgeTier * 0.26);
+        } else if (variant < 4.5) {
+          // 4: Altın topoğrafik katman ayrımı
+          col = mix(col, vec3(luma * 1.04, luma * 0.95, luma * 0.82), 0.24);
+          col += vec3(0.95, 0.78, 0.42) * (topoLine * 0.18 + edgeTier * 0.20 + gradEdge * 0.12);
+        } else {
+          // 5: Genişletilmiş sentez görünümü (sakin arduvaz-kehribar)
+          col = mix(col, vec3(luma * 0.88, luma * 0.92, luma * 0.98), 0.30);
+          col += vec3(0.88, 0.72, 0.44) * (edgeTier * 0.16 + spec * 0.25);
+        }
+        // Katmanlar arası zarif derinlik gölge dikişi
+        col *= 1.0 - edgeTier * 0.10;
+      }
+      return vec4(col, d2);
     }
 
     void main() {
-      vec2 baseUv = coverUv(vUv, uRes, uImgSize, uZoom, uFocus);
-      float d0 = sampDepth(baseUv);
-      vec2 drift = vec2(sin(uTime * 0.42) * 0.0045, cos(uTime * 0.31) * 0.003);
+      vec2 drift = vec2(sin(uTime * 0.48) * 0.0055, cos(uTime * 0.35) * 0.0038);
       vec2 shift = (uPointer + drift) * uStrength;
 
-      // 5-tap iteratif derinlik-paralaks yer değiştirmesi (yırtılmasız, net ön/arka ayrımı)
-      vec2 uv = baseUv - shift * (d0 - 0.34);
-      float d1 = sampDepth(uv);
-      uv = baseUv - shift * (mix(d0, d1, 0.65) - 0.34);
-      float d2 = sampDepth(uv);
-      uv = baseUv - shift * (d2 - 0.34);
-      uv = clamp(uv, 0.002, 0.998);
+      float m = clamp(uMix, 0.0, 1.0);
+      float breathe = sin(uTime * 0.8) * 0.008;
+      vec2 uvB = coverUv(vUv, uRes, uImgSizeB, uZoomB * (1.0 + breathe), uFocusB);
+      vec4 resB = sampleLayered(uImgB, uDepthB, uvB, shift, (1.0 - m) * -uDir, uVariantB);
 
-      vec3 col = texture2D(uImg, uv).rgb;
-      // Hafif kenarlarda renk derinliği + yumuşak altın ışık eğimi (sonlu fark normali)
-      float eps = 0.006;
-      float dx = sampDepth(uv + vec2(eps, 0.0)) - sampDepth(uv - vec2(eps, 0.0));
-      float dy = sampDepth(uv + vec2(0.0, eps)) - sampDepth(uv - vec2(0.0, eps));
-      vec3 norm = normalize(vec3(-dx * 3.8, dy * 3.8, 1.0));
-      vec3 lightDir = normalize(vec3(0.45 + uPointer.x * 0.75, 0.52 - uPointer.y * 0.55, 0.85));
-      float spec = pow(max(dot(norm, lightDir), 0.0), 14.0);
-      float rim = smoothstep(0.18, 0.85, d2);
-      col += vec3(0.95, 0.76, 0.42) * spec * rim * 0.085;
+      vec3 col = resB.rgb;
+      if (m < 0.998) {
+        vec2 uvA = coverUv(vUv, uRes, uImgSizeA, uZoomA * (1.0 + breathe), uFocusA);
+        vec4 resA = sampleLayered(uImgA, uDepthA, uvA, shift, m * uDir, uVariantA);
+        // Derinlik temelli katman geçiş eğrisi
+        float cut = smoothstep(m - 0.22, m + 0.22, (1.0 - resB.a) * 0.42 + m * 0.58 + (vUv.x - 0.5) * 0.10 * uDir);
+        float blend = smoothstep(0.0, 1.0, m);
+        col = mix(resA.rgb, resB.rgb, clamp(blend * 0.78 + cut * 0.22, 0.0, 1.0));
+        // Altın topoğrafik katman ayrıştırma tarama ışığı
+        float scanMask = sin(m * 3.14159265);
+        float cD = (resB.a - m) / 0.052;
+        float contour = exp(-cD * cD);
+        float wD = ((uDir > 0.0 ? vUv.x : 1.0 - vUv.x) - m) / 0.06;
+        float wave = exp(-wD * wD);
+        col += vec3(0.92, 0.72, 0.38) * (contour * 0.28 + wave * 0.16) * scanMask;
+      }
 
       // Sinematik obsidyen kenar vinyeti
       vec2 vig = vUv - 0.5;
-      float vf = 1.0 - dot(vig, vig) * 0.72;
-      col *= clamp(vf, 0.42, 1.04);
-
+      float vf = 1.0 - dot(vig, vig) * 0.68;
+      col *= clamp(vf, 0.44, 1.05);
       gl_FragColor = vec4(col, 1.0);
     }
   `;
@@ -12144,10 +12069,7 @@ demirPage = section;
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      gl.deleteShader(sh);
-      return null;
-    }
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
     return sh;
   }
 
@@ -12157,17 +12079,13 @@ demirPage = section;
     try { gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts); }
     catch (e) { gl = null; }
     if (!gl) return null;
-
     const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
     if (!vs || !fs) return null;
     const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
-      return null;
+      gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs); return null;
     }
     gl.useProgram(prog);
 
@@ -12179,11 +12097,13 @@ demirPage = section;
     gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
 
     const U = {};
-    ['uImg', 'uDepth', 'uRes', 'uImgSize', 'uPointer', 'uFocus', 'uZoom', 'uTime', 'uStrength'].forEach(k => {
+    ['uImgA','uDepthA','uImgB','uDepthB','uRes','uImgSizeA','uImgSizeB','uPointer','uFocusA','uFocusB','uZoomA','uZoomB','uMix','uDir','uTime','uStrength','uVariantA','uVariantB'].forEach(k => {
       U[k] = gl.getUniformLocation(prog, k);
     });
-    gl.uniform1i(U.uImg, 0);
-    gl.uniform1i(U.uDepth, 1);
+    gl.uniform1i(U.uImgA, 0);
+    gl.uniform1i(U.uDepthA, 1);
+    gl.uniform1i(U.uImgB, 2);
+    gl.uniform1i(U.uDepthB, 3);
 
     const makeTex = (unit, fillByte) => {
       const t = gl.createTexture();
@@ -12193,16 +12113,16 @@ demirPage = section;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      const px = new Uint8Array([fillByte, fillByte, fillByte, 255]);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([fillByte, fillByte, fillByte, 255]));
       return t;
     };
-    const texImg = makeTex(0, 10);
-    const texDepth = makeTex(1, 110);
+    const texImgA = makeTex(0, 10), texDepthA = makeTex(1, 110);
+    const texImgB = makeTex(2, 10), texDepthB = makeTex(3, 110);
 
     return {
-      gl, prog, U, texImg, texDepth,
+      gl, prog, U, texImgA, texDepthA, texImgB, texDepthB,
       upload(unit, tex, imgEl) {
+        if (!imgEl) return;
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -12210,12 +12130,9 @@ demirPage = section;
       },
       destroy() {
         try {
-          gl.deleteTexture(texImg);
-          gl.deleteTexture(texDepth);
-          gl.deleteBuffer(buf);
-          gl.deleteProgram(prog);
-          gl.deleteShader(vs);
-          gl.deleteShader(fs);
+          [texImgA, texDepthA, texImgB, texDepthB].forEach(t => gl.deleteTexture(t));
+          gl.deleteBuffer(buf); gl.deleteProgram(prog);
+          gl.deleteShader(vs); gl.deleteShader(fs);
           const ext = gl.getExtension('WEBGL_lose_context');
           if (ext) ext.loseContext();
         } catch (e) {}
@@ -12223,11 +12140,296 @@ demirPage = section;
     };
   }
 
+  // ---- 60fps Konu & Adım Duyarlı Canlı Bilimsel Hareket Katmanı (.dio-fx) ----
+  function drawLiveFx(ctx, W, H, t, id, stepIdx) {
+    ctx.clearRect(0, 0, W, H);
+    if (!W || !H) return;
+    ctx.save();
+    const gold = '229,182,100';
+    const cyan = '136,220,224';
+
+    if (id === 'direksiz') {
+      const cx = W * 0.5, gy = H * 0.86;
+      if (stepIdx === 3) {
+        // Adım 4: görünmeyen dikey altın kuvvet sütunları (katman arası akış)
+        for (let i = 0; i < 5; i++) {
+          const x = W * (0.20 + i * 0.15);
+          const g = ctx.createLinearGradient(x, gy, x, H * 0.18);
+          g.addColorStop(0, `rgba(${gold},0.0)`);
+          g.addColorStop(0.5, `rgba(${gold},${(0.14 + 0.08 * Math.sin(t * 1.8 + i)).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${cyan},0.0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(x - 10, H * 0.16, 20, gy - H * 0.16);
+          const py = gy - ((t * 48 + i * 62) % (gy - H * 0.18));
+          ctx.beginPath(); ctx.arc(x, py, 2.2, 0, 6.283);
+          ctx.fillStyle = `rgba(255,235,180,0.68)`; ctx.fill();
+        }
+      } else if (stepIdx === 4) {
+        // Adım 5: Dünya ve Mars etrafında nabız atan çekim alanı halkaları
+        for (let k = 0; k < 3; k++) {
+          const r = Math.min(W, H) * (0.16 + ((t * 0.14 + k * 0.33) % 1) * 0.24);
+          const a = (1 - ((t * 0.14 + k * 0.33) % 1)) * 0.28;
+          ctx.strokeStyle = `rgba(${gold},${a.toFixed(3)})`; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(W * 0.34, H * 0.50, r, 0, 6.283); ctx.stroke();
+        }
+      } else {
+        // Atmosferik denge yayları ve akan ışık noktaları
+        for (let i = 0; i < 3; i++) {
+          const R = Math.max(W * 0.55, H * 0.9) + i * 28;
+          ctx.strokeStyle = `rgba(${i === 0 ? gold : cyan},${(0.16 - i * 0.03).toFixed(3)})`;
+          ctx.lineWidth = i === 0 ? 1.5 : 1;
+          ctx.beginPath(); ctx.arc(cx, H * 0.94 + R * 0.65, R, Math.PI * 1.18, Math.PI * 1.82); ctx.stroke();
+          const ang = Math.PI * (1.22 + ((t * 0.06 + i * 0.31) % 0.56));
+          const px = cx + Math.cos(ang) * R, py = H * 0.94 + R * 0.65 + Math.sin(ang) * R;
+          if (py > 0 && py < H) {
+            ctx.beginPath(); ctx.arc(px, py, 2.5, 0, 6.283);
+            ctx.fillStyle = `rgba(255,232,175,0.75)`; ctx.fill();
+          }
+        }
+      }
+    } else if (id === 'dag-hareket') {
+      // Yüksekte kayan bulut akımları + derinlikte manto konveksiyon okları
+      for (let i = 0; i < 4; i++) {
+        const x = ((t * (28 + i * 9) + i * W * 0.28) % (W + 180)) - 90;
+        const y = H * (0.19 + (i % 2) * 0.09);
+        const cg = ctx.createLinearGradient(x - 70, y, x + 70, y);
+        cg.addColorStop(0, 'rgba(255,245,220,0)');
+        cg.addColorStop(0.5, 'rgba(255,245,220,0.16)');
+        cg.addColorStop(1, 'rgba(255,245,220,0)');
+        ctx.fillStyle = cg; ctx.fillRect(x - 70, y - 5, 140, 10);
+      }
+      // Derin tektonik kayma vektörleri
+      const my = H * 0.80;
+      for (let i = 0; i < 5; i++) {
+        const dir = stepIdx === 4 ? (i < 2 ? -1 : 1) : 1;
+        const px = ((t * 24 * dir + i * W * 0.22 + W * 4) % (W + 40)) - 20;
+        ctx.strokeStyle = `rgba(242,162,82,0.46)`; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(px - 10 * dir, my - 4); ctx.lineTo(px, my); ctx.lineTo(px - 10 * dir, my + 4);
+        ctx.stroke();
+      }
+    } else if (id === 'pulsar') {
+      const cx = W * 0.50, cy = H * 0.48;
+      const ang = t * 1.9;
+      for (let s = 0; s < 2; s++) {
+        const a = ang + s * Math.PI;
+        const g = ctx.createLinearGradient(cx, cy, cx + Math.cos(a) * W * 0.48, cy + Math.sin(a) * W * 0.48);
+        g.addColorStop(0, `rgba(255,242,205,0.42)`);
+        g.addColorStop(1, `rgba(${cyan},0)`);
+        ctx.strokeStyle = g; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * W * 0.48, cy + Math.sin(a) * W * 0.48); ctx.stroke();
+      }
+      for (let k = 0; k < 3; k++) {
+        const p = ((t * 0.55 + k * 0.33) % 1);
+        ctx.strokeStyle = `rgba(${gold},${((1 - p) * 0.32).toFixed(3)})`; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, 18 + p * Math.min(W, H) * 0.38, 0, 6.283); ctx.stroke();
+      }
+    } else if (id === 'tavan' || id === 'geri-donduren') {
+      // Süzülen meteor çizgisi / radyo dalgası yayları
+      if (id === 'tavan') {
+        const p = (t * 0.42) % 1;
+        if (p < 0.55) {
+          const k = p / 0.55;
+          const mx = W * (0.85 - k * 0.38), my = H * (0.12 + k * 0.24);
+          const g = ctx.createLinearGradient(mx + 64, my - 40, mx, my);
+          g.addColorStop(0, 'rgba(255,215,140,0)');
+          g.addColorStop(1, `rgba(255,235,180,${((1 - k) * 0.92).toFixed(3)})`);
+          ctx.strokeStyle = g; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(mx + 64, my - 40); ctx.lineTo(mx, my); ctx.stroke();
+        }
+      } else {
+        for (let k = 0; k < 4; k++) {
+          const p = (t * 0.38 + k * 0.25) % 1;
+          ctx.strokeStyle = `rgba(${gold},${((1 - p) * 0.28).toFixed(3)})`; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(W * 0.24, H * 0.78, 22 + p * W * 0.55, Math.PI * 1.15, Math.PI * 1.92); ctx.stroke();
+        }
+      }
+    } else if (id === 'berzah' || id === 'dalga') {
+      // Canlı haloklin / iç dalga titreşimi
+      const yMid = id === 'berzah' ? H * 0.52 : H * (0.34 + stepIdx * 0.08);
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 16) {
+          const y = yMid + i * 22 + Math.sin(x * 0.016 - t * (1.2 + i * 0.3) + i) * (7 + i * 3);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = i === 0 ? `rgba(${gold},0.28)` : `rgba(${cyan},0.16)`;
+        ctx.lineWidth = i === 0 ? 1.5 : 1;
+        ctx.stroke();
+      }
+    } else if (id === 'yorunge' || id === 'yuvarlak' || id === 'genisleme' || id === 'ayrilma' || id === 'zaman') {
+      const cx = W * 0.5, cy = H * 0.5;
+      for (let k = 0; k < 2; k++) {
+        const rx = W * (0.24 + k * 0.14), ry = H * (0.16 + k * 0.10);
+        ctx.strokeStyle = `rgba(${gold},${(0.16 - k * 0.05).toFixed(3)})`; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, -0.22 + k * 0.18, 0, 6.283); ctx.stroke();
+        const ang = t * (0.45 - k * 0.18) + k * 2.1;
+        const px = cx + Math.cos(ang) * rx * Math.cos(-0.22 + k * 0.18) - Math.sin(ang) * ry * Math.sin(-0.22 + k * 0.18);
+        const py = cy + Math.cos(ang) * rx * Math.sin(-0.22 + k * 0.18) + Math.sin(ang) * ry * Math.cos(-0.22 + k * 0.18);
+        ctx.beginPath(); ctx.arc(px, py, 3.0, 0, 6.283);
+        ctx.fillStyle = `rgba(255,232,178,0.82)`; ctx.fill();
+      }
+    } else if (id === 'parmak-izi' || id === 'firavun' || id === 'korunmusluk' || id === 'hiyeroglif' || id === 'dag-kazik') {
+      // Zarif altın lazer/optik tarama çizgisi (biyometrik / radyografi / jeolojik derinlik)
+      const sy = H * (0.14 + (0.5 + 0.5 * Math.sin(t * 0.85)) * 0.72);
+      const sg = ctx.createLinearGradient(0, sy - 18, 0, sy + 18);
+      sg.addColorStop(0, `rgba(${gold},0)`);
+      sg.addColorStop(0.5, `rgba(${gold},0.16)`);
+      sg.addColorStop(1, `rgba(${gold},0)`);
+      ctx.fillStyle = sg; ctx.fillRect(0, sy - 18, W, 36);
+      ctx.strokeStyle = `rgba(${gold},0.42)`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(W * 0.08, sy); ctx.lineTo(W * 0.92, sy); ctx.stroke();
+    } else if (id === 'ari') {
+      // Altın 8-şekilli dans izi
+      const cx = W * 0.5, cy = H * 0.52, rx = Math.min(W, H) * 0.18, ry = rx * 0.45;
+      const p = t * 1.1;
+      ctx.strokeStyle = `rgba(${gold},0.22)`; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * 6.283;
+        const x = cx + Math.sin(a) * rx, y = cy + Math.sin(a * 2) * ry;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + Math.sin(p) * rx, cy + Math.sin(p * 2) * ry, 4, 0, 6.283);
+      ctx.fillStyle = `rgba(255,234,175,0.9)`; ctx.fill();
+    } else if (id === 'on-lob' || id === 'aci' || id === 'uyku') {
+      // Sinir atımı / işitme perdesi dalga akışı
+      const y0 = H * 0.52;
+      for (let k = 0; k < 2; k++) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 12) {
+          const damp = id === 'uyku' && x > W * 0.55 ? Math.exp(-(x - W * 0.55) * 0.015) : 1;
+          const y = y0 + (k - 0.5) * 28 + Math.sin(x * 0.032 - t * 2.8 + k * 1.6) * 14 * damp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${k === 0 ? gold : cyan},0.24)`; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    } else {
+      // Evrensel zarif altın optik halka nefesi
+      const cx = W * 0.5, cy = H * 0.5;
+      const r = Math.min(W, H) * (0.34 + 0.015 * Math.sin(t * 1.1));
+      ctx.strokeStyle = `rgba(${gold},0.13)`; ctx.lineWidth = 1;
+      ctx.setLineDash([4, 10]);
+      ctx.beginPath(); ctx.arc(cx, cy, r, t * 0.08, t * 0.08 + 6.283); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  // ---- Dini Hassasiyet: 6 Farklı Canlı Fotoğrafsız Kutsal Geometri Kompozisyonu ----
+  function drawSacredScene(ctx, W, H, t, id, stepIdx) {
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
+    const bg = ctx.createRadialGradient(cx, cy, R * 0.08, cx, cy, Math.max(W, H) * 0.65);
+    bg.addColorStop(0, stepIdx === 3 && id === 'kevser' ? 'rgba(229,182,100,0.22)' : 'rgba(196,142,68,0.14)');
+    bg.addColorStop(0.55, 'rgba(20,17,14,0.88)');
+    bg.addColorStop(1, '#06070B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(229,182,100,0.34)';
+    ctx.lineWidth = 1.2;
+
+    if (id === 'kevser') {
+      if (stepIdx === 0) {
+        // 3 eş merkezli gayb zaman halkası
+        [0.62, 0.88, 1.16].forEach((m, i) => {
+          ctx.setLineDash(i === 1 ? [5, 7] : []);
+          ctx.beginPath(); ctx.arc(cx, cy, R * m, t * 0.08 * (i % 2 ? -1 : 1), t * 0.08 * (i % 2 ? -1 : 1) + 6.283); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      } else if (stepIdx === 1) {
+        // Sönen tekil kor + sakin altın merkez
+        ctx.beginPath(); ctx.arc(cx - R * 0.42, cy, 7, 0, 6.283);
+        ctx.fillStyle = 'rgba(205,122,82,0.55)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + R * 0.25, cy, R * 0.22, 0, 6.283);
+        ctx.strokeStyle = 'rgba(244,218,162,0.6)'; ctx.stroke();
+      } else if (stepIdx === 2) {
+        // Daralan koyu kafes içinde sarsılmayan iç ışık
+        for (let i = 0; i < 6; i++) {
+          const a = i * Math.PI / 3 + Math.sin(t * 0.6) * 0.04;
+          ctx.strokeStyle = 'rgba(180,145,105,0.28)';
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 1.1, cy + Math.sin(a) * R * 1.1);
+          ctx.lineTo(cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.48); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, 6.283); ctx.strokeStyle = 'rgba(244,218,162,0.75)'; ctx.stroke();
+      } else if (stepIdx === 3) {
+        // Kevser: akan altın yıldız nehir akışı
+        for (let i = 0; i < 24; i++) {
+          const p = (t * 0.18 + i * 0.045) % 1;
+          const x = W * p, y = cy + Math.sin(p * 6.28 + t * 0.8 + i * 0.3) * R * 0.38;
+          ctx.beginPath(); ctx.arc(x, y, 2 + (i % 3) * 1.4, 0, 6.283);
+          ctx.fillStyle = `rgba(245,212,132,${(Math.sin(p * Math.PI) * 0.85).toFixed(3)})`; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.85, 0, 6.283); ctx.stroke();
+      } else if (stepIdx === 4) {
+        // İki parça: solda kesik çizgi, sağda yeşeren altın soy ağacı
+        ctx.strokeStyle = 'rgba(195,120,90,0.6)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx - R * 0.65, cy + R * 0.65); ctx.lineTo(cx - R * 0.65, cy - R * 0.12); ctx.stroke();
+        const branch = (x, y, a, l, d) => {
+          if (!d) return;
+          const nx = x + Math.cos(a) * l, ny = y + Math.sin(a) * l;
+          ctx.strokeStyle = `rgba(229,182,100,${(0.32 + d * 0.14).toFixed(2)})`;
+          ctx.lineWidth = d * 0.85;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+          branch(nx, ny, a - 0.38, l * 0.72, d - 1);
+          branch(nx, ny, a + 0.38, l * 0.72, d - 1);
+        };
+        branch(cx + R * 0.55, cy + R * 0.68, -Math.PI / 2, R * 0.52, 4);
+      } else {
+        // Genişleyen küresel ışık düğümleri takımyıldızı
+        const pts = [];
+        for (let i = 0; i < 12; i++) {
+          const a = i * (6.283 / 12) + t * 0.06;
+          const r = R * (0.58 + 0.38 * ((i % 2) * 0.8 + 0.2));
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+        pts.forEach(([x, y], i) => {
+          const [x2, y2] = pts[(i + 5) % pts.length];
+          ctx.strokeStyle = 'rgba(229,182,100,0.22)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.283); ctx.fillStyle = '#F5D68E'; ctx.fill();
+        });
+      }
+    } else {
+      // Tebbet 0..5 — tamamen soyut geometrik ışık sahneleri
+      const spin = t * 0.08 * (stepIdx % 2 ? -1 : 1);
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(spin + i * Math.PI / 4);
+        const s = R * (stepIdx === 4 ? 0.65 + Math.sin(t + i) * 0.08 : 0.76);
+        ctx.strokeStyle = stepIdx === 2 ? 'rgba(228,154,92,0.34)' : 'rgba(229,182,100,0.30)';
+        ctx.strokeRect(-s * 0.5, -s * 0.5, s, s);
+        ctx.restore();
+      }
+      if (stepIdx === 1) {
+        // Kırılan dış halka
+        ctx.strokeStyle = 'rgba(229,182,100,0.58)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.96, 0.4, 5.2); ctx.stroke();
+      } else if (stepIdx === 3) {
+        // Yayılan davet halkaları
+        for (let k = 0; k < 3; k++) {
+          const p = (t * 0.35 + k * 0.33) % 1;
+          ctx.strokeStyle = `rgba(229,182,100,${((1 - p) * 0.45).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(cx, cy, R * (0.28 + p * 0.95), 0, 6.283); ctx.stroke();
+        }
+      } else if (stepIdx === 5) {
+        // Denge çizgisi
+        ctx.strokeStyle = 'rgba(244,218,162,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(cx - R * 0.85, cy); ctx.lineTo(cx + R * 0.85, cy); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx - R * 0.65, cy, 8, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + R * 0.65, cy, 8, 0, 6.283); ctx.fillStyle = '#E5B664'; ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function createMotes(canvas, theme) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return { draw() {}, resize() {} };
     let W = 0, H = 0;
-    const count = theme === 'cosmic' ? 46 : theme === 'ember' ? 32 : theme === 'ocean' ? 28 : 24;
+    const count = theme === 'cosmic' ? 42 : theme === 'ember' ? 30 : theme === 'ocean' ? 26 : 22;
     const color =
       theme === 'ocean' ? '156,225,220' :
       theme === 'cosmic' ? '245,232,200' :
@@ -12235,11 +12437,10 @@ demirPage = section;
     let seed = 41;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const pts = Array.from({ length: count }, () => ({
-      x: rnd(), y: rnd(), r: 0.7 + rnd() * 2.1,
-      vx: (rnd() - 0.5) * (theme === 'desert' ? 0.014 : 0.006),
+      x: rnd(), y: rnd(), r: 0.7 + rnd() * 2.0,
+      vx: (rnd() - 0.5) * (theme === 'desert' ? 0.015 : 0.006),
       vy: theme === 'ember' ? -(0.008 + rnd() * 0.014) : theme === 'ocean' ? -(0.004 + rnd() * 0.008) : (rnd() - 0.5) * 0.004,
-      a: 0.14 + rnd() * 0.34,
-      ph: rnd() * 6.28
+      a: 0.14 + rnd() * 0.32, ph: rnd() * 6.28
     }));
     return {
       resize(w, h, dpr) {
@@ -12257,12 +12458,10 @@ demirPage = section;
           if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
           if (p.y < -0.05) p.y = 1.05; if (p.y > 1.05) p.y = -0.05;
           const tw = 0.65 + 0.35 * Math.sin(t * 1.4 + p.ph);
-          const x = (p.x + px * 0.025 * (p.r / 2)) * W;
-          const y = (p.y + py * 0.02 * (p.r / 2)) * H;
-          ctx.beginPath();
-          ctx.arc(x, y, p.r, 0, 6.283);
-          ctx.fillStyle = `rgba(${color},${(p.a * tw).toFixed(3)})`;
-          ctx.fill();
+          const x = (p.x + px * 0.024 * (p.r / 2)) * W;
+          const y = (p.y + py * 0.018 * (p.r / 2)) * H;
+          ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.283);
+          ctx.fillStyle = `rgba(${color},${(p.a * tw).toFixed(3)})`; ctx.fill();
         }
       }
     };
@@ -12270,18 +12469,13 @@ demirPage = section;
 
   function coverScreenPoint(u, v, W, H, imgW, imgH, zoom, focus, pointer, strength) {
     if (!W || !H || !imgW || !imgH) return [W * u, H * v];
-    const sAsp = W / Math.max(H, 1);
-    const tAsp = imgW / Math.max(imgH, 1);
-    const sx = sAsp > tAsp ? 1.0 : sAsp / tAsp;
-    const sy = sAsp > tAsp ? tAsp / sAsp : 1.0;
+    const sAsp = W / Math.max(H, 1), tAsp = imgW / Math.max(imgH, 1);
+    const sx = sAsp > tAsp ? 1.0 : sAsp / tAsp, sy = sAsp > tAsp ? tAsp / sAsp : 1.0;
     const fOffX = (focus[0] - 0.5) * (1.0 - 1.0 / Math.max(zoom, 1.0)) * 0.85;
     const fOffY = (focus[1] - 0.5) * (1.0 - 1.0 / Math.max(zoom, 1.0)) * 0.85;
-    // Ters cover-fit
     const pX = u - 0.5 - fOffX + pointer[0] * strength * 0.42;
     const pY = 0.5 - v + fOffY - pointer[1] * strength * 0.42;
-    const vX = (pX * zoom) / sx + 0.5;
-    const vY = 1.0 - ((pY * zoom) / sy + 0.5);
-    return [vX * W, vY * H];
+    return [((pX * zoom) / sx + 0.5) * W, (1.0 - ((pY * zoom) / sy + 0.5)) * H];
   }
 
   function dioramaBaslat(s) {
@@ -12297,41 +12491,164 @@ demirPage = section;
     const N = st.length;
     const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const theme = THEME_MAP[id] || 'cosmic';
+    const isEn = document.documentElement.lang === 'en';
 
-    // Önceki varsa temizle
     const oldDio = sahne.querySelector('.dio-stage');
     if (oldDio) oldDio.remove();
     sahne.classList.add('is-dio');
 
-    // Stage kabuğu
     const stage = document.createElement('div');
     stage.className = 'dio-stage' + (isSacred ? '' : ' is-loading');
-    const isEn = document.documentElement.lang === 'en';
-    const kmRoot = window.KM_ROOT || './';
-    const imgSrc = (!isSacred && KRESIM[id]) ? KRESIM[id] : '';
-    const depthSrc = (!isSacred && imgSrc) ? `${kmRoot}gorseller/depth/${id}.webp` : '';
-
-    let glCanvas = null, glRenderer = null, fallbackImg = null;
     if (isSacred) {
       const arWord = (S.ayet[s.hero[0]] && S.ayet[s.hero[0]].ar.split(' ')[0]) || '';
-      stage.innerHTML = `<div class="dio-sacred">${buildSacredSvg()}<div class="dio-sacred-emblem"><span class="dio-ar" lang="ar" dir="rtl">${esc(arWord)}</span><small>${esc(refOf(s.hero))}</small></div></div><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div>`;
+      stage.innerHTML = `<canvas class="dio-sacred-cv" aria-hidden="true"></canvas><div class="dio-sacred-emblem" style="position:absolute;inset:0;display:grid;place-content:center;z-index:2;pointer-events:none;"><span class="dio-ar" lang="ar" dir="rtl">${esc(arWord)}</span><small>${esc(refOf(s.hero))}</small></div><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div>`;
     } else {
-      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">${isEn ? 'Illustrative 2.5D scientific cutaway' : 'Temsilî 2.5B bilimsel kesit'}</div>`;
+      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-fx" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">${isEn ? 'Illustrative 2.5D multi-step cutaway' : 'Temsilî 2.5B çok adımlı kesit'}</div>`;
     }
     sahne.insertBefore(stage, sahne.firstChild);
 
+    const sacredCanvas = stage.querySelector('.dio-sacred-cv');
+    const sacredCtx = sacredCanvas ? sacredCanvas.getContext('2d') : null;
+    const fxCanvas = stage.querySelector('.dio-fx');
+    const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
     const moteCanvas = stage.querySelector('.dio-mote');
     const motes = createMotes(moteCanvas, theme);
     const linesSvg = stage.querySelector('.dio-lines');
     const pinsBox = stage.querySelector('.dio-pins');
+    const glCanvas = !isSacred ? stage.querySelector('.dio-gl') : null;
+    const glRenderer = glCanvas ? createWebGLRenderer(glCanvas) : null;
 
-    // Kamera & işaretçi yay fiziği (TDZ olmaması için kur()'dan önce tanımlanır)
     let W = 0, H = 0, dpr = 1;
     let ptrTgt = [0, 0], ptr = [0, 0];
-    let focTgt = [0.5, 0.5], foc = [0.5, 0.5];
-    let zoomTgt = 1.04, zoom = 1.04;
+    let focA = [0.5, 0.5], focB = [0.5, 0.5], focTgt = [0.5, 0.5];
+    let zoomA = 1.04, zoomB = 1.04, zoomTgt = 1.04;
+    let varA = 0.0, varB = 0.0;
+    let imgSizeA = [1280, 720], imgSizeB = [1280, 720];
+    let mix = 1.0, morphDir = 1, activeTexIdx = -1, pendingIdx = -1;
     let aktifAdim = -1, pinObjs = [];
     let visible = true, alive = true, raf = 0, lastT = 0;
+    let fallbackA = null, fallbackB = null, useCssFallback = !isSacred && !glRenderer;
+
+    // Adım başına görsel & derinlik önbelleği
+    const imgCache = new Map();
+    const depCache = new Map();
+
+    const loadImg = (url, map, onOk) => {
+      if (!url) return;
+      const existing = map.get(url);
+      if (existing) {
+        if (existing.complete && existing.naturalWidth > 0 && onOk) onOk(existing);
+        return;
+      }
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { if (alive && onOk) onOk(im); };
+      im.onerror = () => {
+        if (!alive || !onOk) return;
+        const fbUrl = (!isSacred && typeof KRESIM !== 'undefined' && KRESIM[id]) ? KRESIM[id] : '';
+        if (fbUrl && url !== fbUrl) {
+          const fb = map.get(fbUrl);
+          if (fb && fb.complete && fb.naturalWidth > 0) { onOk(fb); return; }
+        }
+      };
+      im.src = url;
+      map.set(url, im);
+    };
+
+    const preloadStep = idx => {
+      if (isSacred || idx < 0 || idx >= N) return;
+      const a = getStepAssets(id, idx);
+      loadImg(a.img, imgCache, null);
+      if (glRenderer) loadImg(a.depth, depCache, null);
+    };
+
+    const swapToStep = (k, spec) => {
+      if (isSacred || k < 0 || k >= N) return;
+      const assets = getStepAssets(id, k);
+      pendingIdx = k;
+      morphDir = activeTexIdx < 0 ? 1 : (k >= activeTexIdx ? 1 : -1);
+
+      const applyImg = im => {
+        if (!alive || pendingIdx !== k) return;
+        const firstLoad = activeTexIdx < 0;
+        const nw = im.naturalWidth || 1280, nh = im.naturalHeight || 720;
+
+        if (glRenderer) {
+          if (!firstLoad) {
+            const prevA = getStepAssets(id, activeTexIdx);
+            const prevIm = imgCache.get(prevA.img);
+            const prevDp = depCache.get(prevA.depth);
+            if (prevIm && prevIm.complete && prevIm.naturalWidth > 0) {
+              glRenderer.upload(0, glRenderer.texImgA, prevIm);
+              imgSizeA = [prevIm.naturalWidth, prevIm.naturalHeight];
+            }
+            if (prevDp && prevDp.complete && prevDp.naturalWidth > 0) {
+              glRenderer.upload(1, glRenderer.texDepthA, prevDp);
+            }
+            focA = focB.slice();
+            zoomA = zoomB;
+            varA = varB;
+          } else {
+            glRenderer.upload(0, glRenderer.texImgA, im);
+            imgSizeA = [nw, nh];
+            focA = spec.f.slice();
+            zoomA = spec.z;
+            varA = assets.variant || 0;
+          }
+          glRenderer.upload(2, glRenderer.texImgB, im);
+          imgSizeB = [nw, nh];
+          focB = spec.f.slice();
+          zoomB = spec.z;
+          varB = assets.variant || 0;
+          const dpCached = depCache.get(assets.depth);
+          if (dpCached && dpCached.complete && dpCached.naturalWidth > 0) {
+            glRenderer.upload(3, glRenderer.texDepthB, dpCached);
+            if (firstLoad) glRenderer.upload(1, glRenderer.texDepthA, dpCached);
+          } else {
+            loadImg(assets.depth, depCache, dp => {
+              if (activeTexIdx === k && glRenderer) {
+                glRenderer.upload(3, glRenderer.texDepthB, dp);
+                renderOnce();
+              }
+            });
+          }
+          stage.classList.remove('is-loading');
+        } else if (useCssFallback) {
+          if (!fallbackA) {
+            fallbackA = document.createElement('img');
+            fallbackA.className = 'dio-fallback';
+            fallbackB = document.createElement('img');
+            fallbackB.className = 'dio-fallback';
+            stage.insertBefore(fallbackA, moteCanvas);
+            stage.insertBefore(fallbackB, moteCanvas);
+            if (glCanvas) glCanvas.remove();
+          }
+          if (!firstLoad) fallbackA.src = fallbackB.src;
+          varB = assets.variant || 0;
+          const vv = varB ? VARIANT_VIEWS[varB] : null;
+          fallbackB.style.opacity = '0';
+          fallbackB.style.objectPosition = vv ? vv.objPos : '50% 50%';
+          fallbackB.style.filter = vv ? vv.cssFilter : '';
+          fallbackB.src = assets.img;
+          requestAnimationFrame(() => { if (fallbackB) fallbackB.style.opacity = '1'; });
+          stage.classList.remove('is-loading');
+        }
+
+        activeTexIdx = k;
+        mix = (firstLoad || red) ? 1.0 : 0.0;
+        renderOnce();
+        // Komşu adımları sessizce önbelleğe al
+        preloadStep(k + 1);
+        preloadStep(k - 1);
+      };
+
+      const cached = imgCache.get(assets.img);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        applyImg(cached);
+      } else {
+        loadImg(assets.img, imgCache, applyImg);
+      }
+    };
 
     // Adım gezgini (mevcut .hud, .dz-yuz, .dz-alan, kaydırma ve ok tuşlarını aynen korur)
     let gec = null;
@@ -12342,46 +12659,50 @@ demirPage = section;
     };
     kur(0);
 
-    // Görsel + Derinlik yükleme (WebGL2 veya CSS 3D fallback)
-    let imgW = 1280, imgH = 720, imgReady = false, depthReady = false;
-    let useCssFallback = false;
-    if (!isSacred && imgSrc) {
-      glCanvas = stage.querySelector('.dio-gl');
-      glRenderer = createWebGLRenderer(glCanvas);
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload = () => {
-        imgW = im.naturalWidth || 1280;
-        imgH = im.naturalHeight || 720;
-        imgReady = true;
-        if (glRenderer) {
-          glRenderer.upload(0, glRenderer.texImg, im);
-          stage.classList.remove('is-loading');
-        } else {
-          useCssFallback = true;
-          fallbackImg = document.createElement('img');
-          fallbackImg.className = 'dio-fallback';
-          fallbackImg.src = imgSrc;
-          fallbackImg.alt = '';
-          stage.insertBefore(fallbackImg, moteCanvas);
-          if (glCanvas) glCanvas.remove();
-          stage.classList.remove('is-loading');
-        }
-        renderOnce();
-      };
-      im.src = imgSrc;
-
-      if (glRenderer && depthSrc) {
-        const dp = new Image();
-        dp.decoding = 'async';
-        dp.onload = () => {
-          depthReady = true;
-          if (glRenderer) glRenderer.upload(1, glRenderer.texDepth, dp);
-          renderOnce();
-        };
-        dp.src = depthSrc;
+    // İnteraktif Çoklu Adım Film Şeridi (.dio-strip)
+    const strip = document.createElement('div');
+    strip.className = 'dio-strip';
+    strip.setAttribute('role', 'tablist');
+    strip.setAttribute('aria-label', isEn ? 'Scene steps' : 'Sahne adımları');
+    const thumbs = [];
+    for (let i = 0; i < N; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dio-thumb' + (isSacred ? ' is-sacred' : '') + (i === 0 ? ' is-on' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.setAttribute('aria-label', `${i + 1} / ${N}: ${st[i].t || st[i].n}`);
+      if (isSacred) {
+        btn.innerHTML = `<span class="dio-thumb-n">${i + 1}</span>`;
+      } else {
+        const a = getStepAssets(id, i);
+        const vv = a.variant ? VARIANT_VIEWS[a.variant] : null;
+        const imgStyle = vv
+          ? ` style="object-position:${vv.objPos};transform-origin:${vv.objPos};transform:scale(1.28);filter:${vv.cssFilter}"`
+          : '';
+        btn.innerHTML = `<img src="${a.img}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"${imgStyle}><span class="dio-thumb-n">${i + 1}</span>`;
       }
+      btn.addEventListener('click', () => {
+        if (gec && typeof gec.git === 'function') gec.git(i);
+      });
+      strip.appendChild(btn);
+      thumbs.push(btn);
     }
+    const dzAlan = sahne.querySelector('.dz-alan');
+    if (dzAlan) dzAlan.insertBefore(strip, dzAlan.firstChild);
+
+    const updateStrip = k => {
+      thumbs.forEach((b, i) => {
+        const on = i === k;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      const act = thumbs[k];
+      if (act && strip.scrollWidth > strip.clientWidth) {
+        const target = act.offsetLeft - strip.clientWidth / 2 + act.clientWidth / 2;
+        strip.scrollTo({ left: Math.max(0, target), behavior: red ? 'auto' : 'smooth' });
+      }
+    };
 
     const resize = () => {
       const r = stage.getBoundingClientRect();
@@ -12393,9 +12714,19 @@ demirPage = section;
         glCanvas.height = Math.max(1, Math.floor(H * dpr));
         glRenderer.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
+      if (fxCanvas && fxCtx) {
+        fxCanvas.width = Math.max(1, Math.floor(W * dpr));
+        fxCanvas.height = Math.max(1, Math.floor(H * dpr));
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if (sacredCanvas && sacredCtx) {
+        sacredCanvas.width = Math.max(1, Math.floor(W * dpr));
+        sacredCanvas.height = Math.max(1, Math.floor(H * dpr));
+        sacredCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       if (linesSvg) linesSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       motes.resize(W, H, dpr);
-      updatePins();
+      updatePins(false);
     };
 
     const setStepHud = k => {
@@ -12418,62 +12749,43 @@ demirPage = section;
       pinsBox.innerHTML = '';
       pinObjs = (spec.p || []).map(item => {
         const NS = 'http://www.w3.org/2000/svg';
-        const halo = document.createElementNS(NS, 'path');
-        halo.setAttribute('class', 'dio-leader-halo');
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('class', 'dio-leader');
+        const halo = document.createElementNS(NS, 'path'); halo.setAttribute('class', 'dio-leader-halo');
+        const path = document.createElementNS(NS, 'path'); path.setAttribute('class', 'dio-leader');
         linesSvg.append(halo, path);
-
-        const pin = document.createElement('div');
-        pin.className = 'dio-pin';
-        const dot = document.createElement('div');
-        dot.className = 'dio-dot';
-        const badge = document.createElement('div');
-        badge.className = 'dio-badge';
+        const pin = document.createElement('div'); pin.className = 'dio-pin';
+        const dot = document.createElement('div'); dot.className = 'dio-dot';
+        const badge = document.createElement('div'); badge.className = 'dio-badge';
         badge.innerHTML = `<b>${esc(item.t)}</b>${item.s ? `<span>${esc(item.s)}</span>` : ''}`;
-        pin.append(dot, badge);
-        pinsBox.append(pin);
-
+        pin.append(dot, badge); pinsBox.append(pin);
         return { item, halo, path, dot, badge, ready: false };
       });
-      // Giriş animasyonu için çizgi uzunluklarını sonraki karede tetikle
       requestAnimationFrame(() => updatePins(true));
+      return spec;
     };
 
-    const updatePins = (animateDraw) => {
+    const updatePins = animateDraw => {
       if (!pinObjs.length || !W || !H) return;
-      const strength = red ? 0.0 : (depthReady ? 0.036 : 0.018);
-      const padX = W < 520 ? 78 : 112;
-      const padTop = 78;
-      const padBot = 52;
+      const strength = red ? 0.0 : 0.036;
+      const padX = W < 520 ? 80 : 118, padTop = 78, padBot = 52;
       for (let i = 0; i < pinObjs.length; i++) {
         const o = pinObjs[i];
-        const [rawAx, rawAy] = coverScreenPoint(o.item.u, o.item.v, W, H, imgW, imgH, zoom, foc, ptr, strength);
-        const ax = Math.max(14, Math.min(W - 14, rawAx));
+        const [rawAx, rawAy] = coverScreenPoint(o.item.u, o.item.v, W, H, imgSizeB[0], imgSizeB[1], zoomB, focB, ptr, strength);
+        const ax = Math.max(16, Math.min(W - 16, rawAx));
         const ay = Math.max(54, Math.min(H - 18, rawAy));
-        // Rozeti güvenli sınırlar içinde tut (HUD & ok düğmelerinden uzak)
         const bx = Math.max(padX, Math.min(W - padX, o.item.lx * W + ptr[0] * -6));
         const by = Math.max(padTop, Math.min(H - padBot, o.item.ly * H + ptr[1] * -5));
-        const elbowX = bx + (ax > bx ? Math.min(48, (ax - bx) * 0.35) : -Math.min(48, (bx - ax) * 0.35));
+        const elbowX = bx + (ax > bx ? Math.min(44, (ax - bx) * 0.35) : -Math.min(44, (bx - ax) * 0.35));
         const d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${elbowX.toFixed(1)} ${by.toFixed(1)} L ${bx.toFixed(1)} ${by.toFixed(1)}`;
-        o.halo.setAttribute('d', d);
-        o.path.setAttribute('d', d);
-        o.dot.style.left = ax.toFixed(1) + 'px';
-        o.dot.style.top = ay.toFixed(1) + 'px';
-        o.badge.style.left = bx.toFixed(1) + 'px';
-        o.badge.style.top = by.toFixed(1) + 'px';
+        o.halo.setAttribute('d', d); o.path.setAttribute('d', d);
+        o.dot.style.left = ax.toFixed(1) + 'px'; o.dot.style.top = ay.toFixed(1) + 'px';
+        o.badge.style.left = bx.toFixed(1) + 'px'; o.badge.style.top = by.toFixed(1) + 'px';
         if (animateDraw && !o.ready && !red) {
           o.ready = true;
           try {
             const len = o.path.getTotalLength();
-            o.path.style.strokeDasharray = len;
-            o.path.style.strokeDashoffset = len;
-            o.halo.style.strokeDasharray = len;
-            o.halo.style.strokeDashoffset = len;
-            requestAnimationFrame(() => {
-              o.path.style.strokeDashoffset = '0';
-              o.halo.style.strokeDashoffset = '0';
-            });
+            o.path.style.strokeDasharray = len; o.path.style.strokeDashoffset = len;
+            o.halo.style.strokeDasharray = len; o.halo.style.strokeDashoffset = len;
+            requestAnimationFrame(() => { o.path.style.strokeDashoffset = '0'; o.halo.style.strokeDashoffset = '0'; });
           } catch (e) {}
         }
       }
@@ -12484,43 +12796,50 @@ demirPage = section;
       if (k !== aktifAdim) {
         aktifAdim = k;
         setStepHud(k);
-        rebuildPins(k);
+        updateStrip(k);
+        const spec = rebuildPins(k) || getStepSpec(id, k, st[k]);
+        swapToStep(k, spec);
       }
 
       const lerp = red ? 1.0 : Math.min(1.0, dt * 4.5);
       ptr[0] += (ptrTgt[0] - ptr[0]) * lerp;
       ptr[1] += (ptrTgt[1] - ptr[1]) * lerp;
-      foc[0] += (focTgt[0] - foc[0]) * (red ? 1.0 : Math.min(1.0, dt * 2.8));
-      foc[1] += (focTgt[1] - foc[1]) * (red ? 1.0 : Math.min(1.0, dt * 2.8));
-      zoom += (zoomTgt - zoom) * (red ? 1.0 : Math.min(1.0, dt * 2.6));
+      if (mix < 1.0) {
+        mix = red ? 1.0 : Math.min(1.0, mix + dt / 0.68);
+      }
+      const easeMix = 1.0 - Math.pow(1.0 - mix, 3);
 
-      if (glRenderer && imgReady) {
-        const gl = glRenderer.gl;
-        const U = glRenderer.U;
+      if (isSacred && sacredCtx) {
+        drawSacredScene(sacredCtx, W, H, red ? 0 : tSec, id, k);
+      } else if (glRenderer && activeTexIdx >= 0) {
+        const gl = glRenderer.gl, U = glRenderer.U;
         gl.useProgram(glRenderer.prog);
         gl.uniform2f(U.uRes, glCanvas.width, glCanvas.height);
-        gl.uniform2f(U.uImgSize, imgW, imgH);
+        gl.uniform2f(U.uImgSizeA, imgSizeA[0], imgSizeA[1]);
+        gl.uniform2f(U.uImgSizeB, imgSizeB[0], imgSizeB[1]);
         gl.uniform2f(U.uPointer, ptr[0], ptr[1]);
-        gl.uniform2f(U.uFocus, foc[0], foc[1]);
-        gl.uniform1f(U.uZoom, zoom);
+        gl.uniform2f(U.uFocusA, focA[0], focA[1]);
+        gl.uniform2f(U.uFocusB, focB[0], focB[1]);
+        gl.uniform1f(U.uZoomA, zoomA);
+        gl.uniform1f(U.uZoomB, zoomB);
+        gl.uniform1f(U.uMix, easeMix);
+        gl.uniform1f(U.uDir, morphDir);
         gl.uniform1f(U.uTime, red ? 0.0 : tSec);
-        gl.uniform1f(U.uStrength, red ? 0.0 : (depthReady ? 0.036 : 0.018));
+        gl.uniform1f(U.uStrength, red ? 0.0 : 0.036);
+        gl.uniform1f(U.uVariantA, varA);
+        gl.uniform1f(U.uVariantB, varB);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      } else if (useCssFallback && fallbackImg) {
+      } else if (useCssFallback && fallbackB) {
         const tx = -ptr[0] * 14, ty = -ptr[1] * 10;
-        const rx = -ptr[1] * 3.5, ry = ptr[0] * 4.2;
-        fallbackImg.style.transform = `perspective(1100px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${zoom.toFixed(3)})`;
+        fallbackB.style.transform = `perspective(1100px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${zoomB.toFixed(3)})`;
       }
 
+      if (!red && fxCtx) drawLiveFx(fxCtx, W, H, tSec, id, k);
       if (!red) motes.draw(tSec, dt, ptr[0], ptr[1]);
       updatePins(false);
     };
 
-    const renderOnce = () => {
-      if (!alive) return;
-      drawFrame(performance.now() * 0.001, 0.016);
-    };
-
+    const renderOnce = () => { if (alive) drawFrame(performance.now() * 0.001, 0.016); };
     const tick = now => {
       if (!alive) return;
       raf = 0;
@@ -12531,57 +12850,39 @@ demirPage = section;
       drawFrame(tSec, dt);
       raf = requestAnimationFrame(tick);
     };
+    const startLoop = () => { if (alive && visible && !raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); } };
 
-    const startLoop = () => {
-      if (alive && visible && !raf) {
-        lastT = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    // İşaretçi etkileşimi (fare ve dokunmatik eğim)
     const onMove = e => {
       if (red) return;
       const r = stage.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-      ptrTgt[0] = Math.max(-1, Math.min(1, nx));
-      ptrTgt[1] = Math.max(-1, Math.min(1, ny));
+      ptrTgt[0] = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      ptrTgt[1] = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
     };
     const onLeave = () => { ptrTgt[0] = 0; ptrTgt[1] = 0; };
     sahne.addEventListener('pointermove', onMove, { passive: true });
     sahne.addEventListener('pointerleave', onLeave, { passive: true });
 
-    // Boyut ve görünürlük gözlemcileri
-    const ro = new ResizeObserver(() => { resize(); renderOnce(); });
-    ro.observe(stage);
-    const io = new IntersectionObserver(entries => {
-      visible = entries.some(en => en.isIntersecting);
-      if (visible) startLoop();
-    }, { rootMargin: '80px' });
+    const ro = new ResizeObserver(() => { resize(); renderOnce(); }); ro.observe(stage);
+    const io = new IntersectionObserver(es => { visible = es.some(en => en.isIntersecting); if (visible) startLoop(); }, { rootMargin: '80px' });
     io.observe(stage);
 
-    resize();
-    renderOnce();
-    startLoop();
+    resize(); renderOnce(); startLoop();
 
-    // Temiz kapanış (GPU bellek sızıntısı sıfır)
     cleanup.push(() => {
       alive = false;
       if (raf) cancelAnimationFrame(raf);
       if (gec) gec.kapat();
-      ro.disconnect();
-      io.disconnect();
+      ro.disconnect(); io.disconnect();
       sahne.removeEventListener('pointermove', onMove);
       sahne.removeEventListener('pointerleave', onLeave);
-      if (glRenderer) { glRenderer.destroy(); glRenderer = null; }
+      if (glRenderer) glRenderer.destroy();
       sahne.classList.remove('is-dio');
       if (stage.parentNode) stage.remove();
+      if (strip.parentNode) strip.remove();
     });
   }
 
-  // Tüm 4 sitede sahneBaslat ve demirSahne'yi kesintisiz devral (Rûm hariç)
   sahneBaslat = function (s) { dioramaBaslat(s); };
   demirSahne = function () {
     const s = S.sections.find(x => x.id === 'demir');
@@ -12589,11 +12890,11 @@ demirPage = section;
   };
 })();
 
-/* ================= YÜKSEK ÇÖZÜNÜRLÜKLÜ BİLİMSEL MODÜL GÖRSELLEŞTİRME MOTORU =================
-   39 etkileşimli #mod aracının tümünü koyu optik bilimsel cihaz kabuğuna alır ve
-   ilkel/düz çizimli 12 modülü (dag-kazik, berzah, embriyo, petrol, ruzgar, bulut,
-   yeralti, aci, sudan, gul, kevser, uyku) yüksek DPI fiziksel/gölgelemeli çizimlere
-   yükseltir. Tüm orijinal düğme, sürgü, okuma alanı ve TR/EN metinler aynen korunur. */
+/* ================= TAM KAPSAMLI BİLİMSEL MODÜL GÖRSELLEŞTİRME MOTORU =================
+   41 konunun tüm etkileşimli araçlarını (#mod) koyu optik gözlem kabuğuna alır ve
+   öncelikli dag-hareket & direksiz dahil tüm 2B/SVG modülleri yüksek DPI, 60fps,
+   sürgü/düğme senkronlu müze düzeyinde fiziksel çizimlere yükseltir.
+   Orijinal düğme, sürgü, okuma alanı, ses ve TR/EN metinlerin tamamı aynen korunur. */
 
 (function () {
   const isEn = () => document.documentElement.lang === 'en';
@@ -12613,17 +12914,17 @@ demirPage = section;
 
   function pill(ctx, text, x, y, opts) {
     opts = opts || {};
-    const fs = opts.fs || 12;
+    const fs = opts.fs || 11.5;
     ctx.save();
     ctx.font = `${opts.w || 600} ${fs}px var(--yz, "Familjen Grotesk", system-ui, sans-serif)`;
     const tw = ctx.measureText(text).width;
-    const px = 9, py = 4, bw = tw + px * 2, bh = fs + py * 2;
+    const px = 8, py = 3.5, bw = tw + px * 2, bh = fs + py * 2;
     let bx = x - bw / 2;
     if (opts.align === 'left') bx = x;
     if (opts.align === 'right') bx = x - bw;
     const by = y - bh / 2;
     roundRect(ctx, bx, by, bw, bh, 6);
-    ctx.fillStyle = opts.bg || 'rgba(9, 11, 16, 0.86)';
+    ctx.fillStyle = opts.bg || 'rgba(8, 10, 15, 0.88)';
     ctx.fill();
     ctx.strokeStyle = opts.border || 'rgba(229, 182, 100, 0.48)';
     ctx.lineWidth = 1;
@@ -12635,29 +12936,44 @@ demirPage = section;
     ctx.restore();
   }
 
+  function drawStars(ctx, W, H, t, n, seed0) {
+    let s = seed0 || 37;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < (n || 48); i++) {
+      const x = rnd() * W, y = rnd() * H, r = 0.6 + rnd() * 1.4, ph = rnd() * 6.28;
+      const a = 0.18 + 0.38 * (0.5 + 0.5 * Math.sin(t * 1.3 + ph));
+      ctx.fillStyle = `rgba(245,236,214,${a.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    }
+  }
+
+  function decorateFigBox(fig, sectionId) {
+    if (!fig || fig.classList.contains('mod-inst-done')) return;
+    fig.classList.add('mod-inst-done');
+    const imgUrl = (typeof KRESIM !== 'undefined' && KRESIM[sectionId]) ? KRESIM[sectionId] : '';
+    if (imgUrl && !['tebbet', 'kevser'].includes(sectionId)) {
+      const bg = document.createElement('img');
+      bg.className = 'mod-inst-bg';
+      bg.src = imgUrl; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+      fig.insertBefore(bg, fig.firstChild);
+    }
+    const vig = document.createElement('div'); vig.className = 'mod-inst-vig'; vig.setAttribute('aria-hidden', 'true');
+    const ret = document.createElement('div'); ret.className = 'mod-inst-reticle'; ret.setAttribute('aria-hidden', 'true');
+    ret.innerHTML = '<i></i><i></i><i></i><i></i>';
+    fig.append(vig, ret);
+  }
+
   function decorateFigs(root, sectionId) {
     if (!root || sectionId === 'rum') return;
-    const imgUrl = (typeof KRESIM !== 'undefined' && KRESIM[sectionId]) ? KRESIM[sectionId] : '';
-    root.querySelectorAll('.fig').forEach(fig => {
-      if (fig.classList.contains('mod-inst-done')) return;
-      fig.classList.add('mod-inst-done');
-      if (imgUrl && !['tebbet', 'kevser'].includes(sectionId)) {
-        const bg = document.createElement('img');
-        bg.className = 'mod-inst-bg';
-        bg.src = imgUrl;
-        bg.alt = '';
-        bg.setAttribute('aria-hidden', 'true');
-        fig.insertBefore(bg, fig.firstChild);
-      }
-      const vig = document.createElement('div');
-      vig.className = 'mod-inst-vig';
-      vig.setAttribute('aria-hidden', 'true');
-      const ret = document.createElement('div');
-      ret.className = 'mod-inst-reticle';
-      ret.setAttribute('aria-hidden', 'true');
-      ret.innerHTML = '<i></i><i></i><i></i><i></i>';
-      fig.append(vig, ret);
-    });
+    root.querySelectorAll('.fig').forEach(fig => decorateFigBox(fig, sectionId));
+  }
+
+  function createStageAbove(el, sectionId, compact) {
+    const wrap = document.createElement('div');
+    wrap.className = 'fig mod-stage-wrap' + (compact ? ' is-compact' : '');
+    decorateFigBox(wrap, sectionId);
+    el.insertBefore(wrap, el.firstChild);
+    return wrap;
   }
 
   function attachHqCanvas(fig, drawFn) {
@@ -12670,11 +12986,9 @@ demirPage = section;
     let W = 0, H = 0, raf = 0, alive = true, visible = true;
     const resize = () => {
       const r = fig.getBoundingClientRect();
-      W = Math.max(10, r.width);
-      H = Math.max(10, r.height);
+      W = Math.max(10, r.width); H = Math.max(10, r.height);
       const dpr = Math.min(2, devicePixelRatio || 1);
-      cv.width = Math.floor(W * dpr);
-      cv.height = Math.floor(H * dpr);
+      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const render = t => {
@@ -12695,669 +13009,989 @@ demirPage = section;
       if (visible && !raf && !redMotion()) raf = requestAnimationFrame(tick);
     }, { rootMargin: '60px' });
     io.observe(fig);
-    resize();
-    render(0);
+    resize(); render(0);
     if (!redMotion()) raf = requestAnimationFrame(tick);
-    cleanup.push(() => {
-      alive = false;
-      if (raf) cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      cv.remove();
-    });
+    cleanup.push(() => { alive = false; if (raf) cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); cv.remove(); });
     return { trigger: () => render(performance.now() * 0.001) };
   }
 
   function activeSegIndex(container) {
+    if (!container) return 0;
     const btns = [...container.querySelectorAll('.seg button, button[aria-pressed]')];
     const idx = btns.findIndex(b => b.getAttribute('aria-pressed') === 'true');
     return idx >= 0 ? idx : 0;
   }
 
-  // ---- 1. DAĞLAR BİRER KAZIK ----
-  function upgradeDagKazik(el) {
-    const fig = el.querySelector('.fig');
-    const slider = el.querySelector('#kr');
+  function bindRedraw(el, hq, extraSel) {
+    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 18));
+    if (extraSel) {
+      const inp = el.querySelector(extraSel);
+      if (inp) inp.addEventListener('input', () => hq && hq.trigger());
+    }
+  }
+
+  // ---- 1. ÖNCELİKLİ: DAĞLARIN HAREKETİ (Tektonik Kıta Kayması & Deniz Tabanı Yayılması) ----
+  function upgradeDagHareket(el) {
+    const fig = el.querySelector('.fig'), slider = el.querySelector('#hr');
     if (!fig || !slider) return;
+    fig.style.height = 'clamp(280px, 38vw, 350px)';
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const mode = activeSegIndex(el.querySelector('#kz') || el);
-      const dp = (+slider.value || 0) / 100;
-      const gY = H * 0.36;
       const en = isEn();
-
-      // Atmosferik arka gökyüzü
-      const sky = c.createLinearGradient(0, 0, 0, gY);
-      sky.addColorStop(0, '#090C14');
-      sky.addColorStop(1, '#1A202D');
-      c.fillStyle = sky;
-      c.fillRect(0, 0, W, gY);
-
-      // Hafif ışık hüzmesi
-      const beam = c.createRadialGradient(W * 0.78, 0, 10, W * 0.65, gY * 0.7, W * 0.65);
-      beam.addColorStop(0, 'rgba(229, 182, 100, 0.14)');
-      beam.addColorStop(1, 'rgba(229, 182, 100, 0)');
-      c.fillStyle = beam;
-      c.fillRect(0, 0, W, H);
-
-      // Derin yer katmanı
-      const soil = c.createLinearGradient(0, gY, 0, H);
-      soil.addColorStop(0, '#2B221A');
-      soil.addColorStop(0.55, '#1B1410');
-      soil.addColorStop(1, '#2D170E');
-      c.fillStyle = soil;
-      c.fillRect(0, gY, W, H - gY);
-
-      // Jeolojik tabakalar (kıvrımlı tortul)
-      const strataColors = ['#3B2E23', '#4E3C2D', '#2D241C', '#5C4430', '#38251C'];
-      for (let i = 0; i < 5; i++) {
-        const y0 = gY + (H - gY) * (0.10 + i * 0.16);
-        c.beginPath();
-        c.moveTo(0, y0);
-        for (let x = 0; x <= W; x += 24) {
-          const bend = mode === 1 ? Math.exp(-Math.pow((x - W * 0.5) / (W * 0.22), 2)) * (18 + i * 16) : Math.sin(x * 0.015 + i) * 5;
-          c.lineTo(x, y0 + bend);
-        }
-        c.lineTo(W, H);
-        c.lineTo(0, H);
-        c.closePath();
-        c.fillStyle = strataColors[i];
-        c.globalAlpha = 0.58;
+      const myr = +slider.value || 0;
+      const mode = activeSegIndex(el.querySelector('#hs') || el);
+      const lo = mode === 0 ? 1 : 3, hi = mode === 0 ? 5 : 15;
+      const rows = [
+        { label: en ? `Min speed: ${lo} cm/yr` : `En düşük hız: ${lo} cm/yıl`, d: myr * 10 * lo, y0: H * 0.08, h: H * 0.37 },
+        { label: en ? `Max speed: ${hi} cm/yr` : `En yüksek hız: ${hi} cm/yıl`, d: myr * 10 * hi, y0: H * 0.54, h: H * 0.38 }
+      ];
+      rows.forEach((row, ri) => {
+        const yTop = row.y0 + 18, yBot = row.y0 + row.h, midY = yTop + (yBot - yTop) * 0.48;
+        const maxGap = W * 0.48;
+        const gap = Math.max(14, (row.d / 15000) * maxGap);
+        const cx = W * 0.5;
+        // Eriyik astenosfer mantosu
+        const mg = c.createLinearGradient(0, midY, 0, yBot);
+        mg.addColorStop(0, '#3C2214'); mg.addColorStop(0.55, '#6C2F12'); mg.addColorStop(1, '#261108');
+        c.fillStyle = mg;
+        roundRect(c, 16, yTop, W - 32, yBot - yTop, 10);
         c.fill();
-        c.globalAlpha = 1;
-      }
+        c.save();
+        roundRect(c, 16, yTop, W - 32, yBot - yTop, 10);
+        c.clip();
+        // Gökyüzü bandı
+        const sky = c.createLinearGradient(0, yTop, 0, midY);
+        sky.addColorStop(0, '#090F1A'); sky.addColorStop(1, '#1A2636');
+        c.fillStyle = sky; c.fillRect(16, yTop, W - 32, midY - yTop);
+        // Okyanus sırtı / yayılan deniz tabanı
+        const waterG = c.createLinearGradient(0, midY - 6, 0, midY + 26);
+        waterG.addColorStop(0, '#1B658E'); waterG.addColorStop(1, '#09243B');
+        c.fillStyle = waterG; c.fillRect(cx - gap / 2, midY - 2, gap, 28);
+        // Volkanik yarık parıltısı
+        const riftGlow = c.createRadialGradient(cx, midY + 28, 3, cx, midY + 28, Math.max(24, gap * 0.5));
+        riftGlow.addColorStop(0, `rgba(255,165,68,${(0.65 + 0.2 * Math.sin(t * 2.5 + ri)).toFixed(2)})`);
+        riftGlow.addColorStop(1, 'rgba(255,100,20,0)');
+        c.fillStyle = riftGlow; c.fillRect(cx - gap, midY - 6, gap * 2, yBot - midY + 6);
+        // Sol ve sağ dağlık kıta blokları
+        [-1, 1].forEach(side => {
+          const edge = cx + side * (gap / 2);
+          const far = side < 0 ? 14 : W - 14;
+          const bw = Math.abs(far - edge);
+          // Kayaç kabuk
+          c.beginPath();
+          c.moveTo(edge, midY + 34);
+          c.lineTo(edge, midY - 4);
+          c.lineTo(edge + side * Math.min(bw * 0.3, 46), midY - 26);
+          c.lineTo(edge + side * Math.min(bw * 0.55, 92), midY - 10);
+          c.lineTo(edge + side * Math.min(bw * 0.78, 138), midY - 22);
+          c.lineTo(far, midY - 2);
+          c.lineTo(far, midY + 34);
+          c.closePath();
+          const rg = c.createLinearGradient(0, midY - 26, 0, midY + 34);
+          rg.addColorStop(0, '#E8EEF5'); rg.addColorStop(0.32, '#7B6B58'); rg.addColorStop(0.65, '#4A3A2B'); rg.addColorStop(1, '#2D2118');
+          c.fillStyle = rg; c.fill();
+          c.strokeStyle = 'rgba(229,182,100,0.38)'; c.lineWidth = 1; c.stroke();
+          // Konveksiyon oku
+          const ax = cx + side * (gap * 0.25 + 16 + ((t * 18) % 28));
+          c.strokeStyle = 'rgba(244,178,94,0.68)'; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(ax - side * 12, midY + 46); c.lineTo(ax, midY + 46); c.lineTo(ax - side * 5, midY + 42); c.stroke();
+        });
+        c.restore();
+        // Etiket & km ölçüsü
+        pill(c, row.label, 24, row.y0 + 8, { align: 'left', fs: 10.5 });
+        pill(c, `${Math.round(row.d).toLocaleString(en ? 'en-US' : 'tr-TR')} km`, cx, midY + 12, { fs: 11.5, border: 'rgba(229,182,100,0.8)' });
+      });
+    });
+    bindRedraw(el, hq, '#hr');
+  }
+
+  // ---- 2. ÖNCELİKLİ: DİREKSİZ YÜKSELEN GÖKYÜZÜ (3-Modlu Atmosfer & Çekim Kubbesi) ----
+  function upgradeDireksiz(el) {
+    const fig = el.querySelector('.fig');
+    if (!fig) return;
+    fig.style.height = 'clamp(260px, 34vw, 330px)';
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const mode = activeSegIndex(el.querySelector('.seg') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 56, 17);
+      const cx = W * 0.5, earthR = Math.max(W * 0.62, H * 1.15), ey = H * 0.86 + earthR * 0.86;
+      const limbY = ey - earthR;
+
+      // Atmosferik Rayleigh parlaması
+      const atm = c.createRadialGradient(cx, ey, earthR * 0.96, cx, ey, earthR + 96);
+      atm.addColorStop(0, 'rgba(72,152,224,0.62)');
+      atm.addColorStop(0.45, 'rgba(229,182,100,0.18)');
+      atm.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = atm; c.beginPath(); c.arc(cx, ey, earthR + 96, Math.PI * 1.12, Math.PI * 1.88); c.fill();
+
+      // Dünya yayı
+      const eg = c.createRadialGradient(cx, ey - earthR * 0.4, earthR * 0.2, cx, ey, earthR);
+      eg.addColorStop(0, '#1D4D75'); eg.addColorStop(0.88, '#102C46'); eg.addColorStop(1, '#4C7A68');
+      c.fillStyle = eg; c.beginPath(); c.arc(cx, ey, earthR, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(cx, ey, earthR, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+
+      // Atmosfer katman yayları
+      [38, 76].forEach((off, i) => {
+        c.strokeStyle = `rgba(146,204,248,${(0.32 - i * 0.12).toFixed(2)})`;
+        c.lineWidth = 1.2;
+        c.setLineDash(i ? [6, 8] : []);
+        c.beginPath(); c.arc(cx, ey, earthR + off, Math.PI * 1.16, Math.PI * 1.84); c.stroke();
+      });
+      c.setLineDash([]);
 
       if (mode === 0) {
-        // Çadır + gömülü kazık
-        const tx = W * 0.36;
-        c.beginPath();
-        c.moveTo(tx - W * 0.18, gY);
-        c.lineTo(tx, gY - H * 0.22);
-        c.lineTo(tx + W * 0.18, gY);
-        c.closePath();
-        const tg = c.createLinearGradient(tx - W * 0.16, gY - H * 0.2, tx + W * 0.16, gY);
-        tg.addColorStop(0, '#DFD2BC');
-        tg.addColorStop(1, '#9A8870');
-        c.fillStyle = tg;
-        c.fill();
-        c.strokeStyle = 'rgba(229,182,100,0.45)';
-        c.lineWidth = 1.5;
-        c.stroke();
-
-        // Kazık (üstte görünen + altta gömülü)
-        const px = W * 0.68, pegTop = gY - H * 0.08, pegBot = gY + (H - gY) * 0.72;
-        c.beginPath();
-        c.moveTo(px - 7, pegTop);
-        c.lineTo(px + 7, pegTop);
-        c.lineTo(px + 4, pegBot - 16);
-        c.lineTo(px, pegBot);
-        c.lineTo(px - 4, pegBot - 16);
-        c.closePath();
-        const pg = c.createLinearGradient(px - 7, pegTop, px + 7, pegTop);
-        pg.addColorStop(0, '#A67A4B');
-        pg.addColorStop(0.5, '#E2B678');
-        pg.addColorStop(1, '#6E4B28');
-        c.fillStyle = pg;
-        c.fill();
-
-        // İp
-        c.beginPath();
-        c.moveTo(tx, gY - H * 0.21);
-        c.quadraticCurveTo((tx + px) / 2, gY - H * 0.09, px, pegTop + 8);
-        c.strokeStyle = '#E5B664';
-        c.lineWidth = 2;
-        c.stroke();
-
-        pill(c, en ? 'Tent' : 'Çadır', tx, gY - H * 0.27);
-        pill(c, en ? 'Peg' : 'Kazık', px, pegTop - 22);
-        pill(c, en ? 'Buried part (~2/3)' : 'Gömülü kısım', px - 78, gY + (H - gY) * 0.44);
+        // Direk yok — berrak yükselen kubbe, eski direk hayalet çizgileri kayboluyor
+        const fade = 0.08 + 0.06 * Math.sin(t * 1.6);
+        [-0.28, 0.28].forEach(u => {
+          const px = cx + W * u;
+          c.strokeStyle = `rgba(255,255,255,${fade.toFixed(2)})`;
+          c.setLineDash([4, 6]);
+          c.beginPath(); c.moveTo(px, limbY + 8); c.lineTo(px, limbY - 64); c.stroke();
+        });
+        c.setLineDash([]);
+        pill(c, en ? 'Sky raised without pillars' : 'Direksiz yükselen gök kubbe', cx, H * 0.20, { border: 'rgba(229,182,100,0.85)' });
+        pill(c, en ? 'Gravity holds atmosphere' : 'Açık & berrak atmosfer', cx, limbY - 18);
       } else if (mode === 1) {
-        // Everest + derin izostatik kök
-        const mx = W * 0.5, peakY = gY - H * 0.21, rootBot = gY + (H - gY) * 0.80;
-        const mg = c.createLinearGradient(mx, peakY, mx, rootBot);
-        mg.addColorStop(0, '#F5F7FA');
-        mg.addColorStop(0.20, '#8A94A2');
-        mg.addColorStop(0.32, '#5F5448');
-        mg.addColorStop(0.85, '#B85A26');
-        mg.addColorStop(1, '#F29D4B');
-        c.beginPath();
-        c.moveTo(mx - W * 0.23, gY);
-        c.lineTo(mx - W * 0.07, peakY + H * 0.08);
-        c.lineTo(mx, peakY);
-        c.lineTo(mx + W * 0.08, peakY + H * 0.09);
-        c.lineTo(mx + W * 0.23, gY);
-        c.quadraticCurveTo(mx + W * 0.14, rootBot * 0.86, mx, rootBot);
-        c.quadraticCurveTo(mx - W * 0.14, rootBot * 0.86, mx - W * 0.23, gY);
-        c.closePath();
-        c.fillStyle = mg;
-        c.fill();
-
-        // Kök parıltısı
-        const glow = c.createRadialGradient(mx, rootBot - 16, 4, mx, rootBot - 16, W * 0.18);
-        glow.addColorStop(0, 'rgba(242, 157, 75, 0.36)');
-        glow.addColorStop(1, 'rgba(242, 157, 75, 0)');
-        c.fillStyle = glow;
-        c.fillRect(0, gY, W, H - gY);
-
-        pill(c, en ? 'Everest ~9 km' : 'Everest (~9 km)', mx, peakY - 16);
-        pill(c, en ? 'Deep Root (70–125 km)' : 'Derin kök (70–125 km)', mx, rootBot - 22, { border: 'rgba(242,157,75,0.72)' });
+        // Görünmeyen direkler — dağlardan göğe yükselen saydam altın kuvvet sütunları
+        [-0.26, 0, 0.26].forEach((u, i) => {
+          const px = cx + W * u;
+          const dy = Math.abs(u) * 38;
+          const g = c.createLinearGradient(px, limbY + dy, px, H * 0.22);
+          g.addColorStop(0, 'rgba(229,182,100,0.52)');
+          g.addColorStop(0.6, `rgba(229,182,100,${(0.18 + 0.1 * Math.sin(t * 2 + i)).toFixed(2)})`);
+          g.addColorStop(1, 'rgba(136,214,244,0)');
+          c.fillStyle = g; c.fillRect(px - 10, H * 0.20, 20, limbY + dy - H * 0.20);
+          // Dağ zirvesi
+          c.fillStyle = '#5E5346';
+          c.beginPath(); c.moveTo(px - 24, limbY + dy + 10); c.lineTo(px, limbY + dy - 22); c.lineTo(px + 24, limbY + dy + 10); c.closePath(); c.fill();
+        });
+        pill(c, en ? 'Unseen pillars (classical reading)' : 'Görünmeyen direkler · dağ yorumu', cx, H * 0.16, { border: 'rgba(229,182,100,0.8)' });
       } else {
-        // Okyanus kabuğu (~5 km) vs Kıta/dağ kabuğu (~35-75 km)
-        const seaY = gY + 18;
-        c.fillStyle = 'rgba(32, 118, 158, 0.72)';
-        c.fillRect(0, gY, W * 0.44, 24);
-        c.fillStyle = '#3C4756';
-        c.fillRect(0, gY + 24, W * 0.44, 28);
-        c.beginPath();
-        c.moveTo(W * 0.44, gY);
-        c.lineTo(W * 0.62, gY - H * 0.18);
-        c.lineTo(W * 0.78, gY - H * 0.10);
-        c.lineTo(W, gY);
-        c.lineTo(W, gY + (H - gY) * 0.68);
-        c.lineTo(W * 0.44, gY + (H - gY) * 0.48);
-        c.closePath();
-        const cg = c.createLinearGradient(0, gY - H * 0.18, 0, gY + (H - gY) * 0.7);
-        cg.addColorStop(0, '#D4DCE6');
-        cg.addColorStop(0.32, '#6A5B4C');
-        cg.addColorStop(1, '#3B281E');
-        c.fillStyle = cg;
-        c.fill();
-        pill(c, en ? 'Oceanic crust (~5 km)' : 'Okyanus kabuğu (~5 km)', W * 0.22, seaY + 58);
-        pill(c, en ? 'Mountain crust (35–75 km)' : 'Dağ altı kabuk (35–75 km)', W * 0.72, gY + (H - gY) * 0.42);
+        // Çekim yorumu — Güneş, Dünya ve Ay çekim yörüngeleri
+        const gx = W * 0.22, gy = H * 0.34, dx = W * 0.62, dy = H * 0.42;
+        const sunG = c.createRadialGradient(gx, gy, 4, gx, gy, 36);
+        sunG.addColorStop(0, '#FFF5D0'); sunG.addColorStop(0.5, '#F2AE4C'); sunG.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sunG; c.beginPath(); c.arc(gx, gy, 36, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(dx, dy, 16, 0, 6.283); c.fillStyle = '#2B7BB4'; c.fill();
+        const ma = t * 1.1;
+        c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.arc(dx, dy, 46, 0, 6.283); c.stroke();
+        c.beginPath(); c.arc(dx + Math.cos(ma) * 46, dy + Math.sin(ma) * 46, 5, 0, 6.283); c.fillStyle = '#DCE0E8'; c.fill();
+        // Çekim bağı
+        c.setLineDash([5, 6]); c.strokeStyle = 'rgba(229,182,100,0.72)'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(gx + 24, gy + 4); c.lineTo(dx - 20, dy - 2); c.stroke(); c.setLineDash([]);
+        pill(c, en ? 'Gravitational equilibrium' : 'Çekim kanunu dengesi', cx, H * 0.14, { border: 'rgba(229,182,100,0.8)' });
+        pill(c, en ? 'Sun' : 'Güneş', gx, gy + 36, { fs: 10 });
+        pill(c, en ? 'Earth & Moon' : 'Dünya & Ay', dx, dy + 34, { fs: 10 });
       }
-
-      // Yüzey çizgisi
-      c.save();
-      c.setLineDash([6, 6]);
-      c.strokeStyle = 'rgba(229, 182, 100, 0.62)';
-      c.lineWidth = 1.25;
-      c.beginPath(); c.moveTo(0, gY); c.lineTo(W, gY); c.stroke();
-      c.restore();
-
-      // Sürgüye bağlı derinlik tarama çizgisi
-      const scanY = gY + dp * (H - gY - 12);
-      c.save();
-      c.strokeStyle = 'rgba(245, 210, 130, 0.88)';
-      c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(0, scanY); c.lineTo(W, scanY); c.stroke();
-      c.fillStyle = 'rgba(229, 182, 100, 0.08)';
-      c.fillRect(0, gY, W, Math.max(0, scanY - gY));
-      c.restore();
     });
-    slider.addEventListener('input', () => hq && hq.trigger());
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq);
   }
 
-  // ---- 2. BERZAH (İki deniz & CTD sonda) ----
+  // ---- 3. YÖRÜNGE (3 Modlu Hacimli Orrery & Helisel Solar Apex) ----
+  function upgradeYorunge(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    fig.style.height = 'clamp(250px, 32vw, 310px)';
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 54, 19);
+      const cx = W * 0.5, cy = H * 0.5;
+      if (m === 0) {
+        c.beginPath(); c.arc(cx, cy, 18, 0, 6.283); c.fillStyle = '#2B7BB4'; c.fill();
+        [54, 96].forEach((r, i) => {
+          c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.stroke();
+          const a = t * (i ? 0.55 : 1.1);
+          c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, i ? 12 : 6, 0, 6.283);
+          c.fillStyle = i ? '#F5BD58' : '#E2E6EE'; c.fill();
+        });
+        pill(c, en ? 'Geocentric view' : 'Dünya merkezli (eski görüş)', cx, 26);
+      } else if (m === 1) {
+        const sg = c.createRadialGradient(cx, cy, 4, cx, cy, 34);
+        sg.addColorStop(0, '#FFF5D0'); sg.addColorStop(0.5, '#F2AE4C'); sg.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sg; c.beginPath(); c.arc(cx, cy, 34, 0, 6.283); c.fill();
+        [62, 102].forEach((rx, i) => {
+          const ry = rx * 0.58;
+          c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.stroke();
+          const a = t * (i ? 0.5 : 0.9);
+          c.beginPath(); c.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, i ? 8 : 6, 0, 6.283);
+          c.fillStyle = i ? '#D48A5A' : '#3C91C8'; c.fill();
+        });
+        pill(c, en ? 'Heliocentric view' : 'Güneş merkezli model', cx, 26);
+      } else {
+        // Solar Apex: helisel yörüngede Vega'ya doğru ilerleyen Güneş
+        for (let p = 0; p < 3; p++) {
+          const r = 18 + p * 16;
+          c.strokeStyle = `rgba(${p === 0 ? '136,214,244' : '229,182,100'},${0.5 - p * 0.1})`;
+          c.lineWidth = 1.4; c.beginPath();
+          for (let x = 24; x < W - 40; x += 6) {
+            const ph = x * 0.045 - t * 2.6 + p * 2.1;
+            const y = cy + (W - x) * 0.10 - 16 + Math.sin(ph) * r;
+            if (x === 24) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+        const sx = W * 0.72, sy = cy - 12;
+        const sg = c.createRadialGradient(sx, sy, 3, sx, sy, 28);
+        sg.addColorStop(0, '#FFF5D0'); sg.addColorStop(0.5, '#F2AE4C'); sg.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 28, 0, 6.283); c.fill();
+        pill(c, en ? 'Solar Apex → Vega' : 'Güneş de yol alır · Solar Apex', cx, 26, { border: 'rgba(229,182,100,0.85)' });
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  // ---- 4. PULSAR (Dönen Işık Demeti + Canlı Osiloskop) ----
+  function upgradePulsar(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#ps'), pb = el.querySelector('#pb');
+    if (!fig || !sl) return;
+    let ang = 0, lastT = 0, running = true;
+    if (pb) pb.addEventListener('click', () => { running = !running; });
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const dt = Math.min(0.05, Math.max(0.005, lastT ? t - lastT : 0.016));
+      lastT = t;
+      const spd = +(sl.value || 2);
+      if (running && !redMotion()) ang += dt * spd * 2.2;
+      drawStars(c, W, H, t, 46, 23);
+      const cx = W * 0.34, cy = H * 0.44;
+      // Çift demet
+      for (let s = 0; s < 2; s++) {
+        const a = ang + s * Math.PI;
+        const g = c.createLinearGradient(cx, cy, cx + Math.cos(a) * W * 0.44, cy + Math.sin(a) * W * 0.44);
+        g.addColorStop(0, 'rgba(255,245,215,0.85)'); g.addColorStop(0.5, 'rgba(136,214,244,0.28)'); g.addColorStop(1, 'rgba(136,214,244,0)');
+        c.strokeStyle = g; c.lineWidth = 14; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * W * 0.44, cy + Math.sin(a) * W * 0.44); c.stroke();
+      }
+      c.beginPath(); c.arc(cx, cy, 13, 0, 6.283); c.fillStyle = '#F6FAFF'; c.fill();
+      // Canlı radyo vuruş grafiği
+      const gx = W * 0.56, gw = W * 0.38, gy = H * 0.72;
+      c.strokeStyle = 'rgba(229,182,100,0.88)'; c.lineWidth = 1.6;
+      c.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80, ph = (u * 5 - t * spd * 1.1) % 1;
+        const spike = Math.exp(-Math.pow((ph + 1) % 1 - 0.5, 2) / 0.004) * 38;
+        const px = gx + u * gw, py = gy - spike + Math.sin(u * 40 + t * 8) * 2;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.stroke();
+      pill(c, isEn() ? 'Radio pulse signal' : 'Düzenli radyo vuruşu', gx + gw * 0.5, H * 0.84, { fs: 10.5 });
+    });
+    bindRedraw(el, hq, '#ps');
+  }
+
+  // ---- 5. DALGA (0–1000m Batimetri & İç Dalga Dalış Kesiti) ----
+  function upgradeDalga(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#dr');
+    if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const en = isEn(), dep = +sl.value || 0;
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1D7DA8'); g.addColorStop(0.22, '#0E4870'); g.addColorStop(0.55, '#071F36'); g.addColorStop(1, '#02060D');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      // Işık süzmeleri üst kısımda
+      for (let i = 0; i < 6; i++) {
+        const gx = W * (0.12 + i * 0.14);
+        const rg = c.createLinearGradient(gx, 0, gx + 40, H * 0.42);
+        rg.addColorStop(0, 'rgba(215,248,255,0.22)'); rg.addColorStop(1, 'rgba(215,248,255,0)');
+        c.fillStyle = rg; c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx + 26, 0); c.lineTo(gx + 76, H * 0.42); c.lineTo(gx + 16, H * 0.42); c.closePath(); c.fill();
+      }
+      // 200-600m İç dalga
+      c.beginPath();
+      for (let x = 0; x <= W; x += 12) {
+        const y = H * 0.44 + Math.sin(x * 0.022 - t * 1.4) * 14;
+        if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.strokeStyle = 'rgba(229,182,100,0.72)'; c.lineWidth = 2.2; c.stroke();
+      // Derinlik biyolüminesans noktaları (1000m)
+      for (let i = 0; i < 14; i++) {
+        const bx = W * (0.08 + ((i * 37) % 84) * 0.01), by = H * (0.72 + ((i * 19) % 24) * 0.01);
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.8 + i));
+        c.fillStyle = `rgba(112,232,226,${a.toFixed(2)})`;
+        c.beginPath(); c.arc(bx, by, 2.2, 0, 6.283); c.fill();
+      }
+      // Sürgü derinlik işaretçisi
+      const py = 18 + (dep / 1000) * (H - 36);
+      c.strokeStyle = 'rgba(245,212,130,0.92)'; c.lineWidth = 1.6; c.setLineDash([6, 5]);
+      c.beginPath(); c.moveTo(0, py); c.lineTo(W, py); c.stroke(); c.setLineDash([]);
+      pill(c, `${dep} m`, W - 20, py, { align: 'right', border: 'rgba(229,182,100,0.9)' });
+      pill(c, en ? 'Internal waves' : 'İç dalgalar', W * 0.24, H * 0.44 - 22);
+      pill(c, en ? '1000 m · midnight zone' : '1000 m · tam karanlık', W * 0.24, H * 0.86);
+    });
+    bindRedraw(el, hq, '#dr');
+  }
+
+  // ---- 6. TAVAN & GERİ DÖNDÜREN ----
+  function upgradeTavan(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const sel = activeSegIndex(el.querySelector('#tvs') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 48, 29);
+      const cx = W * 0.5, cy = H * 0.54, R = Math.min(W, H) * 0.23;
+      const eg = c.createRadialGradient(cx - 8, cy - 8, 6, cx, cy, R);
+      eg.addColorStop(0, '#3C92CC'); eg.addColorStop(0.7, '#1B4B75'); eg.addColorStop(1, '#091E32');
+      c.fillStyle = eg; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+      if (sel === 0) {
+        c.strokeStyle = 'rgba(136,204,248,0.6)'; c.lineWidth = 5;
+        c.beginPath(); c.arc(cx, cy, R + 16, 0, 6.283); c.stroke();
+        const p = (t * 0.65) % 1;
+        const mx = W * 0.84 - p * W * 0.25, my = H * 0.14 + p * H * 0.24;
+        c.strokeStyle = `rgba(255,224,148,${(1 - p).toFixed(2)})`; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(mx + 26, my - 22); c.lineTo(mx, my); c.stroke();
+        pill(c, en ? 'Meteor shield · atmosphere' : 'Atmosfer · meteor kalkanı', cx, 24);
+      } else if (sel === 1) {
+        c.strokeStyle = 'rgba(110,234,204,0.68)'; c.lineWidth = 6;
+        c.beginPath(); c.arc(cx, cy, R + 24, 0, 6.283); c.stroke();
+        pill(c, en ? 'Ozone UV filter' : 'Ozon tabakası · UV soğurumu', cx, 24);
+      } else {
+        for (let i = 0; i < 3; i++) {
+          c.strokeStyle = 'rgba(229,182,100,0.48)'; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(cx - (i + 1) * 28, cy, R + 32 + i * 18, R + 14 + i * 16, 0, 0, 6.283); c.stroke();
+          c.beginPath(); c.ellipse(cx + (i + 1) * 28, cy, R + 32 + i * 18, R + 14 + i * 16, 0, 0, 6.283); c.stroke();
+        }
+        pill(c, en ? 'Magnetosphere & Van Allen' : 'Manyetik alan · Van Allen', cx, 24);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGeriDonduren(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const sel = activeSegIndex(el.querySelector('#gds') || el);
+      const en = isEn();
+      const labels = en
+        ? ['Troposphere · rain cycle', 'Ozonosphere · UV absorption', 'Ionosphere · radio bounce', 'Magnetosphere · deflection']
+        : ['Troposfer · yağış dönüşü', 'Ozonosfer · UV soğurma', 'İyonosfer · radyo yansıması', 'Manyetosfer · parçacık saptırma'];
+      const bands = ['#163B5A', '#134A56', '#2A3350', '#161A2B'];
+      bands.forEach((col, i) => {
+        const y0 = H * (0.12 + (3 - i) * 0.21);
+        c.fillStyle = i === sel ? col : 'rgba(18,22,32,0.55)';
+        c.fillRect(0, y0, W, H * 0.21);
+        if (i === sel) {
+          c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 1.5;
+          c.strokeRect(2, y0 + 1, W - 4, H * 0.21 - 2);
+        }
+      });
+      // Animasyonlu geri dönüş yolu
+      const sy = H * (0.22 + (3 - sel) * 0.21);
+      c.strokeStyle = '#F2C168'; c.lineWidth = 2.4;
+      c.beginPath();
+      if (sel === 0) {
+        c.moveTo(W * 0.3, H * 0.92); c.quadraticCurveTo(W * 0.5, sy - 10, W * 0.7, H * 0.92);
+      } else {
+        c.moveTo(W * 0.16, H * 0.92); c.lineTo(W * 0.5, sy); c.lineTo(W * 0.84, H * 0.92);
+      }
+      c.stroke();
+      const p = (t * 0.45) % 1;
+      const dx = W * (0.16 + p * 0.68), dy = p < 0.5 ? H * 0.92 - (p * 2) * (H * 0.92 - sy) : sy + ((p - 0.5) * 2) * (H * 0.92 - sy);
+      c.beginPath(); c.arc(dx, dy, 5, 0, 6.283); c.fillStyle = '#FFF3CE'; c.fill();
+      pill(c, labels[sel], W * 0.5, 22, { border: 'rgba(229,182,100,0.85)' });
+    });
+    bindRedraw(el, hq);
+  }
+
+  // ---- 7. YÜKSELME, YUVARLAK, UÇLAR, AYRILMA, ZAMAN ----
+  function upgradeYukselme(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#ykr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const lvl = +sl.value || 0, en = isEn();
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#05070F'); bg.addColorStop(1, '#1C3F68');
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      // Dağ profili
+      c.fillStyle = '#3C352E'; c.beginPath(); c.moveTo(0, H); c.lineTo(W * 0.25, H * 0.35); c.lineTo(W * 0.5, H); c.closePath(); c.fill();
+      // Hava yoğunluğu molekülleri
+      for (let i = 0; i < 42; i++) {
+        const y = H * (0.1 + Math.pow((i * 17 % 100) / 100, 0.55) * 0.85);
+        const x = (i * 59 % 100) * 0.01 * W + Math.sin(t + i) * 5;
+        c.fillStyle = 'rgba(180,224,252,0.55)'; c.beginPath(); c.arc(x, y, 2, 0, 6.283); c.fill();
+      }
+      // Yükseklik göstergesi & ciğer daralma halkası
+      const ay = H * (0.82 - lvl * 0.22);
+      const rLung = 34 - lvl * 6.5 + Math.sin(t * (2 + lvl)) * 2;
+      c.strokeStyle = 'rgba(229,182,100,0.9)'; c.lineWidth = 2.4;
+      c.beginPath(); c.arc(W * 0.72, ay, rLung, 0, 6.283); c.stroke();
+      const tags = en ? ['0–3000 m · comfortable', '3000–5000 m · laboured', '7500 m · severe hypoxia', 'Above · unconscious'] : ['0–3000 m · rahat', '3000–5000 m · nefes darlığı', '7500 m · ciddi oksijen eksiği', 'Üzeri · bilinç kaybı'];
+      pill(c, tags[lvl], W * 0.72, ay - rLung - 18, { border: 'rgba(229,182,100,0.85)' });
+    });
+    bindRedraw(el, hq, '#ykr');
+  }
+
+  function upgradeYuvarlak(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('#yvs') || el), en = isEn();
+      drawStars(c, W, H, t, 42, 43);
+      const cx = W * 0.5, cy = H * 0.52, R = Math.min(W * 0.24, H * 0.34);
+      // Küre & gece-gündüz sarması
+      const g = c.createRadialGradient(cx - R * 0.3, cy - R * 0.2, 6, cx, cy, R);
+      g.addColorStop(0, '#449ED2'); g.addColorStop(0.65, '#174870'); g.addColorStop(1, '#050E1A');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.68)'; c.lineWidth = 1.6;
+      const rx = Math.max(4, Math.abs(Math.sin(t * 0.6)) * R);
+      c.beginPath(); c.ellipse(cx, cy, rx, R, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
+      pill(c, tab === 0 ? (en ? 'Wrapping night & day' : 'Geceyi gündüze sarmak') : (tab === 1 ? (en ? 'Spherical / egg curvature' : 'Dehâ · küremsi yayılış') : (en ? 'Translation comparison' : 'Meal karşılaştırması')), cx, 24);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeUclar(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      drawStars(c, W, H, t, 40, 51);
+      const cx = W * 0.5, cy = H * 0.52, rx = Math.min(W, H) * 0.30, ry = m === 0 ? rx * 0.84 : rx;
+      c.fillStyle = '#184A74'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 1.8; c.stroke();
+      if (m === 0) {
+        c.strokeStyle = '#F2C66E'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + rx, cy); c.moveTo(cx, cy); c.lineTo(cx, cy - ry); c.stroke();
+        pill(c, '6378,5 km', cx + rx + 42, cy, { fs: 10.5 });
+        pill(c, '6357 km', cx, cy - ry - 18, { fs: 10.5 });
+      } else if (m === 1) {
+        for (let i = 0; i < 16; i++) {
+          const a = i * (6.283 / 16) + t * 0.2, p = (t * 0.4 + i * 0.1) % 1;
+          c.fillStyle = `rgba(229,182,100,${(1 - p).toFixed(2)})`;
+          c.beginPath(); c.arc(cx + Math.cos(a) * (rx + p * 42), cy + Math.sin(a) * (ry + p * 42), 2.4, 0, 6.283); c.fill();
+        }
+        pill(c, en ? 'Subtle mass escape' : 'Madde kaybı (temsilî)', cx, 24);
+      } else {
+        pill(c, en ? 'Ice melt & sea level' : 'Buzul erimesi & kıyı değişimi', cx, 24);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeAyrilma(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      drawStars(c, W, H, t, 50, 61);
+      const cx = W * 0.5, cy = H * 0.5;
+      const rad = m === 0 ? 34 + Math.sin(t * 2) * 3 : (m === 1 ? 82 + Math.sin(t * 1.4) * 14 : 118);
+      const g = c.createRadialGradient(cx, cy, 4, cx, cy, rad);
+      g.addColorStop(0, '#FFF5D0'); g.addColorStop(0.45, m === 2 ? 'rgba(218,162,88,0.45)' : '#E59D44'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rad, 0, 6.283); c.fill();
+      if (m === 1) {
+        c.strokeStyle = 'rgba(244,216,154,0.68)'; c.lineWidth = 1.6;
+        for (let i = 0; i < 8; i++) {
+          const a = i * (Math.PI / 4) + t * 0.25;
+          c.beginPath(); c.moveTo(cx + Math.cos(a) * 16, cy + Math.sin(a) * 16); c.lineTo(cx + Math.cos(a) * (rad + 20), cy + Math.sin(a) * (rad + 20)); c.stroke();
+        }
+      }
+      pill(c, m === 0 ? (en ? 'Ratk · fused origin' : 'Ratk · bitişik başlangıç') : m === 1 ? (en ? 'Fatk · splitting apart' : 'Fatk · yarılıp ayrılma') : (en ? 'Duhân · cosmic smoke' : 'Duhân · gaz ve toz bulutu'), cx, 24);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeZaman(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#zmr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const fast = (+sl.value || 0) >= 100, en = isEn();
+      const R = Math.min(W * 0.16, H * 0.30);
+      const drawClock = (x, label, rate, col) => {
+        c.strokeStyle = col; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(x, H * 0.48, R, 0, 6.283); c.stroke();
+        const a = t * rate * 1.4 - Math.PI / 2;
+        c.beginPath(); c.moveTo(x, H * 0.48); c.lineTo(x + Math.cos(a) * R * 0.72, H * 0.48 + Math.sin(a) * R * 0.72); c.stroke();
+        pill(c, label, x, H * 0.48 + R + 22, { border: col });
+      };
+      drawClock(W * 0.32, en ? 'Earth · 100 days' : 'Dünya · 100 gün', 1, 'rgba(136,204,248,0.85)');
+      drawClock(W * 0.68, fast ? (en ? '0.87c · 50 days' : '0,87c · 50 gün') : (en ? 'At rest · 100 days' : 'Duran · 100 gün'), fast ? 0.5 : 1, 'rgba(229,182,100,0.92)');
+    });
+    bindRedraw(el, hq, '#zmr');
+  }
+
+  // ---- 8. GENİŞLEME, MENİ, PARMAK İZİ, ÇİFTLER, GİRİŞ, MEYDAN OKUMA ----
+  function upgradeGenisleme(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#gr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const k = (+sl.value || 0) / 6;
+      const cx = W * 0.5, cy = H * 0.5;
+      const scale = 0.25 + k * 0.9;
+      for (let i = 0; i < 36; i++) {
+        const a = i * 2.39996 + t * 0.03, r = Math.sqrt(i / 36) * Math.min(W, H) * 0.46 * scale;
+        const col = k > 0.35 && i % 3 === 0 ? 'rgba(232,148,96,0.9)' : 'rgba(245,232,200,0.85)';
+        c.fillStyle = col; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.1 + k * 1.4, 0, 6.283); c.fill();
+      }
+      pill(c, isEn() ? `Expansion scale ${(scale * 100).toFixed(0)}%` : `Genişleme ölçeği %${(scale * 100).toFixed(0)}`, cx, 22);
+    });
+    bindRedraw(el, hq, '#gr');
+  }
+
+  function upgradeMeni(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const oz = el.querySelector('#mO') && el.querySelector('#mO').getAttribute('aria-pressed') === 'true';
+      const cx = W * 0.5, cy = H * 0.5;
+      for (let i = 0; i < (oz ? 1 : 34); i++) {
+        const a = i * 1.7 + t * 0.6, r = oz ? 0 : 28 + (i % 5) * 18;
+        const px = cx + Math.cos(a) * r * (oz ? 0 : 1.4), py = cy + Math.sin(a) * r * 0.8;
+        c.fillStyle = oz ? '#F5CE78' : 'rgba(196,222,238,0.68)';
+        c.beginPath(); c.arc(px, py, oz ? 9 : 3.2, 0, 6.283); c.fill();
+      }
+      if (oz) {
+        c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(cx, cy, 26 + Math.sin(t * 2) * 4, 0, 6.283); c.stroke();
+      }
+      pill(c, oz ? (isEn() ? 'Single selected essence' : 'Sülâle · seçilmiş tek öz') : (isEn() ? 'Mixed fluid suspension' : 'Karışık sıvı bileşenleri'), cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeParmakIzi(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const cx = W * 0.5, cy = H * 0.54;
+      for (let i = 1; i <= 10; i++) {
+        c.strokeStyle = `rgba(229,182,100,${(0.18 + (i % 2) * 0.16).toFixed(2)})`; c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(cx, cy, i * 9, i * 12.5, 0, Math.PI * 0.1, Math.PI * 1.9); c.stroke();
+      }
+      const sy = H * (0.16 + (0.5 + 0.5 * Math.sin(t * 1.4)) * 0.68);
+      c.strokeStyle = 'rgba(245,214,132,0.85)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx - 105, sy); c.lineTo(cx + 105, sy); c.stroke();
+      pill(c, isEn() ? 'Unique epidermal ridge scan' : 'Benân · benzersiz iz taraması', cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeCiftler(el) {
+    // 3 düz çizgi-adam SVG ikonunu altın minimalist sembollere çevir ve üstte canlı simetri sahnesi ekle
+    const svgs = el.querySelectorAll('.ib svg');
+    if (svgs[0]) svgs[0].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="4"/><ellipse cx="20" cy="11" rx="4" ry="7"/><ellipse cx="20" cy="29" rx="4" ry="7"/><ellipse cx="11" cy="20" rx="7" ry="4"/><ellipse cx="29" cy="20" rx="7" ry="4"/></svg>`;
+    if (svgs[1]) svgs[1].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c0 10 16 18 16 28M28 6c0 10-16 18-16 28"/><line x1="14" y1="14" x2="26" y2="14"/><line x1="14" y1="26" x2="26" y2="26"/></svg>`;
+    if (svgs[2]) svgs[2].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="20" r="7"/><circle cx="26" cy="20" r="7"/><path d="M14 17v6M11 20h6M23 20h6"/></svg>`;
+    const wrap = createStageAbove(el, 'ciftler', false);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const i = activeSegIndex(el.querySelector('.i2') || el), en = isEn();
+      const cx = W * 0.5, cy = H * 0.52;
+      if (i === 0) {
+        for (let k = 0; k < 6; k++) {
+          const a = k * Math.PI / 3 + t * 0.15;
+          c.strokeStyle = 'rgba(229,182,100,0.68)'; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(cx + Math.cos(a) * 32, cy + Math.sin(a) * 32, 22, 11, a, 0, 6.283); c.stroke();
+        }
+        pill(c, en ? 'Botanical pairs' : 'Bitkilerde eşli yapı', cx, 22);
+      } else if (i === 1) {
+        c.lineWidth = 2;
+        for (let k = 0; k < 2; k++) {
+          c.strokeStyle = k ? 'rgba(136,214,244,0.8)' : 'rgba(229,182,100,0.85)';
+          c.beginPath();
+          for (let x = W * 0.2; x <= W * 0.8; x += 6) {
+            const y = cy + Math.sin(x * 0.032 - t * 2 + k * Math.PI) * 30;
+            if (x === W * 0.2) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+        pill(c, en ? 'Paired genetics (XY)' : 'İnsanda eşli yaratılış', cx, 22);
+      } else {
+        c.strokeStyle = 'rgba(229,182,100,0.7)'; c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(cx - 38, cy, 42, 22, 0.3, 0, 6.283); c.stroke();
+        c.strokeStyle = 'rgba(136,214,244,0.7)';
+        c.beginPath(); c.ellipse(cx + 38, cy, 42, 22, -0.3, 0, 6.283); c.stroke();
+        pill(c, en ? 'Matter & antimatter pairs' : 'Parçacık & karşıt parçacık çiftleri', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGiris(el) {
+    const wrap = createStageAbove(el, 'giris', false);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const cx = W * 0.5, cy = H * 0.52;
+      const expanded = [...el.querySelectorAll('.olcu button')].findIndex(b => b.getAttribute('aria-expanded') === 'true');
+      [34, 58, 82, 106].forEach((r, i) => {
+        c.strokeStyle = i === expanded ? 'rgba(245,212,130,0.95)' : 'rgba(229,182,100,0.28)';
+        c.lineWidth = i === expanded ? 2.4 : 1.1;
+        c.beginPath(); c.arc(cx, cy, r, t * 0.14 * (i % 2 ? -1 : 1), t * 0.14 * (i % 2 ? -1 : 1) + Math.PI * 1.65); c.stroke();
+      });
+      pill(c, isEn() ? 'Verification Astrolabe · 4 Criteria' : 'Ölçü & Usûl Usturlabı', cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeMeydanOkuma(el) {
+    const wrap = createStageAbove(el, 'meydan-okuma', true);
+    attachHqCanvas(wrap, (c, W, H, t) => {
+      const bars = 32;
+      for (let i = 0; i < bars; i++) {
+        const x = (i + 0.5) * (W / bars);
+        const h = 10 + Math.abs(Math.sin(t * 2.2 + i * 0.35)) * (H * 0.48);
+        c.fillStyle = `rgba(229,182,100,${(0.32 + (h / H) * 0.55).toFixed(2)})`;
+        roundRect(c, x - 3, H * 0.5 - h * 0.5, 6, h, 3); c.fill();
+      }
+    });
+  }
+
+  // ---- Önceki 12 Modül (iyileştirilmiş & çoklu sekme senkronlu) ----
+  function upgradeDagKazik(el) {
+    const fig = el.querySelector('.fig'), slider = el.querySelector('#kr'); if (!fig || !slider) return;
+    const hq = attachHqCanvas(fig, (c, W, H) => {
+      const mode = activeSegIndex(el.querySelector('#kz') || el), dp = (+slider.value || 0) / 100, gY = H * 0.36, en = isEn();
+      const sky = c.createLinearGradient(0, 0, 0, gY); sky.addColorStop(0, '#090C14'); sky.addColorStop(1, '#1A202D');
+      c.fillStyle = sky; c.fillRect(0, 0, W, gY);
+      const soil = c.createLinearGradient(0, gY, 0, H); soil.addColorStop(0, '#2B221A'); soil.addColorStop(0.55, '#1B1410'); soil.addColorStop(1, '#2D170E');
+      c.fillStyle = soil; c.fillRect(0, gY, W, H - gY);
+      const mx = W * 0.5, peakY = gY - H * 0.21, rootBot = gY + (H - gY) * 0.80;
+      if (mode === 0) {
+        const px = W * 0.68, pegTop = gY - H * 0.08, pegBot = gY + (H - gY) * 0.72;
+        c.fillStyle = '#C9B89E'; c.beginPath(); c.moveTo(W * 0.18, gY); c.lineTo(W * 0.36, gY - H * 0.22); c.lineTo(W * 0.54, gY); c.closePath(); c.fill();
+        c.fillStyle = '#B88450'; c.fillRect(px - 6, pegTop, 12, pegBot - pegTop);
+        c.strokeStyle = '#E5B664'; c.lineWidth = 2; c.beginPath(); c.moveTo(W * 0.36, gY - H * 0.21); c.lineTo(px, pegTop + 8); c.stroke();
+        pill(c, en ? 'Tent' : 'Çadır', W * 0.36, gY - H * 0.28);
+        pill(c, en ? 'Buried part (~2/3)' : 'Gömülü kısım', px - 74, gY + (H - gY) * 0.44);
+      } else {
+        const mg = c.createLinearGradient(mx, peakY, mx, rootBot);
+        mg.addColorStop(0, '#F5F7FA'); mg.addColorStop(0.28, '#6B5D50'); mg.addColorStop(1, '#F29D4B');
+        c.fillStyle = mg; c.beginPath(); c.moveTo(mx - W * 0.24, gY); c.lineTo(mx, peakY); c.lineTo(mx + W * 0.24, gY); c.quadraticCurveTo(mx + W * 0.12, rootBot * 0.85, mx, rootBot); c.quadraticCurveTo(mx - W * 0.12, rootBot * 0.85, mx - W * 0.24, gY); c.closePath(); c.fill();
+        pill(c, en ? 'Visible peak (~9 km)' : 'Görünen zirve (~9 km)', mx, peakY - 14);
+        pill(c, en ? 'Deep root (70–125 km)' : 'Derin kök (70–125 km)', mx, rootBot - 22);
+      }
+      const scanY = gY + dp * (H - gY - 12);
+      c.strokeStyle = 'rgba(245,210,130,0.88)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, scanY); c.lineTo(W, scanY); c.stroke();
+    });
+    bindRedraw(el, hq, '#kr');
+  }
+
   function upgradeBerzah(el) {
-    const fig = el.querySelector('.fig');
-    const probe = el.querySelector('#probe');
-    if (!fig || !probe) return;
+    const fig = el.querySelector('.fig'), probe = el.querySelector('#probe'); if (!fig || !probe) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
       const isStrait = el.querySelector('#bBogaz') && el.querySelector('#bBogaz').getAttribute('aria-pressed') === 'true';
-      const px = (+probe.value || 38) / 100;
-      const surf = H * 0.14, floor = H * 0.86;
-      const en = isEn();
-
-      // Sağ/alt tuzlu deniz (derin safir)
-      const deepG = c.createLinearGradient(0, surf, 0, floor);
-      deepG.addColorStop(0, '#0D456E');
-      deepG.addColorStop(0.55, '#092B48');
-      deepG.addColorStop(1, '#041526');
-      c.fillStyle = deepG;
-      c.fillRect(0, surf, W, floor - surf);
-
-      // Sol/üst tatlı veya az tuzlu su (aydınlık turkuaz)
-      const boundY = xNorm => isStrait
-        ? surf + (floor - surf) * (0.44 + 0.07 * Math.sin(xNorm * 5.0 + t * 0.7))
-        : surf + (floor - surf) * (xNorm < 0.28 ? 0.98 : Math.max(0.24, 0.98 - (xNorm - 0.28) * 1.18));
-
-      c.beginPath();
-      c.moveTo(0, surf);
-      c.lineTo(W, surf);
-      for (let i = 40; i >= 0; i--) {
-        const u = i / 40;
-        c.lineTo(u * W, boundY(u) + Math.sin(u * 12 + t * 1.5) * 4);
-      }
-      c.closePath();
-      const topG = c.createLinearGradient(0, surf, W * 0.85, floor * 0.75);
-      topG.addColorStop(0, 'rgba(66, 184, 170, 0.92)');
-      topG.addColorStop(0.65, 'rgba(42, 148, 142, 0.76)');
-      topG.addColorStop(1, 'rgba(32, 118, 138, 0.42)');
-      c.fillStyle = topG;
-      c.fill();
-
-      // Haloklin parlak sınır çizgisi
-      c.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const u = i / 60;
-        const y = boundY(u) + Math.sin(u * 12 + t * 1.5) * 4;
-        if (i === 0) c.moveTo(u * W, y); else c.lineTo(u * W, y);
-      }
-      c.strokeStyle = 'rgba(229, 200, 140, 0.85)';
-      c.lineWidth = 2.4;
-      c.setLineDash([7, 5]);
-      c.stroke();
-      c.setLineDash([]);
-
-      // Işık hüzmeleri
-      for (let i = 0; i < 6; i++) {
-        const gx = W * (0.08 + i * 0.14);
-        const rg = c.createLinearGradient(gx, surf, gx + 48, floor * 0.65);
-        rg.addColorStop(0, 'rgba(220, 250, 246, 0.13)');
-        rg.addColorStop(1, 'rgba(220, 250, 246, 0)');
-        c.fillStyle = rg;
-        c.beginPath();
-        c.moveTo(gx, surf); c.lineTo(gx + 34, surf); c.lineTo(gx + 96, floor * 0.7); c.lineTo(gx + 22, floor * 0.7);
-        c.closePath(); c.fill();
-      }
-
-      // Deniz tabanı / eşik
-      c.beginPath();
-      c.moveTo(0, floor);
-      if (isStrait) {
-        c.lineTo(W * 0.35, floor);
-        c.quadraticCurveTo(W * 0.5, floor - 42, W * 0.65, floor);
-        c.lineTo(W, floor);
-      } else {
-        c.lineTo(W * 0.25, floor - 14);
-        c.quadraticCurveTo(W * 0.5, floor + 4, W, floor);
-      }
-      c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-      c.fillStyle = '#382B20';
-      c.fill();
-
-      // Dikey CTD sonda hattı
+      const px = (+probe.value || 38) / 100, surf = H * 0.14, floor = H * 0.86, en = isEn();
+      const deepG = c.createLinearGradient(0, surf, 0, floor); deepG.addColorStop(0, '#0D456E'); deepG.addColorStop(1, '#041526');
+      c.fillStyle = deepG; c.fillRect(0, surf, W, floor - surf);
+      const boundY = u => isStrait ? surf + (floor - surf) * (0.44 + 0.06 * Math.sin(u * 5 + t * 0.7)) : surf + (floor - surf) * (u < 0.28 ? 0.98 : Math.max(0.24, 0.98 - (u - 0.28) * 1.18));
+      c.beginPath(); c.moveTo(0, surf); c.lineTo(W, surf);
+      for (let i = 40; i >= 0; i--) { const u = i / 40; c.lineTo(u * W, boundY(u) + Math.sin(u * 12 + t * 1.5) * 4); }
+      c.closePath(); c.fillStyle = 'rgba(54,174,162,0.84)'; c.fill();
+      c.strokeStyle = 'rgba(229,200,140,0.88)'; c.lineWidth = 2.2; c.setLineDash([7, 5]);
+      c.beginPath(); for (let i = 0; i <= 50; i++) { const u = i / 50; const y = boundY(u); if (!i) c.moveTo(u * W, y); else c.lineTo(u * W, y); } c.stroke(); c.setLineDash([]);
       const sx = Math.max(24, Math.min(W - 24, px * W));
-      const sy = boundY(px);
-      c.strokeStyle = 'rgba(245, 241, 234, 0.9)';
-      c.lineWidth = 1.6;
-      c.beginPath(); c.moveTo(sx, surf); c.lineTo(sx, floor); c.stroke();
-      [surf + 10, sy, floor - 10].forEach((dy, k) => {
-        c.beginPath(); c.arc(sx, dy, k === 1 ? 6 : 4.5, 0, 6.283);
-        c.fillStyle = k === 1 ? '#E5B664' : '#F4F1EA';
-        c.fill();
-        c.strokeStyle = '#090B10'; c.lineWidth = 1.5; c.stroke();
-      });
-
-      pill(c, isStrait ? (en ? 'Atlantic outflow' : 'Atlantik · üst akıntı') : (en ? 'Fresh river water' : 'Tatlı nehir suyu'), W * 0.16, surf + 28, { align: 'left', border: 'rgba(94,200,184,0.6)' });
-      pill(c, isStrait ? (en ? 'Mediterranean saline' : 'Akdeniz · tuzlu alt akıntı') : (en ? 'Salty sea water' : 'Tuzlu deniz suyu'), W * 0.84, floor - 28, { align: 'right', border: 'rgba(110,168,218,0.6)' });
-      pill(c, en ? 'Halocline boundary' : 'Berzah · yoğunluk sınırı', W * 0.52, boundY(0.52), { border: 'rgba(229,182,100,0.75)' });
+      c.strokeStyle = '#F4F1EA'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(sx, surf); c.lineTo(sx, floor); c.stroke();
+      pill(c, isStrait ? (en ? 'Atlantic' : 'Atlantik · üst') : (en ? 'Fresh river' : 'Tatlı nehir'), W * 0.14, surf + 26, { align: 'left' });
+      pill(c, en ? 'Halocline barrier' : 'Berzah · yoğunluk sınırı', W * 0.52, boundY(0.52));
+      pill(c, isStrait ? (en ? 'Mediterranean' : 'Akdeniz · alt') : (en ? 'Salty sea' : 'Tuzlu deniz'), W * 0.86, floor - 26, { align: 'right' });
     });
-    probe.addEventListener('input', () => hq && hq.trigger());
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq, '#probe');
   }
 
-  // ---- 3. EMBRİYO (5 evre — cam optik odak) ----
   function upgradeEmbriyo(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const focus = [[0.14, 0.62, 2.2], [0.27, 0.54, 1.9], [0.55, 0.50, 1.85], [0.78, 0.45, 1.8], [0.78, 0.46, 1.65]];
-    const img = document.createElement('img');
-    img.className = 'mod-emb-img';
-    img.src = (typeof KRESIM !== 'undefined' && KRESIM.embriyo) ? KRESIM.embriyo : `${kmRoot()}gorseller/konu/embriyo.webp`;
-    img.alt = '';
+    const fig = el.querySelector('.fig'); if (!fig) return;
     fig.classList.add('is-hq', 'mod-emb-wrap');
+    const img = document.createElement('img'); img.className = 'mod-emb-img'; img.alt = '';
     fig.insertBefore(img, fig.firstChild);
-
     const update = () => {
-      const i = activeSegIndex(el.querySelector('#es') || el);
-      const [fx, fy, sc] = focus[Math.min(i, focus.length - 1)];
-      img.style.transformOrigin = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
-      img.style.transform = `scale(${sc})`;
-      img.style.filter = i === 3 ? 'contrast(1.14) saturate(0.85) brightness(1.06)' : 'contrast(1.05) brightness(1.02)';
+      const i = Math.min(4, activeSegIndex(el.querySelector('#es') || el));
+      const src = i === 0 ? `${kmRoot()}gorseller/konu/embriyo.webp` : `${kmRoot()}gorseller/adim/embriyo-${i + 1}.webp`;
+      if (img.getAttribute('data-src') !== src) {
+        img.style.opacity = '0.25';
+        img.setAttribute('data-src', src);
+        const preload = new Image();
+        preload.onload = () => { img.src = src; img.style.opacity = '1'; };
+        preload.onerror = () => { img.src = `${kmRoot()}gorseller/konu/embriyo.webp`; img.style.opacity = '1'; };
+        preload.src = src;
+      }
     };
     update();
-    el.addEventListener('click', () => setTimeout(update, 15));
+    el.addEventListener('click', () => setTimeout(update, 18));
   }
 
-  // ---- 4. PETROL (5 evreli havza kesiti) ----
   function upgradePetrol(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
+    const fig = el.querySelector('.fig'); if (!fig) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const step = activeSegIndex(el.querySelector('#ps') || el);
-      const en = isEn();
+      const step = activeSegIndex(el.querySelector('#ps') || el), en = isEn();
       const topY = H * 0.25;
-      // Üst atmosfer
-      const sky = c.createLinearGradient(0, 0, 0, topY);
-      sky.addColorStop(0, '#090D14'); sky.addColorStop(1, '#1A2426');
-      c.fillStyle = sky; c.fillRect(0, 0, W, topY);
-
-      // Tabakalar
-      const layers = ['#2F4028', '#3F3325', '#2E2620', '#1E1A18', '#151212'];
-      for (let i = 0; i < 5; i++) {
-        const y = topY + (H - topY) * (i / 5);
-        c.beginPath(); c.moveTo(0, y);
-        for (let x = 0; x <= W; x += 24) {
-          const arch = step >= 3 ? -Math.exp(-Math.pow((x - W * 0.5) / (W * 0.26), 2)) * (i === 2 ? 28 : 16) : 0;
-          c.lineTo(x, y + arch + Math.sin(x * 0.012 + i) * 3);
-        }
-        c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-        c.fillStyle = i === 0 && step >= 2 ? '#4D3D2B' : layers[i];
-        c.fill();
-      }
-
-      if (step === 0) {
-        // Organik yeşil havza + su
-        c.fillStyle = 'rgba(54, 134, 130, 0.55)';
-        c.fillRect(W * 0.12, topY - 4, W * 0.76, 20);
-        for (let i = 0; i < 24; i++) {
-          const x = W * (0.14 + (i * 0.031) % 0.72), y = topY + 6 + Math.sin(t * 1.4 + i) * 4;
-          c.beginPath(); c.arc(x, y, 2.5 + (i % 3), 0, 6.283);
-          c.fillStyle = 'rgba(130, 210, 145, 0.85)'; c.fill();
-        }
-        pill(c, en ? 'Algae & organic matter' : 'Alg ve organik madde', W * 0.5, topY + 46);
-      } else if (step <= 2) {
-        // Çürüme ve sıkışma
-        for (let i = 0; i < 28; i++) {
-          const x = W * (0.16 + ((i * 73) % 100) * 0.0068);
-          const y = H * (step === 1 ? 0.52 : 0.64) + Math.sin(i * 1.7 + t) * 5;
-          c.beginPath(); c.arc(x, y, 3.2, 0, 6.283);
-          c.fillStyle = step === 1 ? 'rgba(155, 132, 82, 0.75)' : 'rgba(229, 178, 92, 0.72)';
-          c.fill();
-        }
-        pill(c, step === 1 ? (en ? 'Decay & lipid remains' : 'Milyonlarca yıllık çürüme') : (en ? 'Pressure & shale formation' : 'Basınç altında kayaç ve petrol'), W * 0.5, H * 0.42);
+      ['#2F4028', '#3F3325', '#2E2620', '#1A1614'].forEach((col, i) => { c.fillStyle = col; c.fillRect(0, topY + (H - topY) * i / 4, W, (H - topY) / 4); });
+      if (step >= 3) {
+        const rx = W * 0.5, ry = H * 0.56;
+        c.fillStyle = '#140E08'; c.beginPath(); c.moveTo(W * 0.26, ry + 26); c.quadraticCurveTo(rx, ry - 36, W * 0.74, ry + 26); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 4; c.stroke();
+        pill(c, en ? 'Anticlinal oil trap' : 'Geçirimsiz kapak & petrol', rx, ry + 48);
       } else {
-        // Göç ve antiklinal rezervuar
-        const rx = W * 0.5, ry = H * 0.54;
-        // Geçirimsiz kapak kayaç
-        c.beginPath();
-        c.moveTo(W * 0.2, ry + 32);
-        c.quadraticCurveTo(rx, ry - 48, W * 0.8, ry + 32);
-        c.strokeStyle = 'rgba(218, 206, 184, 0.55)';
-        c.lineWidth = 7; c.stroke();
-
-        // Petrol havuzu
-        c.beginPath();
-        c.moveTo(W * 0.28, ry + 26);
-        c.quadraticCurveTo(rx, ry - 32, W * 0.72, ry + 26);
-        c.closePath();
-        const og = c.createLinearGradient(0, ry - 26, 0, ry + 28);
-        og.addColorStop(0, '#E5B25C');
-        og.addColorStop(0.28, '#2C1B0E');
-        og.addColorStop(1, '#050404');
-        c.fillStyle = og; c.fill();
-
-        // Göç eden damlalar
-        if (step === 3) {
-          for (let i = 0; i < 12; i++) {
-            const p = ((t * 0.28 + i * 0.17) % 1);
-            const dx = W * (0.25 + (i % 6) * 0.1);
-            const dy = H * 0.88 - p * (H * 0.36);
-            c.beginPath(); c.arc(dx, dy, 3.6, 0, 6.283);
-            c.fillStyle = 'rgba(229, 178, 92, 0.85)'; c.fill();
-          }
+        for (let i = 0; i < 20; i++) {
+          c.fillStyle = step === 0 ? 'rgba(130,210,145,0.85)' : 'rgba(229,178,92,0.75)';
+          c.beginPath(); c.arc(W * (0.14 + (i * 0.036) % 0.72), topY + 24 + step * 30 + Math.sin(t + i) * 5, 3, 0, 6.283); c.fill();
         }
-        pill(c, en ? 'Impermeable cap rock' : 'Geçirimsiz kapak kayaç', rx, ry - 48);
-        pill(c, en ? 'Crude oil reservoir' : 'Petrol rezervi', rx, ry + 48, { border: 'rgba(229,182,100,0.8)' });
+        pill(c, step === 0 ? (en ? 'Organic matter' : 'Alg ve organik madde') : (en ? 'Decay & pressure' : 'Çürüme ve basınç'), W * 0.5, 24);
       }
     });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq);
   }
 
-  // ---- 5. RÜZGÂR (Polen & bulut tohumlama rüzgâr tüneli) ----
   function upgradeRuzgar(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
+    const fig = el.querySelector('.fig'); if (!fig) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const tab = activeSegIndex(el);
-      const en = isEn();
-      // Akış çizgileri
-      for (let i = 0; i < 7; i++) {
-        const y0 = H * (0.18 + i * 0.11);
-        c.beginPath();
-        for (let x = 0; x <= W; x += 20) {
-          const y = y0 + Math.sin(x * 0.012 - t * 1.8 + i) * 12;
-          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
-        }
-        c.strokeStyle = tab === 0 ? 'rgba(229, 182, 100, 0.24)' : 'rgba(138, 194, 232, 0.24)';
-        c.lineWidth = 1.4;
-        c.stroke();
-      }
-      // Polen veya su zerrecikleri
-      const count = 38;
-      for (let i = 0; i < count; i++) {
-        const u = ((t * (0.16 + (i % 5) * 0.03) + i * 0.07) % 1);
-        const x = u * W;
-        const y = H * (0.16 + ((i * 29) % 70) * 0.01) + Math.sin(x * 0.015 - t * 2 + i) * 10;
-        const r = tab === 0 ? 2.4 + (i % 3) * 1.1 : 3.2 + (i % 4) * 1.2;
-        c.beginPath(); c.arc(x, y, r, 0, 6.283);
-        c.fillStyle = tab === 0 ? 'rgba(244, 200, 110, 0.85)' : 'rgba(170, 224, 248, 0.78)';
-        c.fill();
-      }
-      pill(c, tab === 0 ? (en ? 'Pollen-bearing wind' : 'Polen taşıyan aşılayıcı rüzgâr') : (en ? 'Cloud condensation nuclei' : 'Su damlacığı çekirdekleri'), W * 0.5, H * 0.14);
-      pill(c, tab === 0 ? (en ? 'Donor blossom' : 'Erkek çiçek') : (en ? 'Micro-droplet' : 'Yoğunlaşma çekirdeği'), W * 0.2, H * 0.82);
-      pill(c, tab === 0 ? (en ? 'Pollination target' : 'Dişi çiçek / tozlaşma') : (en ? 'Raincloud formation' : 'Yağmur bulutu'), W * 0.8, H * 0.82);
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 6. BULUT (Kümülonimbus kesiti) ----
-  function upgradeBulut(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const step = activeSegIndex(el);
-      const seaY = H * 0.84;
-      c.fillStyle = '#0B243B'; c.fillRect(0, seaY, W, H - seaY);
-      // Hacimli fırtına bulutu
-      const cx = W * 0.5;
-      const puffs = [[0, -68, 92], [-72, -32, 68], [76, -26, 70], [-42, 16, 62], [44, 18, 60], [-108, -72, 54], [112, -70, 56]];
-      puffs.forEach(([ox, oy, r]) => {
-        const pg = c.createRadialGradient(cx + ox - 12, H * 0.44 + oy - 12, 8, cx + ox, H * 0.44 + oy, r);
-        pg.addColorStop(0, 'rgba(225, 232, 240, 0.88)');
-        pg.addColorStop(0.65, 'rgba(84, 98, 118, 0.82)');
-        pg.addColorStop(1, 'rgba(28, 36, 52, 0)');
-        c.fillStyle = pg;
-        c.beginPath(); c.arc(cx + ox, H * 0.44 + oy, r, 0, 6.283); c.fill();
-      });
-      // Yağmur / dolu
-      for (let i = 0; i < 24; i++) {
-        const rx = cx - 96 + ((i * 19) % 192);
-        const ry = H * 0.58 + ((t * 95 + i * 29) % (seaY - H * 0.56));
-        c.strokeStyle = 'rgba(170, 214, 242, 0.58)'; c.lineWidth = 1.4;
-        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 4, ry + 14); c.stroke();
-      }
-      // Sıcak şimşek parıltısı
-      const flash = Math.pow(Math.max(0, Math.sin(t * 2.2)), 14);
-      if (flash > 0.1 || step >= 2) {
-        c.strokeStyle = `rgba(248, 214, 128, ${Math.max(0.42, flash)})`;
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.moveTo(cx, H * 0.48); c.lineTo(cx - 18, H * 0.58); c.lineTo(cx + 12, H * 0.65); c.lineTo(cx - 8, H * 0.78);
-        c.stroke();
-      }
-      pill(c, en ? 'Cumulonimbus anvil' : 'Yığılmış kümülonimbus', cx, H * 0.14);
-      pill(c, en ? 'Rain & hail column' : 'Yağmur ve dolu sütunu', cx, seaY + 22);
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 7. YERALTI SULARI ----
-  function upgradeYeralti(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const tab = activeSegIndex(el);
-      const gY = H * 0.42;
-      // Kireçtaşı dağ ve vadi
-      c.beginPath(); c.moveTo(0, gY + 18); c.lineTo(W * 0.34, gY + 18);
-      c.lineTo(W * 0.60, gY - H * 0.24); c.lineTo(W * 0.85, gY - H * 0.08); c.lineTo(W, gY + 6);
-      c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-      const rock = c.createLinearGradient(0, gY - H * 0.2, 0, H);
-      rock.addColorStop(0, '#968B78'); rock.addColorStop(0.35, '#594E40'); rock.addColorStop(1, '#26201A');
-      c.fillStyle = rock; c.fill();
-      // Okyanus
-      c.fillStyle = 'rgba(20, 96, 138, 0.85)';
-      c.fillRect(0, gY + 14, W * 0.34, H * 0.24);
-      // Akifer katmanı
-      c.beginPath();
-      c.moveTo(W * 0.32, H * 0.64);
-      c.quadraticCurveTo(W * 0.62, H * 0.56, W * 0.94, H * 0.72);
-      c.strokeStyle = 'rgba(84, 210, 218, 0.85)';
-      c.lineWidth = 14; c.lineCap = 'round'; c.stroke();
-      // Yağmur damlaları (Palissy & Zümer 21)
-      if (tab >= 2) {
-        for (let i = 0; i < 16; i++) {
-          const rx = W * (0.48 + (i * 0.025));
-          const ry = (t * 80 + i * 24) % (gY + 10);
-          c.strokeStyle = 'rgba(146, 218, 244, 0.68)'; c.lineWidth = 1.6;
-          c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 12); c.stroke();
-        }
-      }
-      pill(c, en ? 'Ocean' : 'Okyanus', W * 0.16, gY + 34);
-      pill(c, en ? 'Subterranean aquifer' : 'Yeraltı akiferi / kaynak', W * 0.64, H * 0.65, { border: 'rgba(84,210,218,0.7)' });
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 8. ACI (Deri histolojisi & sinir uçları) ----
-  function upgradeAci(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Epidermis, Dermis, Subkütan
-      const bands = [
-        [0, H * 0.24, '#2A221B', en ? 'Epidermis' : 'Üst katman (epidermis)'],
-        [H * 0.24, H * 0.50, '#1B1615', en ? 'Dermis & nociceptors' : 'Orta katman & sinir uçları'],
-        [H * 0.74, H * 0.26, '#141112', en ? 'Subcutaneous' : 'Alt katman']
-      ];
-      bands.forEach(([y, h, col, label]) => {
-        c.fillStyle = col; c.fillRect(0, y, W, h);
-        c.strokeStyle = 'rgba(229,182,100,0.22)'; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
-        pill(c, label, W * 0.88, y + h / 2, { align: 'right', fs: 11 });
-      });
-      // Altın sinir uçları
+      const tab = activeSegIndex(el), en = isEn();
       for (let i = 0; i < 6; i++) {
-        const bx = W * (0.12 + i * 0.11);
-        const pulse = 0.55 + 0.45 * Math.sin(t * 2.4 + i);
-        c.strokeStyle = `rgba(229, 182, 100, ${pulse})`;
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(bx, H * 0.92);
-        c.quadraticCurveTo(bx + (i % 2 ? 18 : -18), H * 0.58, bx, H * 0.26);
-        c.stroke();
-        c.beginPath(); c.arc(bx, H * 0.26, 4.5, 0, 6.283);
-        c.fillStyle = '#F5C978'; c.fill();
+        c.strokeStyle = tab === 0 ? 'rgba(229,182,100,0.28)' : 'rgba(136,204,242,0.28)'; c.lineWidth = 1.4;
+        c.beginPath(); for (let x = 0; x <= W; x += 18) { const y = H * (0.2 + i * 0.12) + Math.sin(x * 0.015 - t * 2 + i) * 10; if (!x) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
       }
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 9. SUDAN (Hücre sitoplazması) ----
-  function upgradeSudan(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.34;
-      const g = c.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.1, cx, cy, R);
-      g.addColorStop(0, 'rgba(94, 214, 206, 0.72)');
-      g.addColorStop(0.7, 'rgba(26, 114, 134, 0.55)');
-      g.addColorStop(1, 'rgba(12, 46, 66, 0.85)');
-      c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fillStyle = g; c.fill();
-      c.strokeStyle = 'rgba(229, 198, 128, 0.72)'; c.lineWidth = 2; c.stroke();
-      // Çekirdek
-      c.beginPath(); c.arc(cx + Math.sin(t * 0.8) * 5, cy + Math.cos(t * 0.6) * 4, R * 0.28, 0, 6.283);
-      c.fillStyle = 'rgba(244, 200, 118, 0.45)'; c.fill();
-      c.strokeStyle = 'rgba(244, 200, 118, 0.85)'; c.lineWidth = 1.5; c.stroke();
-      pill(c, en ? 'Water 60–80% (source)' : '%60–80 su (kaynağa göre)', cx, H * 0.14);
-      pill(c, en ? 'Nucleus' : 'Çekirdek', cx, cy);
-    });
-  }
-
-  // ---- 10. GÜL (Kozmik gül bulutsusu) ----
-  function upgradeGul(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
-      for (let k = 0; k < 3; k++) {
-        const rr = R * (0.45 + k * 0.28) * (1 + 0.04 * Math.sin(t * 1.1 + k));
-        const g = c.createRadialGradient(cx, cy, rr * 0.1, cx, cy, rr);
-        g.addColorStop(0, k === 0 ? 'rgba(255, 224, 178, 0.9)' : 'rgba(214, 72, 68, 0.38)');
-        g.addColorStop(0.55, k === 0 ? 'rgba(218, 92, 66, 0.62)' : 'rgba(138, 36, 46, 0.22)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g;
-        c.beginPath(); c.arc(cx, cy, rr, 0, 6.283); c.fill();
+      for (let i = 0; i < 28; i++) {
+        c.fillStyle = tab === 0 ? 'rgba(244,200,110,0.88)' : 'rgba(170,224,248,0.82)';
+        c.beginPath(); c.arc(((t * 60 + i * 28) % W), H * (0.18 + (i * 19 % 68) * 0.01), 3, 0, 6.283); c.fill();
       }
-      c.beginPath(); c.arc(cx, cy, 4.5, 0, 6.283); c.fillStyle = '#FFF7E8'; c.fill();
+      pill(c, tab === 0 ? (en ? 'Pollen-bearing wind' : 'Polen taşıyan rüzgâr') : (en ? 'Condensation nuclei' : 'Su damlacığı çekirdekleri'), W * 0.5, 22);
     });
+    bindRedraw(el, hq);
   }
 
-  // ---- 11. KEVSER (Altın soy ağacı — yüksek kontrast) ----
-  function upgradeKevser(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Sol: kesik dal
-      c.strokeStyle = 'rgba(200, 140, 110, 0.65)';
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(W * 0.26, H * 0.84); c.lineTo(W * 0.26, H * 0.42); c.stroke();
-      c.beginPath(); c.moveTo(W * 0.21, H * 0.39); c.lineTo(W * 0.31, H * 0.45); c.strokeStyle = '#E08264'; c.lineWidth = 2.5; c.stroke();
-      pill(c, en ? 'Cut off (ebter)' : 'Soyu kesik (ebter)', W * 0.26, H * 0.22, { border: 'rgba(224,130,100,0.75)' });
-
-      // Sağ: bereketli altın dallar & ışık
-      const rx = W * 0.72, baseY = H * 0.84;
-      const drawBranch = (x, y, ang, len, depth) => {
-        if (!depth) return;
-        const nx = x + Math.cos(ang) * len, ny = y + Math.sin(ang) * len;
-        c.strokeStyle = `rgba(229, 182, 100, ${0.4 + depth * 0.14})`;
-        c.lineWidth = depth * 0.9;
-        c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke();
-        drawBranch(nx, ny, ang - 0.42, len * 0.72, depth - 1);
-        drawBranch(nx, ny, ang + 0.42, len * 0.72, depth - 1);
-      };
-      drawBranch(rx, baseY, -Math.PI / 2, H * 0.26, 4);
-      pill(c, en ? 'Kevser · abundance' : 'Kevser · bolluk ve hayır', rx, H * 0.22, { border: 'rgba(229,182,100,0.85)' });
-    });
-  }
-
-  // ---- 12. UYKU (Ses perdesi & sirkadiyen dalga) ----
-  function upgradeUyku(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Dış ses dalgaları soldan sağa, altın perdeden geçince sönümlenir
-      const gateX = W * 0.56;
-      for (let k = 0; k < 2; k++) {
-        c.beginPath();
-        for (let x = 0; x <= W; x += 6) {
-          const damp = x > gateX ? Math.exp(-(x - gateX) * 0.025) : 1;
-          const y = H * 0.5 + Math.sin(x * 0.045 - t * 3.0 + k * 1.4) * (34 * damp);
-          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  function upgradeBulut(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const step = activeSegIndex(el), en = isEn();
+      const cx = W * 0.5;
+      const spread = Math.max(0.45, 1 - step * 0.18);
+      [[0,-40,74],[-78*spread,-14,56],[78*spread,-12,58],[-40*spread,14,48],[42*spread,14,48]].forEach(([ox,oy,r]) => {
+        const pg = c.createRadialGradient(cx + ox, H * 0.44 + oy, 6, cx + ox, H * 0.44 + oy, r);
+        pg.addColorStop(0, 'rgba(225,232,240,0.88)'); pg.addColorStop(1, 'rgba(28,36,52,0)');
+        c.fillStyle = pg; c.beginPath(); c.arc(cx + ox, H * 0.44 + oy, r, 0, 6.283); c.fill();
+      });
+      if (step >= 2) {
+        for (let i = 0; i < 18; i++) {
+          c.strokeStyle = 'rgba(170,214,242,0.58)'; c.beginPath();
+          const rx = cx - 72 + (i * 9 % 144), ry = H * 0.54 + ((t * 90 + i * 24) % (H * 0.42));
+          c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 12); c.stroke();
         }
-        c.strokeStyle = k === 0 ? 'rgba(229, 182, 100, 0.85)' : 'rgba(130, 188, 224, 0.5)';
-        c.lineWidth = 2; c.stroke();
       }
-      c.strokeStyle = 'rgba(229, 182, 100, 0.65)';
-      c.setLineDash([5, 5]);
-      c.beginPath(); c.moveTo(gateX, 18); c.lineTo(gateX, H - 18); c.stroke();
-      c.setLineDash([]);
-      pill(c, en ? 'External sound' : 'Dış ses', W * 0.22, H * 0.16);
-      pill(c, en ? 'Acoustic veil' : 'İşitme perdesi', gateX, H * 0.16, { border: 'rgba(229,182,100,0.85)' });
-      pill(c, en ? 'Deep rest' : 'Derin sükûnet', W * 0.82, H * 0.16);
+      pill(c, en ? 'Cumulonimbus buildup' : 'Yığılmış kümülonimbus', cx, 22);
     });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeYeralti(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el), en = isEn(), gY = H * 0.42;
+      c.fillStyle = '#4E4438'; c.beginPath(); c.moveTo(0, gY + 18); c.lineTo(W * 0.34, gY + 18); c.lineTo(W * 0.62, gY - H * 0.24); c.lineTo(W, gY + 8); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(20,96,138,0.85)'; c.fillRect(0, gY + 14, W * 0.34, H * 0.24);
+      c.strokeStyle = 'rgba(84,210,218,0.88)'; c.lineWidth = 12; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(W * 0.34, H * 0.64); c.quadraticCurveTo(W * 0.62, H * 0.56, W * 0.92, H * 0.72); c.stroke();
+      if (tab >= 2) {
+        for (let i = 0; i < 14; i++) {
+          c.strokeStyle = 'rgba(146,218,244,0.72)'; c.lineWidth = 1.6;
+          const rx = W * (0.48 + i * 0.025), ry = (t * 80 + i * 24) % (gY + 8);
+          c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 2, ry + 11); c.stroke();
+        }
+      }
+      pill(c, tab < 2 ? (en ? 'Early ocean hypothesis' : 'Eski okyanus/girdap görüşü') : (en ? 'Rain-fed aquifer' : 'Yağmurla beslenen akifer'), W * 0.5, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGul(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('#gus') || el), en = isEn();
+      drawStars(c, W, H, t, 46, 71);
+      const cx = W * 0.5, cy = H * 0.52;
+      if (tab === 0) {
+        const g = c.createRadialGradient(cx, cy, 8, cx, cy, Math.min(W, H) * 0.44);
+        g.addColorStop(0, 'rgba(255,212,158,0.88)'); g.addColorStop(0.55, 'rgba(208,68,54,0.48)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, W * 0.36, 46, 0, 0, 6.283); c.fill();
+        pill(c, en ? 'Sky rift reading' : 'Kıyamet sahnesi · kızıl yarılma', cx, 22);
+      } else if (tab === 1) {
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4 + t * 0.08;
+          c.fillStyle = 'rgba(218,76,66,0.30)';
+          c.beginPath(); c.ellipse(cx + Math.cos(a) * 38, cy + Math.sin(a) * 32, 46, 26, a, 0, 6.283); c.fill();
+        }
+        c.beginPath(); c.arc(cx, cy, 12, 0, 6.283); c.fillStyle = '#FFECC8'; c.fill();
+        pill(c, en ? 'Rosette Nebula (NGC 2237)' : 'Rosette Bulutsusu', cx, 22);
+      } else {
+        const f = [['#E86A42', 26], ['#F2F6FA', 8], ['#8CCDF2', 6], ['#040507', 14]];
+        f.forEach(([col, r], i) => {
+          const x = W * (0.2 + i * 0.2);
+          c.beginPath(); c.arc(x, cy, r, 0, 6.283); c.fillStyle = col; c.fill();
+          c.strokeStyle = 'rgba(229,182,100,0.7)'; c.lineWidth = 1.4; c.stroke();
+        });
+        pill(c, en ? 'Stellar evolution fates' : 'Yıldızların sonu: dev → cüce → nötron → karadelik', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeAci(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const idx = activeSegIndex(el.querySelector('#acb') || el), en = isEn();
+      [['#3A2C22', 0, H * 0.26], ['#241B16', H * 0.26, H * 0.48], ['#141112', H * 0.74, H * 0.26]].forEach(([col, y, h]) => {
+        c.fillStyle = col; c.fillRect(0, y, W, h);
+      });
+      const dmg = Math.max(0, Math.min(1, (idx - 1) * 0.28));
+      c.fillStyle = 'rgba(228,112,56,0.38)'; c.fillRect(0, 0, W, H * (0.1 + dmg * 0.68));
+      for (let i = 0; i < 6; i++) {
+        const bx = W * (0.12 + i * 0.14);
+        const intact = idx < 4;
+        c.strokeStyle = intact ? `rgba(229,182,100,${(0.6 + 0.35 * Math.sin(t * 2.4 + i)).toFixed(2)})` : 'rgba(130,120,115,0.35)';
+        c.lineWidth = 2; c.beginPath(); c.moveTo(bx, H * 0.92); c.quadraticCurveTo(bx + (i % 2 ? 14 : -14), H * 0.56, bx, H * 0.28); c.stroke();
+        c.beginPath(); c.arc(bx, H * 0.28, 4.5, 0, 6.283); c.fillStyle = intact ? '#F5C978' : '#554E4B'; c.fill();
+      }
+      pill(c, idx >= 4 ? (en ? 'Damaged nerves · reduced sensation' : 'Sinir uçları hasarlı · his azalır') : (en ? 'Active dermis nociceptors' : 'Duyarlı ağrı reseptörleri'), W * 0.5, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeSudan(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      const cx = W * 0.5, cy = H * 0.52, R = Math.min(W, H) * 0.34;
+      if (tab === 0) {
+        const g = c.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
+        g.addColorStop(0, 'rgba(94,214,206,0.75)'); g.addColorStop(1, 'rgba(12,46,66,0.88)');
+        c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+        c.strokeStyle = 'rgba(229,198,128,0.75)'; c.lineWidth = 2; c.stroke();
+        pill(c, en ? 'Water 60–80% in cell' : 'Hücrede %60–80 su', cx, 22);
+      } else {
+        for (let i = 0; i < 18; i++) {
+          c.fillStyle = 'rgba(84,214,186,0.65)';
+          c.beginPath(); c.arc(W * (0.1 + i * 0.046), cy + Math.sin(t + i) * 26, 5 + (i % 3) * 3, 0, 6.283); c.fill();
+        }
+        pill(c, en ? 'Aquatic origin of life' : 'Suda ortaya çıkan yaşam', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeUyku(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      const gateX = W * 0.54;
+      if (tab === 0) {
+        for (let k = 0; k < 2; k++) {
+          c.beginPath();
+          for (let x = 0; x <= W; x += 6) {
+            const damp = x > gateX ? Math.exp(-(x - gateX) * 0.025) : 1;
+            const y = H * 0.5 + Math.sin(x * 0.045 - t * 3 + k * 1.4) * (32 * damp);
+            if (!x) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.strokeStyle = k ? 'rgba(130,188,224,0.52)' : 'rgba(229,182,100,0.88)'; c.lineWidth = 2; c.stroke();
+        }
+        c.strokeStyle = 'rgba(229,182,100,0.7)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(gateX, 18); c.lineTo(gateX, H - 18); c.stroke(); c.setLineDash([]);
+        pill(c, en ? 'Acoustic veil (18:11)' : 'İşitme perdesi (18:11)', gateX, 22);
+      } else {
+        const rx = W * 0.5, ry = H * 0.52;
+        c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(rx, ry, 46, Math.PI * 0.15, Math.PI * 1.85); c.stroke();
+        pill(c, en ? 'Posture turns & circulation (18:18)' : 'Sağa sola çevrilme · dolaşım (18:18)', rx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeKevser(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    attachHqCanvas(fig, (c, W, H, t) => {
+      const en = isEn();
+      c.strokeStyle = 'rgba(200,140,110,0.68)'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(W * 0.26, H * 0.84); c.lineTo(W * 0.26, H * 0.42); c.stroke();
+      pill(c, en ? 'Cut off (ebter)' : 'Soyu kesik (ebter)', W * 0.26, 26);
+      const drawBranch = (x, y, a, l, d) => {
+        if (!d) return;
+        const nx = x + Math.cos(a) * l, ny = y + Math.sin(a) * l;
+        c.strokeStyle = `rgba(229,182,100,${(0.38 + d * 0.14).toFixed(2)})`; c.lineWidth = d * 0.9;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke();
+        drawBranch(nx, ny, a - 0.42 + Math.sin(t) * 0.02, l * 0.72, d - 1);
+        drawBranch(nx, ny, a + 0.42 - Math.sin(t) * 0.02, l * 0.72, d - 1);
+      };
+      drawBranch(W * 0.72, H * 0.84, -Math.PI / 2, H * 0.26, 4);
+      pill(c, en ? 'Kevser · abundance' : 'Kevser · bolluk ve hayır', W * 0.72, 26);
+    });
+  }
+
+  function upgradeAri(el) {
+    const wrap = createStageAbove(el, 'ari', true);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const en = isEn();
+      // Zarif altıgen petek ızgarası
+      const R = 16, dx = R * 1.5, dy = R * Math.sqrt(3);
+      c.strokeStyle = 'rgba(229,182,100,0.22)'; c.lineWidth = 1;
+      for (let gx = -1; gx < W / dx + 2; gx++) {
+        for (let gy = -1; gy < H / dy + 2; gy++) {
+          const cx = gx * dx, cy = gy * dy + (gx % 2 ? dy / 2 : 0);
+          c.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (Math.PI / 3) * k;
+            const px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+            if (!k) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.closePath(); c.stroke();
+        }
+      }
+      // 8-şekilli altın sallanma dansı izi
+      const mx = W * 0.5, my = H * 0.54, rx = Math.min(W * 0.24, 96), ry = H * 0.26;
+      c.strokeStyle = 'rgba(245,212,130,0.68)'; c.lineWidth = 2;
+      c.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * 6.283;
+        const x = mx + Math.sin(a) * rx, y = my + Math.sin(a * 2) * ry;
+        if (!i) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.stroke();
+      const px = mx + Math.sin(t * 1.5) * rx, py = my + Math.sin(t * 3.0) * ry;
+      c.beginPath(); c.arc(px, py, 4.5, 0, 6.283); c.fillStyle = '#FFF3CE'; c.fill();
+      pill(c, en ? 'Worker bee (fem.) · hex comb' : 'İşçi arı (dişi kip) · altıgen petek', mx, 20);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeOnLob(el) {
+    const wrap = createStageAbove(el, 'on-lob', true);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const en = isEn();
+      const btns = [...el.querySelectorAll('.seg button')];
+      const idx = Math.max(0, btns.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
+      const cx = W * 0.5, cy = H * 0.72, R = Math.min(W * 0.34, H * 0.58);
+      for (let i = 0; i < 5; i++) {
+        const a0 = Math.PI + (i * Math.PI) / 5 + 0.05;
+        const a1 = Math.PI + ((i + 1) * Math.PI) / 5 - 0.05;
+        c.strokeStyle = i === idx ? '#F5CE78' : 'rgba(229,182,100,0.30)';
+        c.lineWidth = i === idx ? 10 : 6;
+        c.lineCap = 'round';
+        c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke();
+      }
+      const na = Math.PI + ((idx + 0.5) * Math.PI) / 5 + Math.sin(t * 1.6) * 0.02;
+      c.strokeStyle = '#FFF4D4'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(na) * (R - 14), cy + Math.sin(na) * (R - 14)); c.stroke();
+      c.beginPath(); c.arc(cx, cy, 5, 0, 6.283); c.fillStyle = '#E5B664'; c.fill();
+      pill(c, en ? `Criterion ${idx + 1} / 5 · Evaluation` : `Ölçüt ${idx + 1} / 5 · Yorum sınaması`, cx, 22);
+    });
+    bindRedraw(el, hq);
   }
 
   const UPGRADERS = {
+    'giris': upgradeGiris,
+    'meydan-okuma': upgradeMeydanOkuma,
+    'genisleme': upgradeGenisleme,
+    'ayrilma': upgradeAyrilma,
+    'yorunge': upgradeYorunge,
+    'direksiz': upgradeDireksiz,
+    'zaman': upgradeZaman,
+    'pulsar': upgradePulsar,
+    'gul': upgradeGul,
+    'yuvarlak': upgradeYuvarlak,
+    'tavan': upgradeTavan,
+    'geri-donduren': upgradeGeriDonduren,
+    'yukselme': upgradeYukselme,
     'dag-kazik': upgradeDagKazik,
-    'berzah': upgradeBerzah,
-    'embriyo': upgradeEmbriyo,
+    'dag-hareket': upgradeDagHareket,
+    'uclar': upgradeUclar,
     'petrol': upgradePetrol,
     'ruzgar': upgradeRuzgar,
     'bulut': upgradeBulut,
     'yeralti': upgradeYeralti,
-    'aci': upgradeAci,
+    'berzah': upgradeBerzah,
+    'dalga': upgradeDalga,
+    'embriyo': upgradeEmbriyo,
+    'meni': upgradeMeni,
     'sudan': upgradeSudan,
-    'gul': upgradeGul,
-    'kevser': upgradeKevser,
-    'uyku': upgradeUyku
+    'ciftler': upgradeCiftler,
+    'ari': upgradeAri,
+    'uyku': upgradeUyku,
+    'parmak-izi': upgradeParmakIzi,
+    'on-lob': upgradeOnLob,
+    'aci': upgradeAci,
+    'kevser': upgradeKevser
   };
 
   if (typeof O !== 'undefined' && typeof O.modAc === 'function') {

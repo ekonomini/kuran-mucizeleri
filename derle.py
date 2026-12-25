@@ -19,6 +19,7 @@ OUT_ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_ROOT = os.environ.get("KM_KAYNAK_REPO", os.path.join(OUT_ROOT, "_kaynak_repo"))
 TAS_ROOT = os.path.join(OUT_ROOT, "tasarimlar")
 KONU_IMG_DIR = os.path.join(OUT_ROOT, "gorseller", "konu")
+ADIM_IMG_DIR = os.path.join(OUT_ROOT, "gorseller", "adim")
 ASSETS_DIR = os.path.join(OUT_ROOT, "assets")
 SITE_URL = "https://ekonomini.github.io/kuran-mucizeleri/"
 
@@ -129,6 +130,15 @@ def get_konu_ids():
                     continue
                 ids.append(tid)
     return ids
+
+
+def get_adim_keys():
+    keys = []
+    if os.path.isdir(ADIM_IMG_DIR):
+        for fn in sorted(os.listdir(ADIM_IMG_DIR)):
+            if fn.endswith(".webp"):
+                keys.append(fn[:-5])
+    return keys
 
 
 def load_sections_meta(lang):
@@ -312,6 +322,8 @@ def patch_app(lang):
     )
     s = degis(s, "x.fillText=function(s,px,py,mw){const m=", "x.fillText=function(s,px,py,mw){if(window.YAZISIZ)return;const m=")
     s = degis(s, "const T=62,B=H*.6-8;", "const T=window.SAHNEUST||62,B=H*.6-8;")
+    s = degis(s, "return {goster,adim:()=>k,", "return {goster,iste,adim:()=>k,")
+    s = degis(s, "return {adim:g.adim,", "return {adim:g.adim,git:g.iste,")
     s = degis(s, "function demirPage(s,i){", "function demirPage(s,i,$=id=>document.getElementById(id)){")
     if "if(!gor()){" not in s:
         raise RuntimeError(f"if(!gor()){{ bulunamadı ({lang})")
@@ -360,7 +372,8 @@ def main():
     copy_static_assets()
     fonts_css = build_font_faces()
     konu_ids = get_konu_ids()
-    print(f"Konu görseli: {len(konu_ids)} (tebbet & kevser fotoğrafsız)")
+    adim_keys = get_adim_keys()
+    print(f"Konu görseli: {len(konu_ids)} (tebbet & kevser fotoğrafsız), adım plakası: {len(adim_keys)}")
 
     anl_dict = build_anlatim_json()
     anl_json = json.dumps(anl_dict, ensure_ascii=False, separators=(",", ":"))
@@ -375,6 +388,7 @@ def main():
 
     ortak_js_tr = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
     tjs_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.js"))
+    km_steps_data_js = oku(os.path.join(TAS_ROOT, "km_steps_data.js"))
     ortak_diorama_js = oku(os.path.join(TAS_ROOT, "ortak-diorama.js"))
     ortak_moduller_js = oku(os.path.join(TAS_ROOT, "ortak-moduller.js"))
 
@@ -388,6 +402,7 @@ def main():
         "return d?new URL(d,location.href).href:new URL('./',location.href).href})();"
         "window.KM_ROOT=KM_ROOT;"
         f"const KM_IDS={json.dumps(konu_ids, ensure_ascii=False, separators=(',', ':'))};"
+        f"window.KM_ADIM_SET=new Set({json.dumps(adim_keys, ensure_ascii=False, separators=(',', ':'))});"
         "const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));"
     )
 
@@ -402,6 +417,7 @@ def main():
             f"const TEMELBASTA=true;\n"
             f"{ojs}\n"
             f"{tjs}\n"
+            f"{km_steps_data_js}\n"
             f"{ortak_diorama_js}\n"
             f"{ortak_moduller_js}\n"
             f"hashGel();route();"

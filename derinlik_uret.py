@@ -21,7 +21,7 @@ KONU_DIR = os.path.join(IMG_DIR, "konu")
 DEPTH_DIR = os.path.join(IMG_DIR, "depth")
 
 
-def generate_depth(src_path, dst_path, max_w=640):
+def generate_depth(src_path, dst_path, max_w=640, quality=82):
     with Image.open(src_path) as im:
         rgb = im.convert("RGB")
         w0, h0 = rgb.size
@@ -98,7 +98,7 @@ def generate_depth(src_path, dst_path, max_w=640):
 
     os.makedirs(os.path.dirname(dst_path), exist_ok=True)
     out_u8 = np.clip(np.round(depth * 255.0), 0, 255).astype(np.uint8)
-    Image.fromarray(out_u8, mode="L").save(dst_path, "WEBP", quality=82, method=4)
+    Image.fromarray(out_u8, mode="L").save(dst_path, "WEBP", quality=quality, method=4)
 
 
 def main():
@@ -123,6 +123,20 @@ def main():
             src = os.path.join(IMG_DIR, fn)
             dst = os.path.join(DEPTH_DIR, fn)
             generate_depth(src, dst, max_w=640)
+            count += 1
+            total_bytes += os.path.getsize(dst)
+
+    # Adım devam görselleri -> gorseller/depth/adim/<id>-<step>.webp
+    adim_dir = os.path.join(IMG_DIR, "adim")
+    depth_adim_dir = os.path.join(DEPTH_DIR, "adim")
+    if os.path.isdir(adim_dir):
+        os.makedirs(depth_adim_dir, exist_ok=True)
+        for fn in sorted(os.listdir(adim_dir)):
+            if not fn.endswith(".webp"):
+                continue
+            src = os.path.join(adim_dir, fn)
+            dst = os.path.join(depth_adim_dir, fn)
+            generate_depth(src, dst, max_w=480, quality=78)
             count += 1
             total_bytes += os.path.getsize(dst)
 

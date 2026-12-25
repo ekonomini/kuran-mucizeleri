@@ -758,7 +758,7 @@ function adimGezgini(kap,yuzey,yazi,git){
  dinle(kap,'pointerup',e=>{const b=bas;bas=null;if(!b)return;const dx=e.clientX-b.x,dy=e.clientY-b.y,X=Math.abs(dx),Y=Math.abs(dy);
   if(X>40&&X>Y*1.5)return iste(k+(dx<0?1:-1));
   if(X<10&&Y<10&&!b.kayan&&performance.now()-b.t<400&&yuzey.contains(e.target)){const r=yuzey.getBoundingClientRect();iste(k+(e.clientX-r.left<r.width*.35?-1:1))}});
- return {goster,adim:()=>k,kapat(){ac.abort();alan.remove();tum.remove();ok.forEach(o=>o.remove())}};
+ return {goster,iste,adim:()=>k,kapat(){ac.abort();alan.remove();tum.remove();ok.forEach(o=>o.remove())}};
 }
 function telefonSahnesi(sw,N,k0){
  const sahne=sw.querySelector('.sahne'),hud=sw.querySelector('.hud'),yazi=[...sw.querySelectorAll('.adim-kart')].map(k=>k.innerHTML);
@@ -766,7 +766,7 @@ function telefonSahnesi(sw,N,k0){
  const git=k=>{bas=k===0?0:k-Math.sign(k-hedef);yer=bas;hedef=k;t0=-1}; // hızlı dokunuşta aradaki adımlar oynatılmaz
  const yuzey=document.createElement('div');yuzey.className='dz-yuz';sahne.append(yuzey);
  const g=adimGezgini(sahne,yuzey,yazi,git);sw.classList.add('dz');hud.setAttribute('aria-live','off');g.goster(k0);
- return {adim:g.adim,
+ return {adim:g.adim,git:g.iste,
   yer(t,red){if(yer!==hedef){if(t0<0)t0=t;const q=red?1:Math.min(1,(t-t0)/1100);yer=q>=1?hedef:bas+(hedef-bas)*SH.ease(q)}return yer/(N-1)},
   kapat(){g.kapat();yuzey.remove();sw.classList.remove('dz');hud.setAttribute('aria-live','polite')}};
 }
@@ -11344,7 +11344,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dn"]')
 addEventListener('scroll',()=>{const d=document.documentElement,m=d.scrollHeight-d.clientHeight;$('prog').style.width=(m>0?d.scrollTop/m*100:0)+'%'},{passive:true});
 addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,summary,[tabindex="0"],#mod,.scroll'))return;const h=simdi;const i=S.sections.findIndex(s=>s.id===h);
  if(e.key==='ArrowRight'){git(i<S.sections.length-1?S.sections[i+1].id:'')}if(e.key==='ArrowLeft'){git(i>0?S.sections[i-1].id:'')}});
-const KM_ROOT=(()=>{const d=document.documentElement.dataset.gorsel;return d?new URL(d,location.href).href:new URL('./',location.href).href})();window.KM_ROOT=KM_ROOT;const KM_IDS=["aci","ari","ayrilma","berzah","bulut","ciftler","dag-hareket","dag-kazik","dalga","demir","direksiz","embriyo","firavun","genisleme","geri-donduren","giris","gul","hiyeroglif","irem","korunmusluk","meni","meydan-okuma","on-lob","orumcek","parmak-izi","petrol","pulsar","rum","ruzgar","sayisal","sudan","tavan","uclar","uyku","yeralti","yorunge","yukselme","yuvarlak","zaman"];const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));
+const KM_ROOT=(()=>{const d=document.documentElement.dataset.gorsel;return d?new URL(d,location.href).href:new URL('./',location.href).href})();window.KM_ROOT=KM_ROOT;const KM_IDS=["aci","ari","ayrilma","berzah","bulut","ciftler","dag-hareket","dag-kazik","dalga","demir","direksiz","embriyo","firavun","genisleme","geri-donduren","giris","gul","hiyeroglif","irem","korunmusluk","meni","meydan-okuma","on-lob","orumcek","parmak-izi","petrol","pulsar","rum","ruzgar","sayisal","sudan","tavan","uclar","uyku","yeralti","yorunge","yukselme","yuvarlak","zaman"];window.KM_ADIM_SET=new Set(["aci-2","aci-3","aci-4","aci-5","aci-6","ari-2","ari-3","ari-4","ari-5","ari-6","ayrilma-2","ayrilma-3","ayrilma-4","ayrilma-5","ayrilma-6","berzah-2","berzah-3","berzah-4","berzah-5","bulut-2","bulut-3","bulut-4","bulut-5","bulut-6","ciftler-2","ciftler-3","ciftler-4","ciftler-5","ciftler-6","dag-hareket-2","dag-hareket-3","dag-hareket-4","dag-hareket-5","dag-hareket-6","dag-kazik-2","dag-kazik-3","dag-kazik-4","dag-kazik-5","dag-kazik-6","dalga-2","dalga-3","dalga-4","dalga-5","dalga-6","demir-2","demir-3","demir-4","demir-5","demir-6","direksiz-2","direksiz-3","direksiz-4","direksiz-5","direksiz-6","embriyo-2","embriyo-3","embriyo-4","embriyo-5","firavun-2","firavun-3","firavun-4","firavun-5","firavun-6","genisleme-2","genisleme-3","genisleme-4","genisleme-5","genisleme-6","geri-donduren-2","geri-donduren-3","geri-donduren-4","geri-donduren-5","geri-donduren-6","gul-2","gul-3","gul-4","gul-5","gul-6","hiyeroglif-2","hiyeroglif-3","hiyeroglif-4","hiyeroglif-5","hiyeroglif-6","irem-3","irem-6","tavan-2","tavan-3","tavan-4","tavan-5","tavan-6"]);const KRESIM=Object.fromEntries(KM_IDS.map(id=>[id,KM_ROOT+'gorseller/konu/'+id+'.webp']));
 const ANLATIM={};
 const TEMELBASTA=true;
 /* ================= ALTERNATİF TASARIMLAR · ORTAK PARÇALAR =================
@@ -11823,12 +11823,18 @@ section = function (s) {
 demirPage = section;
 { const a = about; about = function () { document.body.className = 'hak'; boya(KAT[0]); a(); listeKur6(); }; }
 
-/* ================= 2.5B WEBGL DİORAMA & ETKİLEŞİMLİ SVG ETİKET MOTORU =================
-   Tüm 4 tasarımda (örnek 1–4) eski 2B kanvas çizimlerini (sahneBaslat / demirSahne)
-   yüksek çözünürlüklü derinlik-paralaks WebGL2 diorama, atmosferik parçacık katmanı
-   ve fare/dokunma/adım senkronlu jilet gibi SVG callout etiketleriyle değiştirir.
-   (Rûm haritası MODS.rum üzerinde korunur; Tebbet & Kevser dini hassasiyet gereği
-   temsili fotoğrafsız kutsal geometrik ışık sahnesi olarak sunulur.) */
+window.KM_STEPS_DATA={"aci":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"","te":"The verse","se":""}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yüzeyel yanık","s":"Yüzeyel yanıklar orta derecede…","te":"Superficial burn","se":"Superficial burns can be moderately…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Derin kısmi kalınlık","s":"Kısmi kalınlıkta yanığı olan hasta…","te":"Deep partial thickness","se":"A patient with a partial-thickness…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Tam kalınlık","s":"StatPearls'a göre bu derinlikte…","te":"Full thickness","se":"According to StatPearls, the nerves…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yoruma göre bağlantı","s":"Nafis'e göre ayet, acının…","te":"Connection, as an interpre","se":"According to Nafis, the verse…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Ayet gün gelecek diyerek ahiretteki…","te":"Caution","se":"The verse says We will drive them…"}]}],"ari":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İlham","s":"Rabbin bal arısına: Dağlardan…","te":"Inspiration","se":"And your Lord inspired to the bee…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Ev edin","s":"Arapçada arının erkeği de dişisi de…","te":"Make homes","se":"In Arabic both the male and the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Altıgen petek","s":"Altıgen hücre, en çok balı…","te":"Hexagonal honeycomb","se":"The hexagonal cell is the shape…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ye ve yollara gir","s":"Her meyveden ye ve yollara gir…","te":"Eat and enter the paths","se":"The verbs eat from every fruit and…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Dansla yol tarifi","s":"Kovana dönen arı, dansıyla…","te":"Directions by dance","se":"A bee returning to the hive tells…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Karınlarından","s":"karınlarından kelimesinin sonundaki…","te":"From their bellies","se":"The pronoun -ha at the end of the…"}]}],"ayrilma":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Bitişik hal","s":"İnkar edenler, göklerle yer bitişik…","te":"A joined state","se":"Have those who disbelieved not…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tek bir madde","s":"Big Bang modelinde evren ilk…","te":"A single substance","se":"In the Big Bang model the universe…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Yarılıp ayrılma","s":"Fatk sözcüğü bitişik bir nesneyi…","te":"Splitting apart","se":"The word fatq is used for splitting…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Geriye kalan iz","s":"Hoyle'un bulunmaz sandığı fosil…","te":"The trace left behind","se":"The fossil radiation that Hoyle…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Duman halindeki gök","s":"Sonra duman halinde olan göğe…","te":"The heaven as smoke","se":"Then He directed Himself to the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Gaz bulutundan yıldızlara","s":"Gaz bulutundaki sıkışmalar ve…","te":"From gas cloud to stars","se":"The contractions and condensations…"}]}],"berzah":[{"f":[0.44,0.46],"z":1.04,"p":[{"u":0.3,"v":0.39,"lx":0.26,"ly":0.25,"t":"TATLI SU","s":"Üst akıntı ve nehir","te":"FRESH WATER","se":"River & upper current"},{"u":0.66,"v":0.46,"lx":0.73,"ly":0.74,"t":"TUZLU DENİZ","s":"Yüksek yoğunluklu alt su","te":"SALT SEA","se":"Denser saline layer"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hemen karışmazlar","s":"Tuzlu deniz suyuyla tatlı nehir…","te":"They do not mix at once","se":"It is a well-known and common…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Karışma çok açıklarda","s":"Bucaille'e göre Mississippi ve…","te":"Mixing happens far offshor","se":"According to Bucaille, in very…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Aradaki engel","s":"Rahmân 20: Aralarında bir engel…","te":"The barrier between them","se":"Ar-Rahman 20: Between them is a…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Boğazdaki iki deniz","s":"Kaynağa göre iki deniz…","te":"Two seas at the strait","se":"The source says each sea keeps its…"}]}],"bulut":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ağır bulutlar","s":"Ayetler bulutlardan ağır bulutlar…","te":"Heavy clouds","se":"The verses speak of heavy clouds"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Rüzgâr sürer","s":"Aktarılan anlatımda cumulonimbus…","te":"The wind drives","se":"In the quoted account, cumulonimbus…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Birleşme","s":"Küçük bulutlar daha büyük bir bulut…","te":"Merging","se":"Small clouds merge to form a bigger…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Yığılma","s":"Birleşme sonucu bulutun içinde…","te":"Piling up","se":"As a result of the merging, the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Damla ve dolu","s":"Bulut atmosferin daha serin…","te":"Droplets and hail","se":"When the cloud extends into the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Şimşek","s":"Ayet yağış ve dolu ile şimşeği…","te":"Lightning","se":"The verse mentions rain and hail…"}]}],"ciftler":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Her şeyden çift","s":"Zâriyât suresi, düşünüp öğüt…","te":"Pairs of everything","se":"And of all things We created two…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bitkilerde eşlik","s":"Ezvac kelimesinin kökü zevc, yani…","te":"Pairs in plants","se":"The root of the word azwaj is zawj…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Çiçek tozundan tohuma","s":"Erkek üreme hücreleri çiçek tozu…","te":"From pollen to seed","se":"Male reproductive cells are carried…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Meyve ve eş organlar","s":"Her meyve erkek ve dişi organların…","te":"Fruit and paired organs","se":"Every fruit implies male and female…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Bilmedikleri çiftler","s":"Kaynaklar bunu atomaltı…","te":"Pairs they did not know","se":"The sources link this to the paired…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kuark çiftleri","s":"Kuarklar ve leptonlar da çiftler…","te":"Quark pairs","se":"Quarks and leptons also come in…"}]}],"dag-hareket":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Sabit sanılan dağ","s":"Ayet, dağların yerinde durur…","te":"The mountain thought to be","se":"The verse says the mountains are…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bulut gibi yürüyüş","s":"Sen dağları görürsün de, onları…","te":"Walking like clouds","se":"And you see the mountains, thinking…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Wegener'in önerisi","s":"Alfred Wegener, kıtaların başta bir…","te":"Wegener's proposal","se":"Alfred Wegener proposed that the…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Levhalar","s":"Yerkabuğunu oluşturan parçalar…","te":"Plates","se":"The pieces that make up the Earth's…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yılda birkaç santim","s":"Levhalar yılda birkaç santimetre…","te":"A few centimeters a year","se":"The plates move a few centimeters a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sözcük benzerliği","s":"Kitap ayeti sürüklenirler diye…","te":"A similarity of words","se":"The book translates the verse as…"}]}],"dag-kazik":[{"f":[0.47,0.38],"z":1.04,"p":[{"u":0.46,"v":0.25,"lx":0.63,"ly":0.23,"t":"DAĞLAR","s":"Yüzey kütlesi ve zirveler","te":"MOUNTAINS","se":"Surface mass and peaks"},{"u":0.5,"v":0.56,"lx":0.26,"ly":0.72,"t":"YER KABUĞU","s":"Tortul kaya katmanları","te":"CRUST","se":"Sedimentary rock strata"}]},{"f":[0.5,0.48],"z":1.05,"p":[{"u":0.5,"v":0.28,"lx":0.27,"ly":0.25,"t":"ÇADIR KAZIĞI","s":"Gömülü sabitleyici · Nebe 78:7","te":"TENT PEG","se":"Anchored stabilizer · 78:7"},{"u":0.5,"v":0.68,"lx":0.73,"ly":0.73,"t":"GÖMÜLÜ KISIM","s":"Yüzey altında kalan derinlik","te":"BURIED SHAFT","se":"Anchored deep in strata"}]},{"f":[0.5,0.52],"z":1.06,"p":[{"u":0.5,"v":0.24,"lx":0.27,"ly":0.23,"t":"GÖRÜNEN ZİRVE","s":"Yüzey üstü kütle","te":"VISIBLE PEAK","se":"Mass above surface"},{"u":0.5,"v":0.74,"lx":0.73,"ly":0.74,"t":"DERİN KÖK","s":"İzostatik uzantı","te":"DEEP ROOT","se":"Isostatic root"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Kalınlaşan kabuk","s":"Kitap kabuğa çoğunlukla 5 km…","te":"The thickening crust","se":"The book gives mostly 5 km, and 35…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Katmanları kaynaştırma","s":"Kitap, köklerin kabuk tabakalarını…","te":"Fusing the layers","se":"The book writes that the roots fuse…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sarsılmama","s":"Ayetler dağların yerleştirilme…","te":"Not shaking","se":"The verses give the purpose of the…"}]}],"dalga":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yüzey","s":"Güneş ışığı önce bulutlara çarpar…","te":"Surface","se":"Sunlight first hits the clouds and…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"50 metre","s":"Kaynağa göre teknoloji olmadan 50…","te":"50 meters","se":"The source says 50 meters cannot be…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Işık söner","s":"Derine indikçe ışık renklerine…","te":"The light fades","se":"As one goes deeper, light is…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"200 metre","s":"Kaynağa göre burası kapkaranlıktır","te":"200 meters","se":"The source calls this pitch dark…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İç dalgalar","s":"Yoğunluğu farklı katmanlar arasında…","te":"Internal waves","se":"Internal waves form between layers…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1000 metre","s":"1000 metrenin altı Dünya'nın en…","te":"1000 meters","se":"Below 1000 meters is among the…"}]}],"demir":[{"f":[0.5,0.5],"z":1.04,"p":[{"u":0.5,"v":0.48,"lx":0.26,"ly":0.27,"t":"METEORİT","s":"Kozmik demir-nikel çekirdeği","te":"METEORITE","se":"Cosmic iron-nickel core"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"15 milyon °C","s":"Güneş'in çekirdeği","te":"15 million °C","se":"The Sun's core"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Yaklaşık 3 milyar °C","s":"Dev bir yıldız","te":"About 3 billion °C","se":"A giant star"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Patlama","s":"Yıldız demiri taşıyamaz","te":"Explosion","se":"The star cannot hold the iron"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Uzay","s":"Demir uzaya dağılır","te":"Space","se":"The iron scatters into space"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Dünya","s":"Demir Dünya'ya ulaşır","te":"Earth","se":"The iron reaches Earth"}]}],"direksiz":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet ne diyor?","s":"Ra'd 2 gökleri direksiz olarak…","te":"What does the verse say?","se":"Ar-Ra'd 2 speaks of Him who erected…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Direkli gök fikri","s":"Eski çağlarda gökyüzü, direklerle…","te":"The idea of a sky on pilla","se":"In ancient times the sky was…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Birinci okunuş","s":"Bu ayetler, gök kubbenin direklerle…","te":"First reading","se":"These verses overturn the belief…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"İkinci okunuş","s":"İbni Abbas, Mücahid ve İkrime…","te":"Second reading","se":"Ibn Abbas, Mujahid and Ikrima held…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Çekim ve denge","s":"Gök cisimlerinin dengesi kütlelerin…","te":"Gravity and balance","se":"The balance of celestial bodies…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Kitaba göre o dönemde göğün direkli…","te":"Caution","se":"According to the book, whether the…"}]}],"embriyo":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Nutfe","s":"Kelime çok az miktarda sıvıyı ifade…","te":"Nutfah","se":"The word denotes a very small…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Alaka","s":"Kelimenin asıl anlamı yapışıp…","te":"Alaqah","se":"The basic meaning of the word is…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Mudğa","s":"Çiğnenmiş et anlamına gelir","te":"Mudghah","se":"It means chewed flesh"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"İzâm","s":"Embriyodaki kıkırdak doku sonradan…","te":"Izam","se":"The cartilage tissue in the embryo…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Lahm","s":"Kaynağa göre kaslar kemikleşmeden…","te":"Lahm","se":"The source says muscles form after…"}]}],"firavun":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Deniz kapanır","s":"Kutsal Kitap'ta Firavun ve ordusu…","te":"The sea closes","se":"In the Bible Pharaoh and his army…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Bedenin akıbeti","s":"Kutsal Kitap bedenin akıbetini…","te":"The fate of the body","se":"The Bible does not record the fate…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"1881","s":"Kraliyet mumyaları iki büyük…","te":"1881","se":"The royal mummies came to light in…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"1898","s":"Merneptah'ın mumyası Loret…","te":"1898","se":"Merneptah’s mummy was found by…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"1907","s":"Mumyanın sargılarını 8 Temmuz…","te":"1907","se":"Elliot Smith unwrapped the mummy on…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1975","s":"Haziran 1975'te radyografi ve…","te":"1975","se":"In June 1975 it was examined with…"}]}],"genisleme":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"7. yüzyıl","s":"Zâriyât 51:47: Göğü kendi…","te":"7th century","se":"Adh-Dhariyat 51:47: And the heaven…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Durağan evren görüşü","s":"Kaynağa göre 20","te":"The static universe view","se":"According to the source, until the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Friedmann ve Lemaître","s":"Evrenin genişlediği 20","te":"Friedmann and Lemaître","se":"The expansion of the universe was…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"1929","s":"Gökadaların birbirinden uzaklaştığı…","te":"1929","se":"Galaxies were observed moving away…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Einstein görüşünü değiştir","s":"Önce Lemaître'e katılmayan Einstein…","te":"Einstein changes his view","se":"Einstein, who at first disagreed…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Fon ışınımı","s":"Penzias ve Wilson, 1965'te Big…","te":"Background radiation","se":"Penzias and Wilson found the…"}]}],"geri-donduren":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Diyanet Vakfı meali ayeti Dönüş…","te":"Verse","se":"Saheeh International renders the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kelime","s":"Ayetteki kelime recidir ve geri…","te":"The word","se":"The word in the verse is raj' and…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Su buharı","s":"Troposfer, su buharının uzaya…","te":"Water vapor","se":"The troposphere prevents water…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Zararlı ışınlar","s":"Kaynak, ozonun ultraviyole…","te":"Harmful rays","se":"The source writes that ozone…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Radyo dalgaları","s":"İyonosfer, kısa dalga radyo…","te":"Radio waves","se":"The ionosphere reflects shortwave…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Parçacıklar","s":"Manyetosfer, Güneş'ten ve uzaydan…","te":"Particles","se":"The magnetosphere deflects most…"}]}],"gul":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet ve bağlamı","s":"Rahmân suresinde gökyüzünün…","te":"The verse and its context","se":"Surah Ar-Rahman describes the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kelimeler","s":"in-şekkat yarılmak, dihân ise…","te":"The words","se":"Inshaqqat means to split open, and…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Müfessirlerin okuması","s":"Ayet, kıyamet anında gökyüzünün…","te":"The commentators' reading","se":"The verse describes the state of…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Teleskop yorumu","s":"Gökyüzünün yarılması, teleskoplarla…","te":"The telescope interpretati","se":"The splitting of the sky can also…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Rosette Nebula","s":"Gül şeklini andıran bu gaz ve toz…","te":"Rosette Nebula","se":"This cloud of gas and dust…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yıldızların sonu","s":"Yıldızlar yakıtı bitince…","te":"The end of stars","se":"When stars run out of fuel they…"}]}],"hiyeroglif":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Duhân 29","s":"Firavun'un kavminin geride…","te":"Ad-Dukhan 29","se":"After listing what Pharaoh's people…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Osiris ağıdı","s":"MÖ 305 civarına tarihlenen…","te":"The Osiris lament","se":"Songs on a hieratic papyrus dated…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Unutuluş","s":"Hiyerogliflerin okunma bilgisi…","te":"Forgotten","se":"The knowledge of how to read…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Rosetta, 1799","s":"Napolyon ordusunun askerleri, 15…","te":"Rosetta, 1799","se":"On 15 July 1799, soldiers of…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Champollion, 1822","s":"Champollion buluşunu 27 Eylül…","te":"Champollion, 1822","se":"Champollion announced his discovery…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hâmân","s":"Kur'an Firavun'un adını vermez","te":"Haman","se":"The Qur'an does not give Pharaoh's…"}]}],"irem":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Soru","s":"Fecr suresinin 6","te":"The question","se":"Have you not considered how your…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Direkli şehir","s":"Ayet bu kavimle birlikte direkleri…","te":"Iram of the pillars","se":"[With] Iram - who had lofty pillars"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Benzersiz","s":"Ayet, ülkeler içinde bunun bir…","te":"Without equal","se":"The likes of whom had never been…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Hud'un çağrısı","s":"Hûd 11:53'te Hud'un kavmi ona bize…","te":"Hud's call","se":"In Hud 11:53 Hud's people tell him…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Âd'dan sonrası","s":"Âd'ın ardından gelenlere, ovalarda…","te":"After 'Ad","se":"And remember when He made you…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kaynakların sınırı","s":"Âd, yok edilen topluluklar arasında…","te":"Limits of the sources","se":"'Ad is mentioned among the…"}]}],"korunmusluk":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"622","s":"Zaman çizgisinin başı: hicret","te":"622","se":"The start of the timeline: the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"44 mushaf","s":"Hicrî ilk yüzyıla ait olan ya da…","te":"44 mushafs","se":"44 mushafs (Qur'an manuscripts) or…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Karbon testleri","s":"24 mushafın karbon testi sonucu…","te":"Carbon tests","se":"24 mushafs have carbon-test results"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dünyaya dağılmış","s":"Bu yazmalar bugün farklı ülkelerin…","te":"Scattered across the world","se":"Today these manuscripts are kept in…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Sıra aynı mı?","s":"Meriç'e göre sıra bugünkü…","te":"Is the order the same?","se":"According to Meriç the order is the…"}]}],"meni":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Atılan bir su","s":"Ayetler insanın atılan, akıtılan…","te":"A fluid that is ejected","se":"The verses say that man was created…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Karışım","s":"Meni","te":"A mixture","se":"Semen is a mixture of the…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Nutfe: az bir kısım","s":"Nutfe, kova boşaltılınca dipte…","te":"Nutfah: a small part","se":"Nutfah describes the small amount…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sulale: seçilmiş öz","s":"Secde 32:8'deki sülâle kelimesi bir…","te":"Sulalah: the chosen essenc","se":"The word sulalah in As-Sajdah 32:8…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Cinsiyet","s":"Çocuğun cinsiyeti X ya da Y…","te":"Sex","se":"A child's sex is determined by the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sulb ve terâib","s":"Târık 86:7'deki sulb ve terâib…","te":"Sulb and tara'ib","se":"The words sulb and tara'ib in…"}]}],"meydan-okuma":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Benzeri bir söz","s":"Tûr 52:34: Eğer doğru iseler onun…","te":"A statement like it","se":"At-Tur 52:34: Then let them produce…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"On sure","s":"Hûd 11:13: onun gibi uydurulmuş on…","te":"Ten surahs","se":"Hud 11:13: bring ten surahs like it…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Bir sure","s":"Yûnus 10:38 ve Bakara 2:23: onun…","te":"One surah","se":"Yunus 10:38: bring forth a surah…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Karşılık gelmedi","s":"Çağdaşları Kur'an'ın seviyesine…","te":"No answer came","se":"Instead of producing a statement…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İnsanlar ve cinler","s":"İsrâ 17:88: insü cin bir araya…","te":"Humans and jinn","se":"Al-Isra 17:88: mankind and the jinn…"}]}],"on-lob":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Alak suresinde, vazgeçmeyen kişinin…","te":"The verse","se":"No! If he does not desist, We will…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Alın ve sıfatları","s":"16","te":"The forelock and its attri","se":"A lying, sinning forelock"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Modern yorum","s":"Zindânî ve Moore gibi modern…","te":"A modern interpretation","se":"Modern authors such as al-Zindani…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sınama ölçütleri","s":"Bilimsel olgu kesin ortaya konmuş…","te":"Criteria for testing","se":"A scientific fact must be…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Anlam ve temkin","s":"Metin ilk muhataplarının anlayışına…","te":"Meaning and caution","se":"The text should be read according…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sonuç","s":"Ayet beyni anmaz","te":"Conclusion","se":"The verse does not mention the…"}]}],"orumcek":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Yuva edinen","s":"Örümcek bir yuva edinir","te":"The one who takes a home","se":""}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Ağı genelde dişi örer","s":"Ağ örenler genelde dişilerdir","te":"Mostly females weave webs","se":"Those who weave webs are generally…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Sağlam ip","s":"Örümcek ipliği aynı ağırlıktaki…","te":"Strong thread","se":"Spider silk is stronger than steel…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ufak bir değme","s":"Örümcek evi, ufacık bir dokunuşla…","te":"A slight touch","se":"The spider's house is so weak that…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İçindekiler için de güvens","s":"Bazı türlerde dişi örümcek…","te":"Unsafe even for those insi","se":"In some species the female spider…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Benzetme","s":"","te":"The parable","se":""}]}],"parmak-izi":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İnsanın şüphesi","s":"Ayet, insanın kemiklerinin bir…","te":"Man's doubt","se":"Does man think that We will not…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Cevap","s":"Diyanet mealinde cevap, parmak…","te":"The answer","se":"Yes"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Neden parmak ucu?","s":"Ayette parmak uçlarını anlatan…","te":"Why the fingertip?","se":"The specific choice of the word…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Kişiye özgü","s":"Karaçam, parmak uçlarının çok ince…","te":"Unique to each person","se":"Karaçam writes that the fingertips…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Kriminolojide kullanım","s":"Birçok olay, kriminoloji bilimiyle…","te":"Use in criminology","se":"Many cases are resolved in…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Bu yorum taradığımız kitaplardan…","te":"Caution","se":"Of the books we scanned, only…"}]}],"petrol":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Otlak","s":"Kaynağın çevirisine göre ayet…","te":"Pasture","se":"The verse speaks of bringing out…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Çürüme","s":"Organik kalıntılar deniz yatağında…","te":"Decay","se":"Organic remains decay on the sea…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Kara sel","s":"Sonra da onu kapkara bir sel…","te":"Black flood","se":"And [then] makes it black stubble"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Göç","s":"Petrol çoğunlukla oluştuğu yerden…","te":"Migration","se":"Petroleum mostly migrates away from…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Birikme","s":"Petrol gözenekli kayada ilerler","te":"Accumulation","se":"Petroleum moves through porous rock…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İlk kuyular","s":"Önceleri petrol yüzeye sızdığı…","te":"The first wells","se":"Petroleum used to be collected…"}]}],"pulsar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Gece ve bir yıldız","s":"Târık suresi göğe ve târıka yeminle…","te":"Night and a star","se":"Surah At-Tariq begins with an oath…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tark","s":"Târık, tark kökünden gelir","te":"Tark","se":"Tariq comes from the root tark…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"1967","s":"Cambridge'de Jocelyn Bell, kalp…","te":"1967","se":"At Cambridge, Jocelyn Bell picked…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dönen nötron yıldızı","s":"Sinyallerin kaynağı çok hızlı dönen…","te":"A spinning neutron star","se":"The source of the signals was very…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"15-20 km","s":"Kaynağa göre pulsarın çapı 15-20…","te":"15-20 km","se":"According to the source, a pulsar…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Delen yıldız","s":"Târık 3: (O, karanlığı) delen…","te":"The piercing star","se":"At-Tariq 3: It is the piercing star"}]}],"ruzgar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Çiçekte çift","s":"Kaynağa göre çiçeklerde erkek ve…","te":"A pair in the flower","se":"The source says flowers have male…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Polen yolculuğu","s":"Polenler, çiçek tozları ve tohumlar…","te":"The journey of pollen","se":"Pollen, flower dust and seeds are…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Köpüklenen deniz","s":"Köpüklenen denizden havaya küçük…","te":"The foaming sea","se":"Tiny salty particles enter the air…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Yükselen parçacıklar","s":"Rüzgârın karadan sürüklediği…","te":"Rising particles","se":"These particles, mixed with the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Buhar toplanır","s":"Su buharı bu parçacıkların…","te":"Vapour gathers","se":"Water vapour condenses around these…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İki yorum","s":"Bucaille iki olası yorum verir…","te":"Two interpretations","se":"Bucaille gives two possible…"}]}],"sayisal":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İddia","s":"Kaynağa göre tekil gün kelimesi…","te":"The claim","se":"By the source's count, the singular…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Çoğul ve türevler","s":"Çoğul ve ikil günler toplam 30 kez…","te":"Plurals and derivatives","se":"The plural and dual days occur 30…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Ay ve yıl","s":"Tekil ay (şehr) kelimesi 12 kez…","te":"Moon and year","se":"The singular month (shahr) occurs…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Deniz ve kara","s":"Kara 12, deniz 32 kez geçer (0,375)","te":"Sea and land","se":"Land occurs 12 times and sea 32…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Hangi biçimler?","s":"Sayılan biçim her örnekte değişir…","te":"Which forms?","se":"The form counted differs in each…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Temkin","s":"Bilimsel olgu kesin olmalı ve metin…","te":"Caution","se":"A scientific fact must be…"}]}],"sudan":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Başlangıç: bitişik gök ve ","s":"Enbiyâ 30, göklerin ve yerin önce…","te":"The beginning: heaven and ","se":"Al-Anbiya 30 states that the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"“Her canlı şeyi sudan”","s":"Diyanet Vakfı meali: İnkar edenler…","te":"“Every living thing from w","se":"Have those who disbelieved not…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"“Ma'”: su ve sıvı","s":"Su diye çevrilen mâ' kelimesi…","te":"“Ma'”: water and liquid","se":"The word ma', translated as water…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Hücrenin içinde su","s":"Kaynağa göre hücrelerin %60-80'i…","te":"Water inside the cell","se":"According to the source, cells are…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Suda ortaya çıkan hayat","s":"Bucaille'e göre en eski canlılar…","te":"Life that originated in wa","se":"According to Bucaille the oldest…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Hayvan ve insan","s":"Allah, her canlıyı sudan yarattı","te":"Animal and human being","se":"Allah has created every [living]…"}]}],"tavan":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet","s":"Biz, gökyüzünü korunmuş bir tavan…","te":"Verse","se":"And We made the sky a protected…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Gazdan kabuk","s":"Atmosfer, 10 bin km’ye varan…","te":"A shell of gas","se":"The atmosphere is described as a…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Meteor bombardımanı","s":"Uzaydan her gün çok sayıda meteor…","te":"Meteor bombardment","se":"Many meteors come from space every…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Zararlı ışınlar","s":"Atmosfer Güneş'ten gelen zararlı…","te":"Harmful rays","se":"The atmosphere holds back the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Manyetik kalkan","s":"Dünya'nın manyetik alanı, yüklü…","te":"Magnetic shield","se":"The Earth's magnetic field is a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yoruma açık kapsam","s":"Gök kelimesi uzayı da kapsayabilir","te":"Scope open to interpretati","se":"The word sky may also cover space"}]}],"uclar":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"İki ayet","s":"Ra'd 41 ve Enbiyâ 44, yeryüzünün…","te":"Two verses","se":"Ar-Ra'd 41 and Al-Anbiya 44 state…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kutup basıklığı","s":"Dünya'nın ekvator yarıçapı 6378,5…","te":"Polar flattening","se":"The Earth's equatorial radius is…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Süren bir süreç mi?","s":"Kaynak eksiltiyoruz fiilinden…","te":"An ongoing process?","se":"From We are reducing the source…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Madde kaybı","s":"Dünya, çevresinden az da olsa…","te":"Loss of matter","se":"The Earth continuously loses a…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Azalan kara","s":"Kutup buzulları eridikçe deniz…","te":"Shrinking land","se":"As the polar ice caps melt, sea…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yorum payı","s":"Üç okuma tek kaynağa aittir","te":"Room for interpretation","se":"All three readings come from a…"}]}],"uyku":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Mağarada uyku","s":"Kehf suresi, gençlerin mağarada…","te":"Sleep in the cave","se":"So We cast [a cover of sleep] over…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Kulağa vurmak","s":"Vurduk fiili kulakla birlikte…","te":"Striking the ear","se":"The verb struck, used with the ear…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Uykuda kulak","s":"Uyku sırasında kulak dış dünyayı…","te":"The ear in sleep","se":"During sleep the ear keeps sensing…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Sağa sola","s":"Ayet, uykudaki gençlerin sağa sola…","te":"To the right and left","se":"And We turned them to the right and…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Basınç yaraları","s":"Uzun süre aynı pozisyonda yatmak…","te":"Pressure sores","se":"Lying in the same position for a…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Yorum ve bağlam","s":"Anlatılan olağanüstü bir uyku…","te":"Interpretation and context","se":"What is narrated is a story of an…"}]}],"yeralti":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Thales: rüzgârla taşan oky","s":"Thales, okyanus suyunun rüzgârların…","te":"Thales: ocean thrust up by","se":"Thales thought that ocean water…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Platon: büyük girdap","s":"Platon da bu görüşü paylaşıyor…","te":"Plato: a great whirlpool","se":"Plato shared this view and thought…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Aristo: yeraltı gölleri","s":"Aristo'ya göre toprak buharı…","te":"Aristotle: underground lak","se":"Vapour from the ground condensed in…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Uzun süren yaygınlık","s":"Aristo'nun görüşü Orta Çağ'a…","te":"A long-lasting view","se":"Aristotle's view dominated the…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayet: kaynaklara yerleştir","s":"Görmedin mi? Allah gökten bir su…","te":"The verse: placed in sprin","se":"Do you not see that Allah sends…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"1580: Palissy","s":"Su döngüsünün ilk belirgin…","te":"1580: Palissy","se":"The first clear explanation of the…"}]}],"yorunge":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Dünya merkezli bakış","s":"İnsanlar uzun süre Güneş'in…","te":"Earth-centered view","se":"For a long time people thought the…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Güneş merkezli bakış","s":"Kopernik, Kepler ve Galileo ile…","te":"Sun-centered view","se":"With Copernicus, Kepler and Galileo…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Güneş de yol alır","s":"Güneş, gezegenleriyle birlikte…","te":"The Sun travels too","se":"The Sun, together with its planets…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Ay'ın menzilleri","s":"Yâsîn 39: Ay için menziller takdir…","te":"The Moon’s phases","se":"Ya-Sin 39: We have determined for…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Her biri bir felekte","s":"Her biri bir yörüngede yüzerler","te":"Each in an orbit","se":""}]}],"yukselme":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayetin bağlamı","s":"Allah kimi doğru yola iletmek…","te":"Context of the verse","se":"So whoever Allah wants to guide…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Benzetme","s":"Ruhsal darlık yaşayan kişi…","te":"The simile","se":"A person experiencing spiritual…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Basınç düşer","s":"Gökyüzüne doğru yükseldikçe…","te":"Pressure drops","se":"As one rises toward the sky…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Oksijen azalır","s":"Yukarı çıkıldıkça azalan oksijenin…","te":"Oxygen decreases","se":"It is written that the oxygen that…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Eşikler","s":"3000-5000 m arasında nefes zorluğu…","te":"Thresholds","se":"Difficulty breathing is felt…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tartışma","s":"Arabistan'daki yüksek dağlar…","te":"Debate","se":"Given the high mountains of Arabia…"}]}],"yuvarlak":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Gece ve gündüz","s":"Zümer 39:5: Geceyi gündüzün üzerine…","te":"Night and day","se":"Az-Zumar 39:5: He wraps the night…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Sarmak fiili","s":"Bu fiil başa sarık sarmak için de…","te":"The verb to wrap","se":"The verb is also used for winding a…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Küremsi yapı","s":"Gecenin gündüzün üzerine, gündüzün…","te":"A sphere-like structure","se":"The night being wound over the day…"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Dehâ kelimesi","s":"Nâziât 30: Ondan sonra da yerküreyi…","te":"The word deha","se":"An-Nazi'at 30: And after that He…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Devekuşu yumurtası","s":"Kaynağa göre aynı kökten kelimeler…","te":"The ostrich egg","se":"According to the source, words from…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Tartışma","s":"Kelime döşeyip düzledi diye de…","te":"The debate","se":"The word has also been understood…"}]}],"zaman":[{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Ayetler","s":"Hac 47 bir günün bin yıl gibi…","te":"The verses","se":"Al-Hajj 47 speaks of a day that is…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"İtiraz","s":"Bu ayetler yüzyıllarca bu nasıl…","te":"The objection","se":"For centuries these verses were met…"}]},{"f":[0.49,0.52],"z":1.1,"p":[{"u":0.44,"v":0.54,"lx":0.27,"ly":0.74,"t":"Özel Görelilik","s":"Hız arttıkça zaman yavaşlar","te":"Special Relativity","se":"As speed increases time slows down"}]},{"f":[0.51,0.5],"z":1.08,"p":[{"u":0.58,"v":0.52,"lx":0.73,"ly":0.74,"t":"Çekim alanı","s":"Genel Görelilik'e göre zaman büyük…","te":"Gravitational field","se":"Time passes more slowly in large…"}]},{"f":[0.49,0.46],"z":1.04,"p":[{"u":0.48,"v":0.42,"lx":0.27,"ly":0.26,"t":"Uçak deneyi","s":"Kitaba göre uçaktaki saat…","te":"The airplane experiment","se":"According to the book, the clock on…"}]},{"f":[0.51,0.46],"z":1.08,"p":[{"u":0.56,"v":0.44,"lx":0.73,"ly":0.26,"t":"Farklı okuma","s":"Ayetlerdeki yevm kelimesi bir gün…","te":"A different reading","se":"The word yawm in the verses may…"}]}]};
+
+/* ================= 2.5B ÇOKLU ADIM WEBGL2 DİORAMA, KATMAN AYRIŞTIRMA & CANLI FİZİK MOTORU =================
+   - 37 figüratif konuda her adım (1..N) için ayrı hiper-fotogerçekçi plaka:
+     * Adım 1: gorseller/konu/<id>.webp  (+ gorseller/depth/<id>.webp)
+     * Adım 2..N: gorseller/adim/<id>-<step>.webp  (+ gorseller/depth/adim/<id>-<step>.webp)
+   - Çift dokulu (dual-texture) WebGL2 shader ile adım geçişlerinde 3B katman ayrıştırmalı
+     (depth-stratified peel/settle) morphing ve altın topoğrafik tarama dalgası.
+   - 60fps sürekli canlı bilimsel hareket katmanı (.dio-fx): meteor, yörünge, pulsar demeti,
+     iç dalga, manto konveksiyonu, sinir atımı, biyometrik tarama, akustik perde vb.
+   - Film şeridi (.dio-strip) ile herhangi bir adıma tek tıkla doğrudan geçiş.
+   - Tebbet & Kevser dini hassasiyet gereği fotoğrafsız 6 farklı canlı kutsal geometri sahnesi sunar. */
 
 (function () {
   const SACRED_IDS = new Set(['tebbet', 'kevser']);
@@ -11845,228 +11851,83 @@ demirPage = section;
     'ari': 'bio', 'orumcek': 'bio', 'parmak-izi': 'bio'
   };
 
-  // [u, v] -> normalize görüntü koordinatları (0..1)
-  // [lx, ly] -> etiket rozetinin konumu (sahne yüzdesi 0..1)
-  const CURATED = {
-    'dag-kazik': [
-      { f: [0.47, 0.38], z: 1.04, p: [
-        { u: 0.46, v: 0.25, lx: 0.63, ly: 0.23, t: 'DAĞLAR', s: 'Yüzey kütlesi ve zirveler' },
-        { u: 0.50, v: 0.56, lx: 0.26, ly: 0.72, t: 'YER KABUĞU', s: 'Tortul kaya katmanları' }
-      ]},
-      { f: [0.54, 0.46], z: 1.08, p: [
-        { u: 0.46, v: 0.24, lx: 0.29, ly: 0.22, t: 'DAĞLAR', s: 'Yüzeydeki görünen kesim' },
-        { u: 0.77, v: 0.43, lx: 0.75, ly: 0.26, t: 'KAZIK', s: 'Gömülü sabitleyici · Nebe 78:7' }
-      ]},
-      { f: [0.50, 0.62], z: 1.15, p: [
-        { u: 0.50, v: 0.76, lx: 0.72, ly: 0.75, t: 'DERİN KÖK', s: 'İzostatik kök · mantoya uzanır' },
-        { u: 0.33, v: 0.57, lx: 0.26, ly: 0.33, t: 'KABUK TABAKASI', s: 'Kıvrımlı kayaçlar' }
-      ]},
-      { f: [0.52, 0.52], z: 1.10, p: [
-        { u: 0.47, v: 0.69, lx: 0.27, ly: 0.74, t: 'MANTO DENGESİ', s: 'Alt katman basıncı' },
-        { u: 0.76, v: 0.44, lx: 0.76, ly: 0.29, t: 'ÇADIR KAZIĞI', s: 'Üstteki görünen, alttaki gömülü' }
-      ]},
-      { f: [0.49, 0.50], z: 1.05, p: [
-        { u: 0.46, v: 0.25, lx: 0.27, ly: 0.24, t: 'ZİRVE', s: 'Denge sağlayan kütle' },
-        { u: 0.50, v: 0.75, lx: 0.71, ly: 0.76, t: 'SABİTLEYİCİ KÖK', s: 'Gökten-yere kesit bakışı' }
-      ]}
-    ],
-    'demir': [
-      { f: [0.50, 0.50], z: 1.04, p: [
-        { u: 0.50, v: 0.48, lx: 0.26, ly: 0.27, t: 'METEORİT', s: 'Kozmik demir-nikel çekirdeği' }
-      ]},
-      { f: [0.45, 0.44], z: 1.12, p: [
-        { u: 0.38, v: 0.46, lx: 0.25, ly: 0.28, t: 'GÜNEŞ YETERSİZ', s: '15 milyon °C demire yetmez' }
-      ]},
-      { f: [0.62, 0.38], z: 1.14, p: [
-        { u: 0.68, v: 0.32, lx: 0.72, ly: 0.25, t: 'DEV YILDIZ', s: 'Yaklaşık 3 milyar °C çekirdek' }
-      ]},
-      { f: [0.52, 0.48], z: 1.08, p: [
-        { u: 0.76, v: 0.54, lx: 0.74, ly: 0.74, t: 'SÜPERNOVA', s: 'Patlama ile uzaya saçılım' }
-      ]},
-      { f: [0.55, 0.50], z: 1.15, p: [
-        { u: 0.57, v: 0.45, lx: 0.73, ly: 0.28, t: 'KRİSTAL DOKU', s: 'Widmanstätten demir deseni' }
-      ]},
-      { f: [0.48, 0.52], z: 1.04, p: [
-        { u: 0.44, v: 0.54, lx: 0.27, ly: 0.75, t: 'DEMİR İNDİRİLDİ', s: 'Hadîd 57:25 · dış uzay kökeni' }
-      ]}
-    ],
-    'berzah': [
-      { f: [0.36, 0.45], z: 1.08, p: [
-        { u: 0.30, v: 0.39, lx: 0.26, ly: 0.25, t: 'TATLI / AZ TUZLU SU', s: 'Güneşli nehir & üst akıntı' }
-      ]},
-      { f: [0.50, 0.48], z: 1.12, p: [
-        { u: 0.50, v: 0.48, lx: 0.72, ly: 0.26, t: 'BERZAH · ENGEL', s: 'Rahmân 55:20 · hemen karışmaz' }
-      ]},
-      { f: [0.64, 0.46], z: 1.10, p: [
-        { u: 0.68, v: 0.46, lx: 0.73, ly: 0.74, t: 'TUZLU DENİZ', s: 'Yüksek yoğunluklu alt akıntı' }
-      ]},
-      { f: [0.50, 0.50], z: 1.08, p: [
-        { u: 0.50, v: 0.40, lx: 0.27, ly: 0.24, t: 'YOĞUNLUK SINIRI', s: 'Haloklin kırılma kuşağı' },
-        { u: 0.50, v: 0.72, lx: 0.72, ly: 0.76, t: 'BOĞAZ TABANI', s: 'Kayaç deniz eşiği' }
-      ]},
-      { f: [0.50, 0.48], z: 1.04, p: [
-        { u: 0.32, v: 0.40, lx: 0.26, ly: 0.26, t: 'ATLANTİK', s: 'Düşük tuzluluk' },
-        { u: 0.68, v: 0.44, lx: 0.74, ly: 0.26, t: 'AKDENİZ', s: 'Yüksek tuzluluk' }
-      ]}
-    ],
-    'dalga': [
-      { f: [0.48, 0.28], z: 1.10, p: [
-        { u: 0.48, v: 0.24, lx: 0.27, ly: 0.23, t: 'YÜZEY DALGASI', s: 'Güneş ışığının ulaştığı katman' }
-      ]},
-      { f: [0.50, 0.49], z: 1.14, p: [
-        { u: 0.52, v: 0.48, lx: 0.73, ly: 0.27, t: 'İÇ DALGA', s: 'Yoğunluk sınırında gizli dev dalga' }
-      ]},
-      { f: [0.50, 0.62], z: 1.10, p: [
-        { u: 0.50, v: 0.70, lx: 0.28, ly: 0.75, t: 'KARANLIK DERİNLİK', s: 'Nûr 24:40 · üst üste karanlıklar' }
-      ]},
-      { f: [0.50, 0.48], z: 1.04, p: [
-        { u: 0.48, v: 0.48, lx: 0.72, ly: 0.74, t: 'PİKNOKLİN', s: 'İki su katmanı arasındaki yüzey' }
-      ]}
-    ],
-    'tavan': [
-      { f: [0.50, 0.36], z: 1.08, p: [
-        { u: 0.50, v: 0.25, lx: 0.27, ly: 0.23, t: 'KORUYUCU TAVAN', s: 'Enbiyâ 21:32 · atmosfer kalkanı' }
-      ]},
-      { f: [0.68, 0.28], z: 1.14, p: [
-        { u: 0.72, v: 0.26, lx: 0.74, ly: 0.25, t: 'METEOR KALKANI', s: 'Sürtünmeyle zararsız yanma' }
-      ]},
-      { f: [0.35, 0.38], z: 1.12, p: [
-        { u: 0.28, v: 0.34, lx: 0.27, ly: 0.73, t: 'MANYETOSFER', s: 'Güneş rüzgârlarını saptırır' }
-      ]},
-      { f: [0.50, 0.52], z: 1.04, p: [
-        { u: 0.52, v: 0.58, lx: 0.72, ly: 0.75, t: 'YERYÜZÜ', s: 'Yaşam için korunmuş kubbe' }
-      ]}
-    ],
-    'dag-hareket': [
-      { f: [0.50, 0.36], z: 1.06, p: [
-        { u: 0.58, v: 0.27, lx: 0.28, ly: 0.24, t: 'DAĞ SİLSİLESİ', s: 'Duruyor sanılan kütle' }
-      ]},
-      { f: [0.46, 0.62], z: 1.14, p: [
-        { u: 0.44, v: 0.68, lx: 0.27, ly: 0.75, t: 'MANTO AKIMI', s: 'Kıtaları taşıyan yavaş hareket' }
-      ]},
-      { f: [0.56, 0.48], z: 1.10, p: [
-        { u: 0.62, v: 0.46, lx: 0.74, ly: 0.27, t: 'FAY SINIRI', s: 'Levha hareketiyle yükselen dağlar' }
-      ]},
-      { f: [0.50, 0.50], z: 1.04, p: [
-        { u: 0.50, v: 0.64, lx: 0.72, ly: 0.75, t: 'BULUT GİBİ GEÇİŞ', s: 'Neml 27:88 · tektonik sürüklenme' }
-      ]}
-    ],
-    'embriyo': [
-      { f: [0.22, 0.54], z: 1.14, p: [{ u: 0.18, v: 0.56, lx: 0.26, ly: 0.28, t: 'NUTFE', s: 'İlk mikroskobik damla' }] },
-      { f: [0.38, 0.50], z: 1.14, p: [{ u: 0.38, v: 0.50, lx: 0.30, ly: 0.25, t: 'ALAKA', s: 'Rahim duvarına tutunan' }] },
-      { f: [0.56, 0.46], z: 1.14, p: [{ u: 0.56, v: 0.46, lx: 0.66, ly: 0.25, t: 'MUDĞA', s: 'Çiğnenmiş et görünümü' }] },
-      { f: [0.76, 0.42], z: 1.14, p: [{ u: 0.76, v: 0.42, lx: 0.73, ly: 0.74, t: 'İZÂM · KEMİK', s: 'Kıkırdak taslakların sertleşmesi' }] },
-      { f: [0.52, 0.48], z: 1.03, p: [{ u: 0.74, v: 0.46, lx: 0.72, ly: 0.26, t: 'LAHM · DOKU', s: 'Mü’minûn 23:14 · gelişim sırası' }] }
-    ],
-    'yeralti': [
-      { f: [0.50, 0.32], z: 1.08, p: [{ u: 0.50, v: 0.26, lx: 0.27, ly: 0.24, t: 'YAĞMUR VE KAYNAK', s: 'Zümer 39:21 · gökten inen su' }] },
-      { f: [0.46, 0.56], z: 1.14, p: [{ u: 0.42, v: 0.58, lx: 0.26, ly: 0.74, t: 'GEÇİRİMLİ KAYA', s: 'Kireçtaşı süzülme katmanı' }] },
-      { f: [0.60, 0.62], z: 1.14, p: [{ u: 0.62, v: 0.62, lx: 0.73, ly: 0.74, t: 'AKİFER', s: 'Doğal yeraltı su deposu' }] },
-      { f: [0.50, 0.48], z: 1.04, p: [{ u: 0.55, v: 0.52, lx: 0.72, ly: 0.26, t: 'PINARLAR', s: 'Yeraltından yüzeye çıkış' }] }
-    ],
-    'petrol': [
-      { f: [0.50, 0.30], z: 1.08, p: [{ u: 0.48, v: 0.26, lx: 0.27, ly: 0.24, t: 'YEŞİL HAVZA', s: 'Önceki canlı ve bitki örtüsü' }] },
-      { f: [0.50, 0.54], z: 1.12, p: [{ u: 0.52, v: 0.52, lx: 0.73, ly: 0.26, t: 'GEÇİRİMSİZ KAPAK', s: 'Antiklinal kayaç tuzağı' }] },
-      { f: [0.52, 0.66], z: 1.16, p: [{ u: 0.52, v: 0.68, lx: 0.28, ly: 0.75, t: 'HAM PETROL', s: 'Sıkışmış karanlık organik rezerv' }] },
-      { f: [0.50, 0.50], z: 1.04, p: [{ u: 0.52, v: 0.66, lx: 0.72, ly: 0.75, t: 'A’LÂ 87:4-5', s: 'Karanlık çör çöpe dönüşüm' }] }
-    ],
-    'irem': [
-      { f: [0.50, 0.36], z: 1.08, p: [{ u: 0.50, v: 0.30, lx: 0.27, ly: 0.24, t: 'SÜTUNLU İREM', s: 'Fecr 89:7 · yükselen sütunlar' }] },
-      { f: [0.50, 0.62], z: 1.14, p: [{ u: 0.48, v: 0.65, lx: 0.28, ly: 0.75, t: 'GÖMÜLÜ KATMAN', s: 'Kum altındaki antik yapı temelleri' }] },
-      { f: [0.58, 0.48], z: 1.10, p: [{ u: 0.64, v: 0.48, lx: 0.73, ly: 0.27, t: 'ARABİSTAN ÇÖLÜ', s: 'Ubar / Şisr kazı analojisi' }] },
-      { f: [0.50, 0.48], z: 1.04, p: [{ u: 0.50, v: 0.35, lx: 0.72, ly: 0.74, t: 'ZAMANLA ÖRTÜLEN ŞEHİR', s: 'Kum tabakaları altında izler' }] }
-    ],
-    'firavun': [
-      { f: [0.28, 0.46], z: 1.12, p: [{ u: 0.26, v: 0.42, lx: 0.26, ly: 0.26, t: 'KIZILDENİZ', s: 'Suların kapandığı kıyı kesiti' }] },
-      { f: [0.66, 0.48], z: 1.14, p: [{ u: 0.68, v: 0.46, lx: 0.73, ly: 0.26, t: 'KRALLAR VADİSİ', s: '1881 / 1898 kraliyet buluntuları' }] },
-      { f: [0.52, 0.56], z: 1.06, p: [{ u: 0.62, v: 0.60, lx: 0.72, ly: 0.75, t: 'KORUNAN BEDEN', s: 'Yûnus 10:92 · tarihsel ibret' }] }
-    ],
-    'genisleme': [
-      { f: [0.50, 0.46], z: 1.04, p: [{ u: 0.50, v: 0.44, lx: 0.27, ly: 0.25, t: 'ZÂRİYÂT 51:47', s: '“Elbette genişleticiyiz”' }] },
-      { f: [0.46, 0.50], z: 1.12, p: [{ u: 0.42, v: 0.50, lx: 0.27, ly: 0.74, t: 'GÖKADALAR', s: 'Birbirinden uzaklaşan uzay dokusu' }] },
-      { f: [0.58, 0.42], z: 1.10, p: [{ u: 0.64, v: 0.36, lx: 0.73, ly: 0.26, t: '1929 · HUBBLE', s: 'Gözlemle doğrulanan genişleme' }] }
-    ],
-    'yorunge': [
-      { f: [0.50, 0.46], z: 1.05, p: [{ u: 0.50, v: 0.46, lx: 0.27, ly: 0.25, t: 'FELEK', s: 'Yâsîn 36:40 · kendi yörüngesi' }] },
-      { f: [0.60, 0.44], z: 1.12, p: [{ u: 0.62, v: 0.42, lx: 0.73, ly: 0.27, t: 'GALAKTİK HAREKET', s: 'Güneş’in de kendi rotası var' }] }
-    ],
-    'pulsar': [
-      { f: [0.50, 0.46], z: 1.06, p: [{ u: 0.50, v: 0.46, lx: 0.28, ly: 0.25, t: 'TÂRIK 86:1-3', s: '“Vuran, kapıyı çalan” yıldız' }] },
-      { f: [0.60, 0.36], z: 1.14, p: [{ u: 0.62, v: 0.34, lx: 0.73, ly: 0.27, t: 'DÜZENLİ VURUŞ', s: '1967 · radyo sinyal demeti' }] }
-    ],
-    'zaman': [
-      { f: [0.50, 0.48], z: 1.05, p: [{ u: 0.50, v: 0.48, lx: 0.28, ly: 0.26, t: 'YEVM', s: 'Gün veya uzun zaman dönemi' }] },
-      { f: [0.58, 0.42], z: 1.12, p: [{ u: 0.64, v: 0.40, lx: 0.73, ly: 0.74, t: 'GÖRELİLİK', s: 'Zaman gözlemciye göre değişir' }] }
-    ],
-    'on-lob': [
-      { f: [0.38, 0.44], z: 1.12, p: [{ u: 0.34, v: 0.42, lx: 0.27, ly: 0.25, t: 'ÖN LOB · NÂSİYE', s: 'Alak 96:15-16 · karar ve planlama' }] },
-      { f: [0.54, 0.48], z: 1.06, p: [{ u: 0.52, v: 0.48, lx: 0.73, ly: 0.74, t: 'SİNİR AĞI', s: 'Prefrontal korteks bağlantıları' }] }
-    ],
-    'parmak-izi': [
-      { f: [0.50, 0.48], z: 1.08, p: [{ u: 0.50, v: 0.48, lx: 0.27, ly: 0.25, t: 'BENÂN · PARMAK UCU', s: 'Kıyâme 75:4 · benzersiz kıvrımlar' }] },
-      { f: [0.56, 0.56], z: 1.14, p: [{ u: 0.58, v: 0.56, lx: 0.73, ly: 0.74, t: 'KİŞİYE ÖZGÜ', s: 'Bireysel iz yapısı' }] }
-    ],
-    'hiyeroglif': [
-      { f: [0.50, 0.46], z: 1.08, p: [{ u: 0.50, v: 0.34, lx: 0.27, ly: 0.25, t: 'ANTİK KABARTMA', s: 'Üç katmanlı taş yazıt analojisi' }] },
-      { f: [0.50, 0.62], z: 1.12, p: [{ u: 0.50, v: 0.66, lx: 0.73, ly: 0.75, t: '1822 ÇÖZÜM', s: 'Dilin yeniden okunması' }] }
-    ],
-    'ari': [
-      { f: [0.50, 0.46], z: 1.06, p: [{ u: 0.50, v: 0.46, lx: 0.27, ly: 0.25, t: 'İŞÇİ ARILAR', s: 'Nahl 16:68-69 · dişi kip fiiller' }] },
-      { f: [0.60, 0.58], z: 1.12, p: [{ u: 0.62, v: 0.60, lx: 0.73, ly: 0.75, t: 'PETEK GEOMETRİSİ', s: 'Altıgen verimli mimari' }] }
-    ],
-    'korunmusluk': [
-      { f: [0.50, 0.48], z: 1.05, p: [{ u: 0.50, v: 0.44, lx: 0.28, ly: 0.25, t: 'ERKEN MUSHAFLAR', s: 'Hicr 15:9 · ilk yüzyıl yazmaları' }] },
-      { f: [0.58, 0.56], z: 1.10, p: [{ u: 0.60, v: 0.60, lx: 0.73, ly: 0.74, t: 'KARBON TESTİ', s: 'Parşömen tarih aralıkları' }] }
-    ]
-  };
+  const VARIANT_VIEWS = [
+    null,
+    { f: [0.30, 0.36], z: 1.24, objPos: '24% 30%', cssFilter: 'contrast(1.08) saturate(0.88) brightness(0.96)' },
+    { f: [0.70, 0.38], z: 1.28, objPos: '78% 34%', cssFilter: 'contrast(1.12) sepia(0.18) brightness(0.95)' },
+    { f: [0.50, 0.72], z: 1.26, objPos: '50% 80%', cssFilter: 'contrast(1.18) brightness(0.90) saturate(0.94)' },
+    { f: [0.32, 0.64], z: 1.30, objPos: '28% 68%', cssFilter: 'contrast(1.14) sepia(0.12) brightness(0.98)' },
+    { f: [0.66, 0.52], z: 1.18, objPos: '70% 50%', cssFilter: 'contrast(1.10) saturate(0.82) brightness(1.02)' }
+  ];
 
-  function getStepSpec(id, stepIdx, stepMeta) {
-    const isEn = document.documentElement.lang === 'en';
-    const list = CURATED[id];
-    const cleanT = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
-    const cleanS = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 44);
-    if (list && list.length) {
-      const base = list[Math.min(stepIdx, list.length - 1)];
-      if (!isEn) return base;
-      // İngilizce sayfalarda Türkçe etiket sızmasın; kamera ve pin koordinatları korunur
-      const first = (base.p && base.p[0]) || { u: base.f[0], v: base.f[1], lx: 0.27, ly: 0.25 };
-      return {
-        f: base.f,
-        z: base.z,
-        p: cleanT ? [{ u: first.u, v: first.v, lx: first.lx, ly: first.ly, t: cleanT, s: cleanS }] : []
-      };
+  function hasBespokePlate(id, stepIdx) {
+    if (SACRED_IDS.has(id)) return false;
+    if (stepIdx <= 0) return true;
+    const set = window.KM_ADIM_SET;
+    if (set && typeof set.has === 'function') {
+      return set.has(`${id}-${stepIdx + 1}`);
     }
-    // Diğer konular için SAHNE_METIN'den deterministik sinematik odak & etiket
-    const angles = [
-      { f: [0.48, 0.46], z: 1.04, u: 0.46, v: 0.44, lx: 0.27, ly: 0.25 },
-      { f: [0.55, 0.44], z: 1.10, u: 0.58, v: 0.44, lx: 0.73, ly: 0.26 },
-      { f: [0.45, 0.54], z: 1.12, u: 0.42, v: 0.56, lx: 0.27, ly: 0.74 },
-      { f: [0.54, 0.54], z: 1.09, u: 0.56, v: 0.58, lx: 0.73, ly: 0.74 }
-    ];
-    const a = angles[stepIdx % angles.length];
+    return false;
+  }
+
+  function getStepAssets(id, stepIdx) {
+    const kmRoot = window.KM_ROOT || './';
+    if (SACRED_IDS.has(id)) return { img: '', depth: '', variant: 0 };
+    const baseImg = (typeof KRESIM !== 'undefined' && KRESIM[id]) ? KRESIM[id] : `${kmRoot}gorseller/konu/${id}.webp`;
+    const baseDepth = `${kmRoot}gorseller/depth/${id}.webp`;
+    if (stepIdx <= 0) {
+      return { img: baseImg, depth: baseDepth, variant: 0 };
+    }
+    if (!hasBespokePlate(id, stepIdx)) {
+      return { img: baseImg, depth: baseDepth, variant: ((stepIdx - 1) % 5) + 1 };
+    }
+    const sno = stepIdx + 1;
     return {
-      f: a.f,
-      z: a.z,
-      p: cleanT ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: cleanT, s: cleanS }] : []
+      img: `${kmRoot}gorseller/adim/${id}-${sno}.webp`,
+      depth: `${kmRoot}gorseller/depth/adim/${id}-${sno}.webp`,
+      variant: 0
     };
   }
 
-  function buildSacredSvg() {
-    const rays = [];
-    for (let i = 0; i < 8; i++) {
-      const ang = i * 45;
-      rays.push(`<rect x="120" y="120" width="160" height="160" fill="none" stroke="rgba(224,178,98,0.38)" stroke-width="1" transform="rotate(${ang} 200 200)"/>`);
+  function getStepSpec(id, stepIdx, stepMeta) {
+    const isEn = document.documentElement.lang === 'en';
+    const data = window.KM_STEPS_DATA && window.KM_STEPS_DATA[id];
+    const variant = (!SACRED_IDS.has(id) && stepIdx > 0 && !hasBespokePlate(id, stepIdx))
+      ? ((stepIdx - 1) % 5) + 1
+      : 0;
+    const vv = variant ? VARIANT_VIEWS[variant] : null;
+    if (data && data.length) {
+      const base = data[Math.min(stepIdx, data.length - 1)];
+      const pins = (base.p || []).map(item => ({
+        u: item.u, v: item.v, lx: item.lx, ly: item.ly,
+        t: isEn ? (item.te || item.t) : item.t,
+        s: isEn ? (item.se || item.s) : item.s
+      }));
+      return {
+        f: vv ? vv.f.slice() : (base.f || [0.5, 0.48]),
+        z: vv ? Math.max(base.z || 1.05, vv.z) : (base.z || 1.05),
+        p: pins,
+        variant
+      };
     }
-    return `<svg class="dio-sacred-svg" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="184" fill="none" stroke="rgba(224,178,98,0.22)" stroke-width="1" stroke-dasharray="3 7"/>
-      <circle cx="200" cy="200" r="144" fill="none" stroke="rgba(224,178,98,0.32)" stroke-width="1.2"/>
-      <circle cx="200" cy="200" r="113" fill="none" stroke="rgba(224,178,98,0.18)" stroke-width="1"/>
-      ${rays.join('')}
-      <circle cx="200" cy="200" r="76" fill="none" stroke="rgba(224,178,98,0.28)" stroke-width="1"/>
-    </svg>`;
+    const cleanT = (stepMeta && (stepMeta.t || stepMeta.n) || '').split('·')[0].trim().slice(0, 26);
+    const cleanS = (stepMeta && stepMeta.n && stepMeta.t ? stepMeta.n : (stepMeta && stepMeta.k ? stepMeta.k.split('·')[0].trim() : '')).slice(0, 42);
+    const angles = [
+      { f: [0.49, 0.46], z: 1.04, u: 0.46, v: 0.44, lx: 0.27, ly: 0.26 },
+      { f: [0.51, 0.46], z: 1.08, u: 0.56, v: 0.44, lx: 0.73, ly: 0.26 },
+      { f: [0.49, 0.52], z: 1.10, u: 0.44, v: 0.54, lx: 0.27, ly: 0.74 },
+      { f: [0.51, 0.50], z: 1.08, u: 0.58, v: 0.52, lx: 0.73, ly: 0.74 }
+    ];
+    const a = angles[stepIdx % angles.length];
+    return {
+      f: vv ? vv.f.slice() : a.f,
+      z: vv ? vv.z : a.z,
+      p: cleanT ? [{ u: a.u, v: a.v, lx: a.lx, ly: a.ly, t: cleanT, s: cleanS }] : [],
+      variant
+    };
   }
 
-  // WebGL Shader kaynakları
+  // ---- Çift Dokulu WebGL2 3B Katman Ayrıştırmalı Shader ----
   const VS_SRC = `
     attribute vec2 aPos;
     varying vec2 vUv;
@@ -12079,15 +11940,24 @@ demirPage = section;
   const FS_SRC = `
     precision mediump float;
     varying vec2 vUv;
-    uniform sampler2D uImg;
-    uniform sampler2D uDepth;
+    uniform sampler2D uImgA;
+    uniform sampler2D uDepthA;
+    uniform sampler2D uImgB;
+    uniform sampler2D uDepthB;
     uniform vec2 uRes;
-    uniform vec2 uImgSize;
+    uniform vec2 uImgSizeA;
+    uniform vec2 uImgSizeB;
     uniform vec2 uPointer;
-    uniform vec2 uFocus;
-    uniform float uZoom;
+    uniform vec2 uFocusA;
+    uniform vec2 uFocusB;
+    uniform float uZoomA;
+    uniform float uZoomB;
+    uniform float uMix;
+    uniform float uDir;
     uniform float uTime;
     uniform float uStrength;
+    uniform float uVariantA;
+    uniform float uVariantB;
 
     vec2 coverUv(vec2 uv, vec2 res, vec2 imgSize, float zoom, vec2 focus) {
       vec2 screen = res / max(res.y, 1.0);
@@ -12097,44 +11967,99 @@ demirPage = section;
       vec2 scale = sAsp > tAsp ? vec2(1.0, tAsp / sAsp) : vec2(sAsp / tAsp, 1.0);
       vec2 p = (uv - 0.5) * scale / max(zoom, 1.0);
       vec2 fOff = (focus - 0.5) * (1.0 - 1.0 / max(zoom, 1.0)) * 0.85;
-      // Görsel y ekseni ters
       return vec2(0.5 + p.x + fOff.x, 0.5 - p.y + fOff.y);
     }
 
-    float sampDepth(vec2 uv) {
-      return texture2D(uDepth, clamp(uv, 0.002, 0.998)).r;
+    vec4 sampleLayered(sampler2D imgT, sampler2D depT, vec2 baseUv, vec2 shift, float peelOffset, float variant) {
+      float d0 = texture2D(depT, clamp(baseUv, 0.002, 0.998)).r;
+      // 3 katmanlı jeolojik/optik ayrışma (geçiş sırasında ve derinlik-katman varyantlarında)
+      float tier = step(0.34, d0) + step(0.67, d0) - 1.0; // -1, 0, +1
+      float isVar = step(0.5, variant);
+      // Varyant modunda ön/orta/arka katmanları kalıcı olarak hafifçe ayrıştır
+      float varAngle = variant * 1.37;
+      vec2 varExplode = isVar * vec2(sin(varAngle) * 0.019 * tier, cos(varAngle * 0.7) * 0.022 * tier);
+      vec2 peel = vec2(peelOffset * tier * 0.032, peelOffset * (d0 - 0.48) * 0.055) + varExplode;
+      vec2 uv = baseUv - shift * (d0 - 0.34) + peel;
+      float d1 = texture2D(depT, clamp(uv, 0.002, 0.998)).r;
+      uv = baseUv - shift * (mix(d0, d1, 0.65) - 0.34) + peel * 0.85;
+      float d2 = texture2D(depT, clamp(uv, 0.002, 0.998)).r;
+      uv = clamp(baseUv - shift * (d2 - 0.34) + peel * 0.72, 0.002, 0.998);
+      vec3 col = texture2D(imgT, uv).rgb;
+      float eps = 0.006;
+      float dx = texture2D(depT, clamp(uv + vec2(eps, 0.0), 0.002, 0.998)).r - texture2D(depT, clamp(uv - vec2(eps, 0.0), 0.002, 0.998)).r;
+      float dy = texture2D(depT, clamp(uv + vec2(0.0, eps), 0.002, 0.998)).r - texture2D(depT, clamp(uv - vec2(0.0, eps), 0.002, 0.998)).r;
+      vec3 norm = normalize(vec3(-dx * 3.8, dy * 3.8, 1.0));
+      vec3 lightDir = normalize(vec3(0.42 + uPointer.x * 0.75 + sin(uTime * 0.55) * 0.12, 0.52 - uPointer.y * 0.55, 0.85));
+      float spec = pow(max(dot(norm, lightDir), 0.0), 14.0);
+      col += vec3(0.95, 0.77, 0.44) * spec * smoothstep(0.18, 0.85, d2) * 0.095;
+
+      // Bespoke plaka beklenirken (V4.1) katman-analiz optik tonlama ve altın topoğrafik izohipsler
+      if (isVar > 0.5) {
+        float luma = dot(col, vec3(0.299, 0.587, 0.114));
+        float e1 = (d2 - 0.34) / 0.018;
+        float e2 = (d2 - 0.67) / 0.018;
+        float edgeTier = max(exp(-e1 * e1), exp(-e2 * e2));
+        float topoFreq = variant > 3.5 ? 11.0 : 8.5;
+        float topoLine = smoothstep(0.90, 0.985, abs(sin((d2 + sin(uTime * 0.25) * 0.008) * 3.14159265 * topoFreq)));
+        float gradEdge = clamp(length(vec2(dx, dy)) * 5.2, 0.0, 1.0);
+        if (variant < 1.5) {
+          // 1: Soğuk arduvaz-altın derinlik kesiti
+          col = mix(col, vec3(luma * 0.78, luma * 0.92, luma * 1.06), 0.36);
+          col += vec3(0.42, 0.78, 0.82) * edgeTier * 0.18 + vec3(0.90, 0.72, 0.38) * topoLine * 0.10;
+        } else if (variant < 2.5) {
+          // 2: Sıcak kehribar kabartma vurgusu
+          col = mix(col * 1.04, vec3(luma * 1.12, luma * 0.94, luma * 0.74), 0.32);
+          col += vec3(0.94, 0.74, 0.36) * (edgeTier * 0.22 + gradEdge * 0.16);
+        } else if (variant < 3.5) {
+          // 3: Yüksek kontrast obsidyen tabaka röntgeni
+          col = pow(max(col, vec3(0.001)), vec3(1.18)) * 0.94;
+          col = mix(col, vec3(luma * 0.82, luma * 0.86, luma * 0.94), 0.28);
+          col += vec3(0.92, 0.74, 0.40) * (topoLine * 0.15 + edgeTier * 0.26);
+        } else if (variant < 4.5) {
+          // 4: Altın topoğrafik katman ayrımı
+          col = mix(col, vec3(luma * 1.04, luma * 0.95, luma * 0.82), 0.24);
+          col += vec3(0.95, 0.78, 0.42) * (topoLine * 0.18 + edgeTier * 0.20 + gradEdge * 0.12);
+        } else {
+          // 5: Genişletilmiş sentez görünümü (sakin arduvaz-kehribar)
+          col = mix(col, vec3(luma * 0.88, luma * 0.92, luma * 0.98), 0.30);
+          col += vec3(0.88, 0.72, 0.44) * (edgeTier * 0.16 + spec * 0.25);
+        }
+        // Katmanlar arası zarif derinlik gölge dikişi
+        col *= 1.0 - edgeTier * 0.10;
+      }
+      return vec4(col, d2);
     }
 
     void main() {
-      vec2 baseUv = coverUv(vUv, uRes, uImgSize, uZoom, uFocus);
-      float d0 = sampDepth(baseUv);
-      vec2 drift = vec2(sin(uTime * 0.42) * 0.0045, cos(uTime * 0.31) * 0.003);
+      vec2 drift = vec2(sin(uTime * 0.48) * 0.0055, cos(uTime * 0.35) * 0.0038);
       vec2 shift = (uPointer + drift) * uStrength;
 
-      // 5-tap iteratif derinlik-paralaks yer değiştirmesi (yırtılmasız, net ön/arka ayrımı)
-      vec2 uv = baseUv - shift * (d0 - 0.34);
-      float d1 = sampDepth(uv);
-      uv = baseUv - shift * (mix(d0, d1, 0.65) - 0.34);
-      float d2 = sampDepth(uv);
-      uv = baseUv - shift * (d2 - 0.34);
-      uv = clamp(uv, 0.002, 0.998);
+      float m = clamp(uMix, 0.0, 1.0);
+      float breathe = sin(uTime * 0.8) * 0.008;
+      vec2 uvB = coverUv(vUv, uRes, uImgSizeB, uZoomB * (1.0 + breathe), uFocusB);
+      vec4 resB = sampleLayered(uImgB, uDepthB, uvB, shift, (1.0 - m) * -uDir, uVariantB);
 
-      vec3 col = texture2D(uImg, uv).rgb;
-      // Hafif kenarlarda renk derinliği + yumuşak altın ışık eğimi (sonlu fark normali)
-      float eps = 0.006;
-      float dx = sampDepth(uv + vec2(eps, 0.0)) - sampDepth(uv - vec2(eps, 0.0));
-      float dy = sampDepth(uv + vec2(0.0, eps)) - sampDepth(uv - vec2(0.0, eps));
-      vec3 norm = normalize(vec3(-dx * 3.8, dy * 3.8, 1.0));
-      vec3 lightDir = normalize(vec3(0.45 + uPointer.x * 0.75, 0.52 - uPointer.y * 0.55, 0.85));
-      float spec = pow(max(dot(norm, lightDir), 0.0), 14.0);
-      float rim = smoothstep(0.18, 0.85, d2);
-      col += vec3(0.95, 0.76, 0.42) * spec * rim * 0.085;
+      vec3 col = resB.rgb;
+      if (m < 0.998) {
+        vec2 uvA = coverUv(vUv, uRes, uImgSizeA, uZoomA * (1.0 + breathe), uFocusA);
+        vec4 resA = sampleLayered(uImgA, uDepthA, uvA, shift, m * uDir, uVariantA);
+        // Derinlik temelli katman geçiş eğrisi
+        float cut = smoothstep(m - 0.22, m + 0.22, (1.0 - resB.a) * 0.42 + m * 0.58 + (vUv.x - 0.5) * 0.10 * uDir);
+        float blend = smoothstep(0.0, 1.0, m);
+        col = mix(resA.rgb, resB.rgb, clamp(blend * 0.78 + cut * 0.22, 0.0, 1.0));
+        // Altın topoğrafik katman ayrıştırma tarama ışığı
+        float scanMask = sin(m * 3.14159265);
+        float cD = (resB.a - m) / 0.052;
+        float contour = exp(-cD * cD);
+        float wD = ((uDir > 0.0 ? vUv.x : 1.0 - vUv.x) - m) / 0.06;
+        float wave = exp(-wD * wD);
+        col += vec3(0.92, 0.72, 0.38) * (contour * 0.28 + wave * 0.16) * scanMask;
+      }
 
       // Sinematik obsidyen kenar vinyeti
       vec2 vig = vUv - 0.5;
-      float vf = 1.0 - dot(vig, vig) * 0.72;
-      col *= clamp(vf, 0.42, 1.04);
-
+      float vf = 1.0 - dot(vig, vig) * 0.68;
+      col *= clamp(vf, 0.44, 1.05);
       gl_FragColor = vec4(col, 1.0);
     }
   `;
@@ -12143,10 +12068,7 @@ demirPage = section;
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      gl.deleteShader(sh);
-      return null;
-    }
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
     return sh;
   }
 
@@ -12156,17 +12078,13 @@ demirPage = section;
     try { gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts); }
     catch (e) { gl = null; }
     if (!gl) return null;
-
     const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
     if (!vs || !fs) return null;
     const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs);
-      return null;
+      gl.deleteProgram(prog); gl.deleteShader(vs); gl.deleteShader(fs); return null;
     }
     gl.useProgram(prog);
 
@@ -12178,11 +12096,13 @@ demirPage = section;
     gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
 
     const U = {};
-    ['uImg', 'uDepth', 'uRes', 'uImgSize', 'uPointer', 'uFocus', 'uZoom', 'uTime', 'uStrength'].forEach(k => {
+    ['uImgA','uDepthA','uImgB','uDepthB','uRes','uImgSizeA','uImgSizeB','uPointer','uFocusA','uFocusB','uZoomA','uZoomB','uMix','uDir','uTime','uStrength','uVariantA','uVariantB'].forEach(k => {
       U[k] = gl.getUniformLocation(prog, k);
     });
-    gl.uniform1i(U.uImg, 0);
-    gl.uniform1i(U.uDepth, 1);
+    gl.uniform1i(U.uImgA, 0);
+    gl.uniform1i(U.uDepthA, 1);
+    gl.uniform1i(U.uImgB, 2);
+    gl.uniform1i(U.uDepthB, 3);
 
     const makeTex = (unit, fillByte) => {
       const t = gl.createTexture();
@@ -12192,16 +12112,16 @@ demirPage = section;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      const px = new Uint8Array([fillByte, fillByte, fillByte, 255]);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([fillByte, fillByte, fillByte, 255]));
       return t;
     };
-    const texImg = makeTex(0, 10);
-    const texDepth = makeTex(1, 110);
+    const texImgA = makeTex(0, 10), texDepthA = makeTex(1, 110);
+    const texImgB = makeTex(2, 10), texDepthB = makeTex(3, 110);
 
     return {
-      gl, prog, U, texImg, texDepth,
+      gl, prog, U, texImgA, texDepthA, texImgB, texDepthB,
       upload(unit, tex, imgEl) {
+        if (!imgEl) return;
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -12209,12 +12129,9 @@ demirPage = section;
       },
       destroy() {
         try {
-          gl.deleteTexture(texImg);
-          gl.deleteTexture(texDepth);
-          gl.deleteBuffer(buf);
-          gl.deleteProgram(prog);
-          gl.deleteShader(vs);
-          gl.deleteShader(fs);
+          [texImgA, texDepthA, texImgB, texDepthB].forEach(t => gl.deleteTexture(t));
+          gl.deleteBuffer(buf); gl.deleteProgram(prog);
+          gl.deleteShader(vs); gl.deleteShader(fs);
           const ext = gl.getExtension('WEBGL_lose_context');
           if (ext) ext.loseContext();
         } catch (e) {}
@@ -12222,11 +12139,296 @@ demirPage = section;
     };
   }
 
+  // ---- 60fps Konu & Adım Duyarlı Canlı Bilimsel Hareket Katmanı (.dio-fx) ----
+  function drawLiveFx(ctx, W, H, t, id, stepIdx) {
+    ctx.clearRect(0, 0, W, H);
+    if (!W || !H) return;
+    ctx.save();
+    const gold = '229,182,100';
+    const cyan = '136,220,224';
+
+    if (id === 'direksiz') {
+      const cx = W * 0.5, gy = H * 0.86;
+      if (stepIdx === 3) {
+        // Adım 4: görünmeyen dikey altın kuvvet sütunları (katman arası akış)
+        for (let i = 0; i < 5; i++) {
+          const x = W * (0.20 + i * 0.15);
+          const g = ctx.createLinearGradient(x, gy, x, H * 0.18);
+          g.addColorStop(0, `rgba(${gold},0.0)`);
+          g.addColorStop(0.5, `rgba(${gold},${(0.14 + 0.08 * Math.sin(t * 1.8 + i)).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${cyan},0.0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(x - 10, H * 0.16, 20, gy - H * 0.16);
+          const py = gy - ((t * 48 + i * 62) % (gy - H * 0.18));
+          ctx.beginPath(); ctx.arc(x, py, 2.2, 0, 6.283);
+          ctx.fillStyle = `rgba(255,235,180,0.68)`; ctx.fill();
+        }
+      } else if (stepIdx === 4) {
+        // Adım 5: Dünya ve Mars etrafında nabız atan çekim alanı halkaları
+        for (let k = 0; k < 3; k++) {
+          const r = Math.min(W, H) * (0.16 + ((t * 0.14 + k * 0.33) % 1) * 0.24);
+          const a = (1 - ((t * 0.14 + k * 0.33) % 1)) * 0.28;
+          ctx.strokeStyle = `rgba(${gold},${a.toFixed(3)})`; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(W * 0.34, H * 0.50, r, 0, 6.283); ctx.stroke();
+        }
+      } else {
+        // Atmosferik denge yayları ve akan ışık noktaları
+        for (let i = 0; i < 3; i++) {
+          const R = Math.max(W * 0.55, H * 0.9) + i * 28;
+          ctx.strokeStyle = `rgba(${i === 0 ? gold : cyan},${(0.16 - i * 0.03).toFixed(3)})`;
+          ctx.lineWidth = i === 0 ? 1.5 : 1;
+          ctx.beginPath(); ctx.arc(cx, H * 0.94 + R * 0.65, R, Math.PI * 1.18, Math.PI * 1.82); ctx.stroke();
+          const ang = Math.PI * (1.22 + ((t * 0.06 + i * 0.31) % 0.56));
+          const px = cx + Math.cos(ang) * R, py = H * 0.94 + R * 0.65 + Math.sin(ang) * R;
+          if (py > 0 && py < H) {
+            ctx.beginPath(); ctx.arc(px, py, 2.5, 0, 6.283);
+            ctx.fillStyle = `rgba(255,232,175,0.75)`; ctx.fill();
+          }
+        }
+      }
+    } else if (id === 'dag-hareket') {
+      // Yüksekte kayan bulut akımları + derinlikte manto konveksiyon okları
+      for (let i = 0; i < 4; i++) {
+        const x = ((t * (28 + i * 9) + i * W * 0.28) % (W + 180)) - 90;
+        const y = H * (0.19 + (i % 2) * 0.09);
+        const cg = ctx.createLinearGradient(x - 70, y, x + 70, y);
+        cg.addColorStop(0, 'rgba(255,245,220,0)');
+        cg.addColorStop(0.5, 'rgba(255,245,220,0.16)');
+        cg.addColorStop(1, 'rgba(255,245,220,0)');
+        ctx.fillStyle = cg; ctx.fillRect(x - 70, y - 5, 140, 10);
+      }
+      // Derin tektonik kayma vektörleri
+      const my = H * 0.80;
+      for (let i = 0; i < 5; i++) {
+        const dir = stepIdx === 4 ? (i < 2 ? -1 : 1) : 1;
+        const px = ((t * 24 * dir + i * W * 0.22 + W * 4) % (W + 40)) - 20;
+        ctx.strokeStyle = `rgba(242,162,82,0.46)`; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(px - 10 * dir, my - 4); ctx.lineTo(px, my); ctx.lineTo(px - 10 * dir, my + 4);
+        ctx.stroke();
+      }
+    } else if (id === 'pulsar') {
+      const cx = W * 0.50, cy = H * 0.48;
+      const ang = t * 1.9;
+      for (let s = 0; s < 2; s++) {
+        const a = ang + s * Math.PI;
+        const g = ctx.createLinearGradient(cx, cy, cx + Math.cos(a) * W * 0.48, cy + Math.sin(a) * W * 0.48);
+        g.addColorStop(0, `rgba(255,242,205,0.42)`);
+        g.addColorStop(1, `rgba(${cyan},0)`);
+        ctx.strokeStyle = g; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * W * 0.48, cy + Math.sin(a) * W * 0.48); ctx.stroke();
+      }
+      for (let k = 0; k < 3; k++) {
+        const p = ((t * 0.55 + k * 0.33) % 1);
+        ctx.strokeStyle = `rgba(${gold},${((1 - p) * 0.32).toFixed(3)})`; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, 18 + p * Math.min(W, H) * 0.38, 0, 6.283); ctx.stroke();
+      }
+    } else if (id === 'tavan' || id === 'geri-donduren') {
+      // Süzülen meteor çizgisi / radyo dalgası yayları
+      if (id === 'tavan') {
+        const p = (t * 0.42) % 1;
+        if (p < 0.55) {
+          const k = p / 0.55;
+          const mx = W * (0.85 - k * 0.38), my = H * (0.12 + k * 0.24);
+          const g = ctx.createLinearGradient(mx + 64, my - 40, mx, my);
+          g.addColorStop(0, 'rgba(255,215,140,0)');
+          g.addColorStop(1, `rgba(255,235,180,${((1 - k) * 0.92).toFixed(3)})`);
+          ctx.strokeStyle = g; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(mx + 64, my - 40); ctx.lineTo(mx, my); ctx.stroke();
+        }
+      } else {
+        for (let k = 0; k < 4; k++) {
+          const p = (t * 0.38 + k * 0.25) % 1;
+          ctx.strokeStyle = `rgba(${gold},${((1 - p) * 0.28).toFixed(3)})`; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(W * 0.24, H * 0.78, 22 + p * W * 0.55, Math.PI * 1.15, Math.PI * 1.92); ctx.stroke();
+        }
+      }
+    } else if (id === 'berzah' || id === 'dalga') {
+      // Canlı haloklin / iç dalga titreşimi
+      const yMid = id === 'berzah' ? H * 0.52 : H * (0.34 + stepIdx * 0.08);
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 16) {
+          const y = yMid + i * 22 + Math.sin(x * 0.016 - t * (1.2 + i * 0.3) + i) * (7 + i * 3);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = i === 0 ? `rgba(${gold},0.28)` : `rgba(${cyan},0.16)`;
+        ctx.lineWidth = i === 0 ? 1.5 : 1;
+        ctx.stroke();
+      }
+    } else if (id === 'yorunge' || id === 'yuvarlak' || id === 'genisleme' || id === 'ayrilma' || id === 'zaman') {
+      const cx = W * 0.5, cy = H * 0.5;
+      for (let k = 0; k < 2; k++) {
+        const rx = W * (0.24 + k * 0.14), ry = H * (0.16 + k * 0.10);
+        ctx.strokeStyle = `rgba(${gold},${(0.16 - k * 0.05).toFixed(3)})`; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, -0.22 + k * 0.18, 0, 6.283); ctx.stroke();
+        const ang = t * (0.45 - k * 0.18) + k * 2.1;
+        const px = cx + Math.cos(ang) * rx * Math.cos(-0.22 + k * 0.18) - Math.sin(ang) * ry * Math.sin(-0.22 + k * 0.18);
+        const py = cy + Math.cos(ang) * rx * Math.sin(-0.22 + k * 0.18) + Math.sin(ang) * ry * Math.cos(-0.22 + k * 0.18);
+        ctx.beginPath(); ctx.arc(px, py, 3.0, 0, 6.283);
+        ctx.fillStyle = `rgba(255,232,178,0.82)`; ctx.fill();
+      }
+    } else if (id === 'parmak-izi' || id === 'firavun' || id === 'korunmusluk' || id === 'hiyeroglif' || id === 'dag-kazik') {
+      // Zarif altın lazer/optik tarama çizgisi (biyometrik / radyografi / jeolojik derinlik)
+      const sy = H * (0.14 + (0.5 + 0.5 * Math.sin(t * 0.85)) * 0.72);
+      const sg = ctx.createLinearGradient(0, sy - 18, 0, sy + 18);
+      sg.addColorStop(0, `rgba(${gold},0)`);
+      sg.addColorStop(0.5, `rgba(${gold},0.16)`);
+      sg.addColorStop(1, `rgba(${gold},0)`);
+      ctx.fillStyle = sg; ctx.fillRect(0, sy - 18, W, 36);
+      ctx.strokeStyle = `rgba(${gold},0.42)`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(W * 0.08, sy); ctx.lineTo(W * 0.92, sy); ctx.stroke();
+    } else if (id === 'ari') {
+      // Altın 8-şekilli dans izi
+      const cx = W * 0.5, cy = H * 0.52, rx = Math.min(W, H) * 0.18, ry = rx * 0.45;
+      const p = t * 1.1;
+      ctx.strokeStyle = `rgba(${gold},0.22)`; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * 6.283;
+        const x = cx + Math.sin(a) * rx, y = cy + Math.sin(a * 2) * ry;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + Math.sin(p) * rx, cy + Math.sin(p * 2) * ry, 4, 0, 6.283);
+      ctx.fillStyle = `rgba(255,234,175,0.9)`; ctx.fill();
+    } else if (id === 'on-lob' || id === 'aci' || id === 'uyku') {
+      // Sinir atımı / işitme perdesi dalga akışı
+      const y0 = H * 0.52;
+      for (let k = 0; k < 2; k++) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 12) {
+          const damp = id === 'uyku' && x > W * 0.55 ? Math.exp(-(x - W * 0.55) * 0.015) : 1;
+          const y = y0 + (k - 0.5) * 28 + Math.sin(x * 0.032 - t * 2.8 + k * 1.6) * 14 * damp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${k === 0 ? gold : cyan},0.24)`; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    } else {
+      // Evrensel zarif altın optik halka nefesi
+      const cx = W * 0.5, cy = H * 0.5;
+      const r = Math.min(W, H) * (0.34 + 0.015 * Math.sin(t * 1.1));
+      ctx.strokeStyle = `rgba(${gold},0.13)`; ctx.lineWidth = 1;
+      ctx.setLineDash([4, 10]);
+      ctx.beginPath(); ctx.arc(cx, cy, r, t * 0.08, t * 0.08 + 6.283); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  // ---- Dini Hassasiyet: 6 Farklı Canlı Fotoğrafsız Kutsal Geometri Kompozisyonu ----
+  function drawSacredScene(ctx, W, H, t, id, stepIdx) {
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
+    const bg = ctx.createRadialGradient(cx, cy, R * 0.08, cx, cy, Math.max(W, H) * 0.65);
+    bg.addColorStop(0, stepIdx === 3 && id === 'kevser' ? 'rgba(229,182,100,0.22)' : 'rgba(196,142,68,0.14)');
+    bg.addColorStop(0.55, 'rgba(20,17,14,0.88)');
+    bg.addColorStop(1, '#06070B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(229,182,100,0.34)';
+    ctx.lineWidth = 1.2;
+
+    if (id === 'kevser') {
+      if (stepIdx === 0) {
+        // 3 eş merkezli gayb zaman halkası
+        [0.62, 0.88, 1.16].forEach((m, i) => {
+          ctx.setLineDash(i === 1 ? [5, 7] : []);
+          ctx.beginPath(); ctx.arc(cx, cy, R * m, t * 0.08 * (i % 2 ? -1 : 1), t * 0.08 * (i % 2 ? -1 : 1) + 6.283); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+      } else if (stepIdx === 1) {
+        // Sönen tekil kor + sakin altın merkez
+        ctx.beginPath(); ctx.arc(cx - R * 0.42, cy, 7, 0, 6.283);
+        ctx.fillStyle = 'rgba(205,122,82,0.55)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + R * 0.25, cy, R * 0.22, 0, 6.283);
+        ctx.strokeStyle = 'rgba(244,218,162,0.6)'; ctx.stroke();
+      } else if (stepIdx === 2) {
+        // Daralan koyu kafes içinde sarsılmayan iç ışık
+        for (let i = 0; i < 6; i++) {
+          const a = i * Math.PI / 3 + Math.sin(t * 0.6) * 0.04;
+          ctx.strokeStyle = 'rgba(180,145,105,0.28)';
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 1.1, cy + Math.sin(a) * R * 1.1);
+          ctx.lineTo(cx + Math.cos(a) * R * 0.48, cy + Math.sin(a) * R * 0.48); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, 6.283); ctx.strokeStyle = 'rgba(244,218,162,0.75)'; ctx.stroke();
+      } else if (stepIdx === 3) {
+        // Kevser: akan altın yıldız nehir akışı
+        for (let i = 0; i < 24; i++) {
+          const p = (t * 0.18 + i * 0.045) % 1;
+          const x = W * p, y = cy + Math.sin(p * 6.28 + t * 0.8 + i * 0.3) * R * 0.38;
+          ctx.beginPath(); ctx.arc(x, y, 2 + (i % 3) * 1.4, 0, 6.283);
+          ctx.fillStyle = `rgba(245,212,132,${(Math.sin(p * Math.PI) * 0.85).toFixed(3)})`; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.85, 0, 6.283); ctx.stroke();
+      } else if (stepIdx === 4) {
+        // İki parça: solda kesik çizgi, sağda yeşeren altın soy ağacı
+        ctx.strokeStyle = 'rgba(195,120,90,0.6)'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx - R * 0.65, cy + R * 0.65); ctx.lineTo(cx - R * 0.65, cy - R * 0.12); ctx.stroke();
+        const branch = (x, y, a, l, d) => {
+          if (!d) return;
+          const nx = x + Math.cos(a) * l, ny = y + Math.sin(a) * l;
+          ctx.strokeStyle = `rgba(229,182,100,${(0.32 + d * 0.14).toFixed(2)})`;
+          ctx.lineWidth = d * 0.85;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+          branch(nx, ny, a - 0.38, l * 0.72, d - 1);
+          branch(nx, ny, a + 0.38, l * 0.72, d - 1);
+        };
+        branch(cx + R * 0.55, cy + R * 0.68, -Math.PI / 2, R * 0.52, 4);
+      } else {
+        // Genişleyen küresel ışık düğümleri takımyıldızı
+        const pts = [];
+        for (let i = 0; i < 12; i++) {
+          const a = i * (6.283 / 12) + t * 0.06;
+          const r = R * (0.58 + 0.38 * ((i % 2) * 0.8 + 0.2));
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+        pts.forEach(([x, y], i) => {
+          const [x2, y2] = pts[(i + 5) % pts.length];
+          ctx.strokeStyle = 'rgba(229,182,100,0.22)'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.283); ctx.fillStyle = '#F5D68E'; ctx.fill();
+        });
+      }
+    } else {
+      // Tebbet 0..5 — tamamen soyut geometrik ışık sahneleri
+      const spin = t * 0.08 * (stepIdx % 2 ? -1 : 1);
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(spin + i * Math.PI / 4);
+        const s = R * (stepIdx === 4 ? 0.65 + Math.sin(t + i) * 0.08 : 0.76);
+        ctx.strokeStyle = stepIdx === 2 ? 'rgba(228,154,92,0.34)' : 'rgba(229,182,100,0.30)';
+        ctx.strokeRect(-s * 0.5, -s * 0.5, s, s);
+        ctx.restore();
+      }
+      if (stepIdx === 1) {
+        // Kırılan dış halka
+        ctx.strokeStyle = 'rgba(229,182,100,0.58)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.96, 0.4, 5.2); ctx.stroke();
+      } else if (stepIdx === 3) {
+        // Yayılan davet halkaları
+        for (let k = 0; k < 3; k++) {
+          const p = (t * 0.35 + k * 0.33) % 1;
+          ctx.strokeStyle = `rgba(229,182,100,${((1 - p) * 0.45).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(cx, cy, R * (0.28 + p * 0.95), 0, 6.283); ctx.stroke();
+        }
+      } else if (stepIdx === 5) {
+        // Denge çizgisi
+        ctx.strokeStyle = 'rgba(244,218,162,0.65)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(cx - R * 0.85, cy); ctx.lineTo(cx + R * 0.85, cy); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx - R * 0.65, cy, 8, 0, 6.283); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + R * 0.65, cy, 8, 0, 6.283); ctx.fillStyle = '#E5B664'; ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function createMotes(canvas, theme) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return { draw() {}, resize() {} };
     let W = 0, H = 0;
-    const count = theme === 'cosmic' ? 46 : theme === 'ember' ? 32 : theme === 'ocean' ? 28 : 24;
+    const count = theme === 'cosmic' ? 42 : theme === 'ember' ? 30 : theme === 'ocean' ? 26 : 22;
     const color =
       theme === 'ocean' ? '156,225,220' :
       theme === 'cosmic' ? '245,232,200' :
@@ -12234,11 +12436,10 @@ demirPage = section;
     let seed = 41;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const pts = Array.from({ length: count }, () => ({
-      x: rnd(), y: rnd(), r: 0.7 + rnd() * 2.1,
-      vx: (rnd() - 0.5) * (theme === 'desert' ? 0.014 : 0.006),
+      x: rnd(), y: rnd(), r: 0.7 + rnd() * 2.0,
+      vx: (rnd() - 0.5) * (theme === 'desert' ? 0.015 : 0.006),
       vy: theme === 'ember' ? -(0.008 + rnd() * 0.014) : theme === 'ocean' ? -(0.004 + rnd() * 0.008) : (rnd() - 0.5) * 0.004,
-      a: 0.14 + rnd() * 0.34,
-      ph: rnd() * 6.28
+      a: 0.14 + rnd() * 0.32, ph: rnd() * 6.28
     }));
     return {
       resize(w, h, dpr) {
@@ -12256,12 +12457,10 @@ demirPage = section;
           if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
           if (p.y < -0.05) p.y = 1.05; if (p.y > 1.05) p.y = -0.05;
           const tw = 0.65 + 0.35 * Math.sin(t * 1.4 + p.ph);
-          const x = (p.x + px * 0.025 * (p.r / 2)) * W;
-          const y = (p.y + py * 0.02 * (p.r / 2)) * H;
-          ctx.beginPath();
-          ctx.arc(x, y, p.r, 0, 6.283);
-          ctx.fillStyle = `rgba(${color},${(p.a * tw).toFixed(3)})`;
-          ctx.fill();
+          const x = (p.x + px * 0.024 * (p.r / 2)) * W;
+          const y = (p.y + py * 0.018 * (p.r / 2)) * H;
+          ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.283);
+          ctx.fillStyle = `rgba(${color},${(p.a * tw).toFixed(3)})`; ctx.fill();
         }
       }
     };
@@ -12269,18 +12468,13 @@ demirPage = section;
 
   function coverScreenPoint(u, v, W, H, imgW, imgH, zoom, focus, pointer, strength) {
     if (!W || !H || !imgW || !imgH) return [W * u, H * v];
-    const sAsp = W / Math.max(H, 1);
-    const tAsp = imgW / Math.max(imgH, 1);
-    const sx = sAsp > tAsp ? 1.0 : sAsp / tAsp;
-    const sy = sAsp > tAsp ? tAsp / sAsp : 1.0;
+    const sAsp = W / Math.max(H, 1), tAsp = imgW / Math.max(imgH, 1);
+    const sx = sAsp > tAsp ? 1.0 : sAsp / tAsp, sy = sAsp > tAsp ? tAsp / sAsp : 1.0;
     const fOffX = (focus[0] - 0.5) * (1.0 - 1.0 / Math.max(zoom, 1.0)) * 0.85;
     const fOffY = (focus[1] - 0.5) * (1.0 - 1.0 / Math.max(zoom, 1.0)) * 0.85;
-    // Ters cover-fit
     const pX = u - 0.5 - fOffX + pointer[0] * strength * 0.42;
     const pY = 0.5 - v + fOffY - pointer[1] * strength * 0.42;
-    const vX = (pX * zoom) / sx + 0.5;
-    const vY = 1.0 - ((pY * zoom) / sy + 0.5);
-    return [vX * W, vY * H];
+    return [((pX * zoom) / sx + 0.5) * W, (1.0 - ((pY * zoom) / sy + 0.5)) * H];
   }
 
   function dioramaBaslat(s) {
@@ -12296,41 +12490,164 @@ demirPage = section;
     const N = st.length;
     const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const theme = THEME_MAP[id] || 'cosmic';
+    const isEn = document.documentElement.lang === 'en';
 
-    // Önceki varsa temizle
     const oldDio = sahne.querySelector('.dio-stage');
     if (oldDio) oldDio.remove();
     sahne.classList.add('is-dio');
 
-    // Stage kabuğu
     const stage = document.createElement('div');
     stage.className = 'dio-stage' + (isSacred ? '' : ' is-loading');
-    const isEn = document.documentElement.lang === 'en';
-    const kmRoot = window.KM_ROOT || './';
-    const imgSrc = (!isSacred && KRESIM[id]) ? KRESIM[id] : '';
-    const depthSrc = (!isSacred && imgSrc) ? `${kmRoot}gorseller/depth/${id}.webp` : '';
-
-    let glCanvas = null, glRenderer = null, fallbackImg = null;
     if (isSacred) {
       const arWord = (S.ayet[s.hero[0]] && S.ayet[s.hero[0]].ar.split(' ')[0]) || '';
-      stage.innerHTML = `<div class="dio-sacred">${buildSacredSvg()}<div class="dio-sacred-emblem"><span class="dio-ar" lang="ar" dir="rtl">${esc(arWord)}</span><small>${esc(refOf(s.hero))}</small></div></div><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div>`;
+      stage.innerHTML = `<canvas class="dio-sacred-cv" aria-hidden="true"></canvas><div class="dio-sacred-emblem" style="position:absolute;inset:0;display:grid;place-content:center;z-index:2;pointer-events:none;"><span class="dio-ar" lang="ar" dir="rtl">${esc(arWord)}</span><small>${esc(refOf(s.hero))}</small></div><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div>`;
     } else {
-      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">${isEn ? 'Illustrative 2.5D scientific cutaway' : 'Temsilî 2.5B bilimsel kesit'}</div>`;
+      stage.innerHTML = `<canvas class="dio-gl" aria-hidden="true"></canvas><canvas class="dio-fx" aria-hidden="true"></canvas><canvas class="dio-mote" aria-hidden="true"></canvas><div class="dio-vignette"></div><div class="dio-overlay" aria-hidden="true"><svg class="dio-lines" preserveAspectRatio="none"></svg><div class="dio-pins"></div></div><div class="dio-scale-note">${isEn ? 'Illustrative 2.5D multi-step cutaway' : 'Temsilî 2.5B çok adımlı kesit'}</div>`;
     }
     sahne.insertBefore(stage, sahne.firstChild);
 
+    const sacredCanvas = stage.querySelector('.dio-sacred-cv');
+    const sacredCtx = sacredCanvas ? sacredCanvas.getContext('2d') : null;
+    const fxCanvas = stage.querySelector('.dio-fx');
+    const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
     const moteCanvas = stage.querySelector('.dio-mote');
     const motes = createMotes(moteCanvas, theme);
     const linesSvg = stage.querySelector('.dio-lines');
     const pinsBox = stage.querySelector('.dio-pins');
+    const glCanvas = !isSacred ? stage.querySelector('.dio-gl') : null;
+    const glRenderer = glCanvas ? createWebGLRenderer(glCanvas) : null;
 
-    // Kamera & işaretçi yay fiziği (TDZ olmaması için kur()'dan önce tanımlanır)
     let W = 0, H = 0, dpr = 1;
     let ptrTgt = [0, 0], ptr = [0, 0];
-    let focTgt = [0.5, 0.5], foc = [0.5, 0.5];
-    let zoomTgt = 1.04, zoom = 1.04;
+    let focA = [0.5, 0.5], focB = [0.5, 0.5], focTgt = [0.5, 0.5];
+    let zoomA = 1.04, zoomB = 1.04, zoomTgt = 1.04;
+    let varA = 0.0, varB = 0.0;
+    let imgSizeA = [1280, 720], imgSizeB = [1280, 720];
+    let mix = 1.0, morphDir = 1, activeTexIdx = -1, pendingIdx = -1;
     let aktifAdim = -1, pinObjs = [];
     let visible = true, alive = true, raf = 0, lastT = 0;
+    let fallbackA = null, fallbackB = null, useCssFallback = !isSacred && !glRenderer;
+
+    // Adım başına görsel & derinlik önbelleği
+    const imgCache = new Map();
+    const depCache = new Map();
+
+    const loadImg = (url, map, onOk) => {
+      if (!url) return;
+      const existing = map.get(url);
+      if (existing) {
+        if (existing.complete && existing.naturalWidth > 0 && onOk) onOk(existing);
+        return;
+      }
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { if (alive && onOk) onOk(im); };
+      im.onerror = () => {
+        if (!alive || !onOk) return;
+        const fbUrl = (!isSacred && typeof KRESIM !== 'undefined' && KRESIM[id]) ? KRESIM[id] : '';
+        if (fbUrl && url !== fbUrl) {
+          const fb = map.get(fbUrl);
+          if (fb && fb.complete && fb.naturalWidth > 0) { onOk(fb); return; }
+        }
+      };
+      im.src = url;
+      map.set(url, im);
+    };
+
+    const preloadStep = idx => {
+      if (isSacred || idx < 0 || idx >= N) return;
+      const a = getStepAssets(id, idx);
+      loadImg(a.img, imgCache, null);
+      if (glRenderer) loadImg(a.depth, depCache, null);
+    };
+
+    const swapToStep = (k, spec) => {
+      if (isSacred || k < 0 || k >= N) return;
+      const assets = getStepAssets(id, k);
+      pendingIdx = k;
+      morphDir = activeTexIdx < 0 ? 1 : (k >= activeTexIdx ? 1 : -1);
+
+      const applyImg = im => {
+        if (!alive || pendingIdx !== k) return;
+        const firstLoad = activeTexIdx < 0;
+        const nw = im.naturalWidth || 1280, nh = im.naturalHeight || 720;
+
+        if (glRenderer) {
+          if (!firstLoad) {
+            const prevA = getStepAssets(id, activeTexIdx);
+            const prevIm = imgCache.get(prevA.img);
+            const prevDp = depCache.get(prevA.depth);
+            if (prevIm && prevIm.complete && prevIm.naturalWidth > 0) {
+              glRenderer.upload(0, glRenderer.texImgA, prevIm);
+              imgSizeA = [prevIm.naturalWidth, prevIm.naturalHeight];
+            }
+            if (prevDp && prevDp.complete && prevDp.naturalWidth > 0) {
+              glRenderer.upload(1, glRenderer.texDepthA, prevDp);
+            }
+            focA = focB.slice();
+            zoomA = zoomB;
+            varA = varB;
+          } else {
+            glRenderer.upload(0, glRenderer.texImgA, im);
+            imgSizeA = [nw, nh];
+            focA = spec.f.slice();
+            zoomA = spec.z;
+            varA = assets.variant || 0;
+          }
+          glRenderer.upload(2, glRenderer.texImgB, im);
+          imgSizeB = [nw, nh];
+          focB = spec.f.slice();
+          zoomB = spec.z;
+          varB = assets.variant || 0;
+          const dpCached = depCache.get(assets.depth);
+          if (dpCached && dpCached.complete && dpCached.naturalWidth > 0) {
+            glRenderer.upload(3, glRenderer.texDepthB, dpCached);
+            if (firstLoad) glRenderer.upload(1, glRenderer.texDepthA, dpCached);
+          } else {
+            loadImg(assets.depth, depCache, dp => {
+              if (activeTexIdx === k && glRenderer) {
+                glRenderer.upload(3, glRenderer.texDepthB, dp);
+                renderOnce();
+              }
+            });
+          }
+          stage.classList.remove('is-loading');
+        } else if (useCssFallback) {
+          if (!fallbackA) {
+            fallbackA = document.createElement('img');
+            fallbackA.className = 'dio-fallback';
+            fallbackB = document.createElement('img');
+            fallbackB.className = 'dio-fallback';
+            stage.insertBefore(fallbackA, moteCanvas);
+            stage.insertBefore(fallbackB, moteCanvas);
+            if (glCanvas) glCanvas.remove();
+          }
+          if (!firstLoad) fallbackA.src = fallbackB.src;
+          varB = assets.variant || 0;
+          const vv = varB ? VARIANT_VIEWS[varB] : null;
+          fallbackB.style.opacity = '0';
+          fallbackB.style.objectPosition = vv ? vv.objPos : '50% 50%';
+          fallbackB.style.filter = vv ? vv.cssFilter : '';
+          fallbackB.src = assets.img;
+          requestAnimationFrame(() => { if (fallbackB) fallbackB.style.opacity = '1'; });
+          stage.classList.remove('is-loading');
+        }
+
+        activeTexIdx = k;
+        mix = (firstLoad || red) ? 1.0 : 0.0;
+        renderOnce();
+        // Komşu adımları sessizce önbelleğe al
+        preloadStep(k + 1);
+        preloadStep(k - 1);
+      };
+
+      const cached = imgCache.get(assets.img);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        applyImg(cached);
+      } else {
+        loadImg(assets.img, imgCache, applyImg);
+      }
+    };
 
     // Adım gezgini (mevcut .hud, .dz-yuz, .dz-alan, kaydırma ve ok tuşlarını aynen korur)
     let gec = null;
@@ -12341,46 +12658,50 @@ demirPage = section;
     };
     kur(0);
 
-    // Görsel + Derinlik yükleme (WebGL2 veya CSS 3D fallback)
-    let imgW = 1280, imgH = 720, imgReady = false, depthReady = false;
-    let useCssFallback = false;
-    if (!isSacred && imgSrc) {
-      glCanvas = stage.querySelector('.dio-gl');
-      glRenderer = createWebGLRenderer(glCanvas);
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload = () => {
-        imgW = im.naturalWidth || 1280;
-        imgH = im.naturalHeight || 720;
-        imgReady = true;
-        if (glRenderer) {
-          glRenderer.upload(0, glRenderer.texImg, im);
-          stage.classList.remove('is-loading');
-        } else {
-          useCssFallback = true;
-          fallbackImg = document.createElement('img');
-          fallbackImg.className = 'dio-fallback';
-          fallbackImg.src = imgSrc;
-          fallbackImg.alt = '';
-          stage.insertBefore(fallbackImg, moteCanvas);
-          if (glCanvas) glCanvas.remove();
-          stage.classList.remove('is-loading');
-        }
-        renderOnce();
-      };
-      im.src = imgSrc;
-
-      if (glRenderer && depthSrc) {
-        const dp = new Image();
-        dp.decoding = 'async';
-        dp.onload = () => {
-          depthReady = true;
-          if (glRenderer) glRenderer.upload(1, glRenderer.texDepth, dp);
-          renderOnce();
-        };
-        dp.src = depthSrc;
+    // İnteraktif Çoklu Adım Film Şeridi (.dio-strip)
+    const strip = document.createElement('div');
+    strip.className = 'dio-strip';
+    strip.setAttribute('role', 'tablist');
+    strip.setAttribute('aria-label', isEn ? 'Scene steps' : 'Sahne adımları');
+    const thumbs = [];
+    for (let i = 0; i < N; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dio-thumb' + (isSacred ? ' is-sacred' : '') + (i === 0 ? ' is-on' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      btn.setAttribute('aria-label', `${i + 1} / ${N}: ${st[i].t || st[i].n}`);
+      if (isSacred) {
+        btn.innerHTML = `<span class="dio-thumb-n">${i + 1}</span>`;
+      } else {
+        const a = getStepAssets(id, i);
+        const vv = a.variant ? VARIANT_VIEWS[a.variant] : null;
+        const imgStyle = vv
+          ? ` style="object-position:${vv.objPos};transform-origin:${vv.objPos};transform:scale(1.28);filter:${vv.cssFilter}"`
+          : '';
+        btn.innerHTML = `<img src="${a.img}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"${imgStyle}><span class="dio-thumb-n">${i + 1}</span>`;
       }
+      btn.addEventListener('click', () => {
+        if (gec && typeof gec.git === 'function') gec.git(i);
+      });
+      strip.appendChild(btn);
+      thumbs.push(btn);
     }
+    const dzAlan = sahne.querySelector('.dz-alan');
+    if (dzAlan) dzAlan.insertBefore(strip, dzAlan.firstChild);
+
+    const updateStrip = k => {
+      thumbs.forEach((b, i) => {
+        const on = i === k;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      const act = thumbs[k];
+      if (act && strip.scrollWidth > strip.clientWidth) {
+        const target = act.offsetLeft - strip.clientWidth / 2 + act.clientWidth / 2;
+        strip.scrollTo({ left: Math.max(0, target), behavior: red ? 'auto' : 'smooth' });
+      }
+    };
 
     const resize = () => {
       const r = stage.getBoundingClientRect();
@@ -12392,9 +12713,19 @@ demirPage = section;
         glCanvas.height = Math.max(1, Math.floor(H * dpr));
         glRenderer.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
+      if (fxCanvas && fxCtx) {
+        fxCanvas.width = Math.max(1, Math.floor(W * dpr));
+        fxCanvas.height = Math.max(1, Math.floor(H * dpr));
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if (sacredCanvas && sacredCtx) {
+        sacredCanvas.width = Math.max(1, Math.floor(W * dpr));
+        sacredCanvas.height = Math.max(1, Math.floor(H * dpr));
+        sacredCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       if (linesSvg) linesSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       motes.resize(W, H, dpr);
-      updatePins();
+      updatePins(false);
     };
 
     const setStepHud = k => {
@@ -12417,62 +12748,43 @@ demirPage = section;
       pinsBox.innerHTML = '';
       pinObjs = (spec.p || []).map(item => {
         const NS = 'http://www.w3.org/2000/svg';
-        const halo = document.createElementNS(NS, 'path');
-        halo.setAttribute('class', 'dio-leader-halo');
-        const path = document.createElementNS(NS, 'path');
-        path.setAttribute('class', 'dio-leader');
+        const halo = document.createElementNS(NS, 'path'); halo.setAttribute('class', 'dio-leader-halo');
+        const path = document.createElementNS(NS, 'path'); path.setAttribute('class', 'dio-leader');
         linesSvg.append(halo, path);
-
-        const pin = document.createElement('div');
-        pin.className = 'dio-pin';
-        const dot = document.createElement('div');
-        dot.className = 'dio-dot';
-        const badge = document.createElement('div');
-        badge.className = 'dio-badge';
+        const pin = document.createElement('div'); pin.className = 'dio-pin';
+        const dot = document.createElement('div'); dot.className = 'dio-dot';
+        const badge = document.createElement('div'); badge.className = 'dio-badge';
         badge.innerHTML = `<b>${esc(item.t)}</b>${item.s ? `<span>${esc(item.s)}</span>` : ''}`;
-        pin.append(dot, badge);
-        pinsBox.append(pin);
-
+        pin.append(dot, badge); pinsBox.append(pin);
         return { item, halo, path, dot, badge, ready: false };
       });
-      // Giriş animasyonu için çizgi uzunluklarını sonraki karede tetikle
       requestAnimationFrame(() => updatePins(true));
+      return spec;
     };
 
-    const updatePins = (animateDraw) => {
+    const updatePins = animateDraw => {
       if (!pinObjs.length || !W || !H) return;
-      const strength = red ? 0.0 : (depthReady ? 0.036 : 0.018);
-      const padX = W < 520 ? 78 : 112;
-      const padTop = 78;
-      const padBot = 52;
+      const strength = red ? 0.0 : 0.036;
+      const padX = W < 520 ? 80 : 118, padTop = 78, padBot = 52;
       for (let i = 0; i < pinObjs.length; i++) {
         const o = pinObjs[i];
-        const [rawAx, rawAy] = coverScreenPoint(o.item.u, o.item.v, W, H, imgW, imgH, zoom, foc, ptr, strength);
-        const ax = Math.max(14, Math.min(W - 14, rawAx));
+        const [rawAx, rawAy] = coverScreenPoint(o.item.u, o.item.v, W, H, imgSizeB[0], imgSizeB[1], zoomB, focB, ptr, strength);
+        const ax = Math.max(16, Math.min(W - 16, rawAx));
         const ay = Math.max(54, Math.min(H - 18, rawAy));
-        // Rozeti güvenli sınırlar içinde tut (HUD & ok düğmelerinden uzak)
         const bx = Math.max(padX, Math.min(W - padX, o.item.lx * W + ptr[0] * -6));
         const by = Math.max(padTop, Math.min(H - padBot, o.item.ly * H + ptr[1] * -5));
-        const elbowX = bx + (ax > bx ? Math.min(48, (ax - bx) * 0.35) : -Math.min(48, (bx - ax) * 0.35));
+        const elbowX = bx + (ax > bx ? Math.min(44, (ax - bx) * 0.35) : -Math.min(44, (bx - ax) * 0.35));
         const d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${elbowX.toFixed(1)} ${by.toFixed(1)} L ${bx.toFixed(1)} ${by.toFixed(1)}`;
-        o.halo.setAttribute('d', d);
-        o.path.setAttribute('d', d);
-        o.dot.style.left = ax.toFixed(1) + 'px';
-        o.dot.style.top = ay.toFixed(1) + 'px';
-        o.badge.style.left = bx.toFixed(1) + 'px';
-        o.badge.style.top = by.toFixed(1) + 'px';
+        o.halo.setAttribute('d', d); o.path.setAttribute('d', d);
+        o.dot.style.left = ax.toFixed(1) + 'px'; o.dot.style.top = ay.toFixed(1) + 'px';
+        o.badge.style.left = bx.toFixed(1) + 'px'; o.badge.style.top = by.toFixed(1) + 'px';
         if (animateDraw && !o.ready && !red) {
           o.ready = true;
           try {
             const len = o.path.getTotalLength();
-            o.path.style.strokeDasharray = len;
-            o.path.style.strokeDashoffset = len;
-            o.halo.style.strokeDasharray = len;
-            o.halo.style.strokeDashoffset = len;
-            requestAnimationFrame(() => {
-              o.path.style.strokeDashoffset = '0';
-              o.halo.style.strokeDashoffset = '0';
-            });
+            o.path.style.strokeDasharray = len; o.path.style.strokeDashoffset = len;
+            o.halo.style.strokeDasharray = len; o.halo.style.strokeDashoffset = len;
+            requestAnimationFrame(() => { o.path.style.strokeDashoffset = '0'; o.halo.style.strokeDashoffset = '0'; });
           } catch (e) {}
         }
       }
@@ -12483,43 +12795,50 @@ demirPage = section;
       if (k !== aktifAdim) {
         aktifAdim = k;
         setStepHud(k);
-        rebuildPins(k);
+        updateStrip(k);
+        const spec = rebuildPins(k) || getStepSpec(id, k, st[k]);
+        swapToStep(k, spec);
       }
 
       const lerp = red ? 1.0 : Math.min(1.0, dt * 4.5);
       ptr[0] += (ptrTgt[0] - ptr[0]) * lerp;
       ptr[1] += (ptrTgt[1] - ptr[1]) * lerp;
-      foc[0] += (focTgt[0] - foc[0]) * (red ? 1.0 : Math.min(1.0, dt * 2.8));
-      foc[1] += (focTgt[1] - foc[1]) * (red ? 1.0 : Math.min(1.0, dt * 2.8));
-      zoom += (zoomTgt - zoom) * (red ? 1.0 : Math.min(1.0, dt * 2.6));
+      if (mix < 1.0) {
+        mix = red ? 1.0 : Math.min(1.0, mix + dt / 0.68);
+      }
+      const easeMix = 1.0 - Math.pow(1.0 - mix, 3);
 
-      if (glRenderer && imgReady) {
-        const gl = glRenderer.gl;
-        const U = glRenderer.U;
+      if (isSacred && sacredCtx) {
+        drawSacredScene(sacredCtx, W, H, red ? 0 : tSec, id, k);
+      } else if (glRenderer && activeTexIdx >= 0) {
+        const gl = glRenderer.gl, U = glRenderer.U;
         gl.useProgram(glRenderer.prog);
         gl.uniform2f(U.uRes, glCanvas.width, glCanvas.height);
-        gl.uniform2f(U.uImgSize, imgW, imgH);
+        gl.uniform2f(U.uImgSizeA, imgSizeA[0], imgSizeA[1]);
+        gl.uniform2f(U.uImgSizeB, imgSizeB[0], imgSizeB[1]);
         gl.uniform2f(U.uPointer, ptr[0], ptr[1]);
-        gl.uniform2f(U.uFocus, foc[0], foc[1]);
-        gl.uniform1f(U.uZoom, zoom);
+        gl.uniform2f(U.uFocusA, focA[0], focA[1]);
+        gl.uniform2f(U.uFocusB, focB[0], focB[1]);
+        gl.uniform1f(U.uZoomA, zoomA);
+        gl.uniform1f(U.uZoomB, zoomB);
+        gl.uniform1f(U.uMix, easeMix);
+        gl.uniform1f(U.uDir, morphDir);
         gl.uniform1f(U.uTime, red ? 0.0 : tSec);
-        gl.uniform1f(U.uStrength, red ? 0.0 : (depthReady ? 0.036 : 0.018));
+        gl.uniform1f(U.uStrength, red ? 0.0 : 0.036);
+        gl.uniform1f(U.uVariantA, varA);
+        gl.uniform1f(U.uVariantB, varB);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      } else if (useCssFallback && fallbackImg) {
+      } else if (useCssFallback && fallbackB) {
         const tx = -ptr[0] * 14, ty = -ptr[1] * 10;
-        const rx = -ptr[1] * 3.5, ry = ptr[0] * 4.2;
-        fallbackImg.style.transform = `perspective(1100px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${zoom.toFixed(3)})`;
+        fallbackB.style.transform = `perspective(1100px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${zoomB.toFixed(3)})`;
       }
 
+      if (!red && fxCtx) drawLiveFx(fxCtx, W, H, tSec, id, k);
       if (!red) motes.draw(tSec, dt, ptr[0], ptr[1]);
       updatePins(false);
     };
 
-    const renderOnce = () => {
-      if (!alive) return;
-      drawFrame(performance.now() * 0.001, 0.016);
-    };
-
+    const renderOnce = () => { if (alive) drawFrame(performance.now() * 0.001, 0.016); };
     const tick = now => {
       if (!alive) return;
       raf = 0;
@@ -12530,57 +12849,39 @@ demirPage = section;
       drawFrame(tSec, dt);
       raf = requestAnimationFrame(tick);
     };
+    const startLoop = () => { if (alive && visible && !raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); } };
 
-    const startLoop = () => {
-      if (alive && visible && !raf) {
-        lastT = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    // İşaretçi etkileşimi (fare ve dokunmatik eğim)
     const onMove = e => {
       if (red) return;
       const r = stage.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-      ptrTgt[0] = Math.max(-1, Math.min(1, nx));
-      ptrTgt[1] = Math.max(-1, Math.min(1, ny));
+      ptrTgt[0] = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      ptrTgt[1] = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
     };
     const onLeave = () => { ptrTgt[0] = 0; ptrTgt[1] = 0; };
     sahne.addEventListener('pointermove', onMove, { passive: true });
     sahne.addEventListener('pointerleave', onLeave, { passive: true });
 
-    // Boyut ve görünürlük gözlemcileri
-    const ro = new ResizeObserver(() => { resize(); renderOnce(); });
-    ro.observe(stage);
-    const io = new IntersectionObserver(entries => {
-      visible = entries.some(en => en.isIntersecting);
-      if (visible) startLoop();
-    }, { rootMargin: '80px' });
+    const ro = new ResizeObserver(() => { resize(); renderOnce(); }); ro.observe(stage);
+    const io = new IntersectionObserver(es => { visible = es.some(en => en.isIntersecting); if (visible) startLoop(); }, { rootMargin: '80px' });
     io.observe(stage);
 
-    resize();
-    renderOnce();
-    startLoop();
+    resize(); renderOnce(); startLoop();
 
-    // Temiz kapanış (GPU bellek sızıntısı sıfır)
     cleanup.push(() => {
       alive = false;
       if (raf) cancelAnimationFrame(raf);
       if (gec) gec.kapat();
-      ro.disconnect();
-      io.disconnect();
+      ro.disconnect(); io.disconnect();
       sahne.removeEventListener('pointermove', onMove);
       sahne.removeEventListener('pointerleave', onLeave);
-      if (glRenderer) { glRenderer.destroy(); glRenderer = null; }
+      if (glRenderer) glRenderer.destroy();
       sahne.classList.remove('is-dio');
       if (stage.parentNode) stage.remove();
+      if (strip.parentNode) strip.remove();
     });
   }
 
-  // Tüm 4 sitede sahneBaslat ve demirSahne'yi kesintisiz devral (Rûm hariç)
   sahneBaslat = function (s) { dioramaBaslat(s); };
   demirSahne = function () {
     const s = S.sections.find(x => x.id === 'demir');
@@ -12588,11 +12889,11 @@ demirPage = section;
   };
 })();
 
-/* ================= YÜKSEK ÇÖZÜNÜRLÜKLÜ BİLİMSEL MODÜL GÖRSELLEŞTİRME MOTORU =================
-   39 etkileşimli #mod aracının tümünü koyu optik bilimsel cihaz kabuğuna alır ve
-   ilkel/düz çizimli 12 modülü (dag-kazik, berzah, embriyo, petrol, ruzgar, bulut,
-   yeralti, aci, sudan, gul, kevser, uyku) yüksek DPI fiziksel/gölgelemeli çizimlere
-   yükseltir. Tüm orijinal düğme, sürgü, okuma alanı ve TR/EN metinler aynen korunur. */
+/* ================= TAM KAPSAMLI BİLİMSEL MODÜL GÖRSELLEŞTİRME MOTORU =================
+   41 konunun tüm etkileşimli araçlarını (#mod) koyu optik gözlem kabuğuna alır ve
+   öncelikli dag-hareket & direksiz dahil tüm 2B/SVG modülleri yüksek DPI, 60fps,
+   sürgü/düğme senkronlu müze düzeyinde fiziksel çizimlere yükseltir.
+   Orijinal düğme, sürgü, okuma alanı, ses ve TR/EN metinlerin tamamı aynen korunur. */
 
 (function () {
   const isEn = () => document.documentElement.lang === 'en';
@@ -12612,17 +12913,17 @@ demirPage = section;
 
   function pill(ctx, text, x, y, opts) {
     opts = opts || {};
-    const fs = opts.fs || 12;
+    const fs = opts.fs || 11.5;
     ctx.save();
     ctx.font = `${opts.w || 600} ${fs}px var(--yz, "Familjen Grotesk", system-ui, sans-serif)`;
     const tw = ctx.measureText(text).width;
-    const px = 9, py = 4, bw = tw + px * 2, bh = fs + py * 2;
+    const px = 8, py = 3.5, bw = tw + px * 2, bh = fs + py * 2;
     let bx = x - bw / 2;
     if (opts.align === 'left') bx = x;
     if (opts.align === 'right') bx = x - bw;
     const by = y - bh / 2;
     roundRect(ctx, bx, by, bw, bh, 6);
-    ctx.fillStyle = opts.bg || 'rgba(9, 11, 16, 0.86)';
+    ctx.fillStyle = opts.bg || 'rgba(8, 10, 15, 0.88)';
     ctx.fill();
     ctx.strokeStyle = opts.border || 'rgba(229, 182, 100, 0.48)';
     ctx.lineWidth = 1;
@@ -12634,29 +12935,44 @@ demirPage = section;
     ctx.restore();
   }
 
+  function drawStars(ctx, W, H, t, n, seed0) {
+    let s = seed0 || 37;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < (n || 48); i++) {
+      const x = rnd() * W, y = rnd() * H, r = 0.6 + rnd() * 1.4, ph = rnd() * 6.28;
+      const a = 0.18 + 0.38 * (0.5 + 0.5 * Math.sin(t * 1.3 + ph));
+      ctx.fillStyle = `rgba(245,236,214,${a.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    }
+  }
+
+  function decorateFigBox(fig, sectionId) {
+    if (!fig || fig.classList.contains('mod-inst-done')) return;
+    fig.classList.add('mod-inst-done');
+    const imgUrl = (typeof KRESIM !== 'undefined' && KRESIM[sectionId]) ? KRESIM[sectionId] : '';
+    if (imgUrl && !['tebbet', 'kevser'].includes(sectionId)) {
+      const bg = document.createElement('img');
+      bg.className = 'mod-inst-bg';
+      bg.src = imgUrl; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+      fig.insertBefore(bg, fig.firstChild);
+    }
+    const vig = document.createElement('div'); vig.className = 'mod-inst-vig'; vig.setAttribute('aria-hidden', 'true');
+    const ret = document.createElement('div'); ret.className = 'mod-inst-reticle'; ret.setAttribute('aria-hidden', 'true');
+    ret.innerHTML = '<i></i><i></i><i></i><i></i>';
+    fig.append(vig, ret);
+  }
+
   function decorateFigs(root, sectionId) {
     if (!root || sectionId === 'rum') return;
-    const imgUrl = (typeof KRESIM !== 'undefined' && KRESIM[sectionId]) ? KRESIM[sectionId] : '';
-    root.querySelectorAll('.fig').forEach(fig => {
-      if (fig.classList.contains('mod-inst-done')) return;
-      fig.classList.add('mod-inst-done');
-      if (imgUrl && !['tebbet', 'kevser'].includes(sectionId)) {
-        const bg = document.createElement('img');
-        bg.className = 'mod-inst-bg';
-        bg.src = imgUrl;
-        bg.alt = '';
-        bg.setAttribute('aria-hidden', 'true');
-        fig.insertBefore(bg, fig.firstChild);
-      }
-      const vig = document.createElement('div');
-      vig.className = 'mod-inst-vig';
-      vig.setAttribute('aria-hidden', 'true');
-      const ret = document.createElement('div');
-      ret.className = 'mod-inst-reticle';
-      ret.setAttribute('aria-hidden', 'true');
-      ret.innerHTML = '<i></i><i></i><i></i><i></i>';
-      fig.append(vig, ret);
-    });
+    root.querySelectorAll('.fig').forEach(fig => decorateFigBox(fig, sectionId));
+  }
+
+  function createStageAbove(el, sectionId, compact) {
+    const wrap = document.createElement('div');
+    wrap.className = 'fig mod-stage-wrap' + (compact ? ' is-compact' : '');
+    decorateFigBox(wrap, sectionId);
+    el.insertBefore(wrap, el.firstChild);
+    return wrap;
   }
 
   function attachHqCanvas(fig, drawFn) {
@@ -12669,11 +12985,9 @@ demirPage = section;
     let W = 0, H = 0, raf = 0, alive = true, visible = true;
     const resize = () => {
       const r = fig.getBoundingClientRect();
-      W = Math.max(10, r.width);
-      H = Math.max(10, r.height);
+      W = Math.max(10, r.width); H = Math.max(10, r.height);
       const dpr = Math.min(2, devicePixelRatio || 1);
-      cv.width = Math.floor(W * dpr);
-      cv.height = Math.floor(H * dpr);
+      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const render = t => {
@@ -12694,669 +13008,989 @@ demirPage = section;
       if (visible && !raf && !redMotion()) raf = requestAnimationFrame(tick);
     }, { rootMargin: '60px' });
     io.observe(fig);
-    resize();
-    render(0);
+    resize(); render(0);
     if (!redMotion()) raf = requestAnimationFrame(tick);
-    cleanup.push(() => {
-      alive = false;
-      if (raf) cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      cv.remove();
-    });
+    cleanup.push(() => { alive = false; if (raf) cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); cv.remove(); });
     return { trigger: () => render(performance.now() * 0.001) };
   }
 
   function activeSegIndex(container) {
+    if (!container) return 0;
     const btns = [...container.querySelectorAll('.seg button, button[aria-pressed]')];
     const idx = btns.findIndex(b => b.getAttribute('aria-pressed') === 'true');
     return idx >= 0 ? idx : 0;
   }
 
-  // ---- 1. DAĞLAR BİRER KAZIK ----
-  function upgradeDagKazik(el) {
-    const fig = el.querySelector('.fig');
-    const slider = el.querySelector('#kr');
+  function bindRedraw(el, hq, extraSel) {
+    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 18));
+    if (extraSel) {
+      const inp = el.querySelector(extraSel);
+      if (inp) inp.addEventListener('input', () => hq && hq.trigger());
+    }
+  }
+
+  // ---- 1. ÖNCELİKLİ: DAĞLARIN HAREKETİ (Tektonik Kıta Kayması & Deniz Tabanı Yayılması) ----
+  function upgradeDagHareket(el) {
+    const fig = el.querySelector('.fig'), slider = el.querySelector('#hr');
     if (!fig || !slider) return;
+    fig.style.height = 'clamp(280px, 38vw, 350px)';
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const mode = activeSegIndex(el.querySelector('#kz') || el);
-      const dp = (+slider.value || 0) / 100;
-      const gY = H * 0.36;
       const en = isEn();
-
-      // Atmosferik arka gökyüzü
-      const sky = c.createLinearGradient(0, 0, 0, gY);
-      sky.addColorStop(0, '#090C14');
-      sky.addColorStop(1, '#1A202D');
-      c.fillStyle = sky;
-      c.fillRect(0, 0, W, gY);
-
-      // Hafif ışık hüzmesi
-      const beam = c.createRadialGradient(W * 0.78, 0, 10, W * 0.65, gY * 0.7, W * 0.65);
-      beam.addColorStop(0, 'rgba(229, 182, 100, 0.14)');
-      beam.addColorStop(1, 'rgba(229, 182, 100, 0)');
-      c.fillStyle = beam;
-      c.fillRect(0, 0, W, H);
-
-      // Derin yer katmanı
-      const soil = c.createLinearGradient(0, gY, 0, H);
-      soil.addColorStop(0, '#2B221A');
-      soil.addColorStop(0.55, '#1B1410');
-      soil.addColorStop(1, '#2D170E');
-      c.fillStyle = soil;
-      c.fillRect(0, gY, W, H - gY);
-
-      // Jeolojik tabakalar (kıvrımlı tortul)
-      const strataColors = ['#3B2E23', '#4E3C2D', '#2D241C', '#5C4430', '#38251C'];
-      for (let i = 0; i < 5; i++) {
-        const y0 = gY + (H - gY) * (0.10 + i * 0.16);
-        c.beginPath();
-        c.moveTo(0, y0);
-        for (let x = 0; x <= W; x += 24) {
-          const bend = mode === 1 ? Math.exp(-Math.pow((x - W * 0.5) / (W * 0.22), 2)) * (18 + i * 16) : Math.sin(x * 0.015 + i) * 5;
-          c.lineTo(x, y0 + bend);
-        }
-        c.lineTo(W, H);
-        c.lineTo(0, H);
-        c.closePath();
-        c.fillStyle = strataColors[i];
-        c.globalAlpha = 0.58;
+      const myr = +slider.value || 0;
+      const mode = activeSegIndex(el.querySelector('#hs') || el);
+      const lo = mode === 0 ? 1 : 3, hi = mode === 0 ? 5 : 15;
+      const rows = [
+        { label: en ? `Min speed: ${lo} cm/yr` : `En düşük hız: ${lo} cm/yıl`, d: myr * 10 * lo, y0: H * 0.08, h: H * 0.37 },
+        { label: en ? `Max speed: ${hi} cm/yr` : `En yüksek hız: ${hi} cm/yıl`, d: myr * 10 * hi, y0: H * 0.54, h: H * 0.38 }
+      ];
+      rows.forEach((row, ri) => {
+        const yTop = row.y0 + 18, yBot = row.y0 + row.h, midY = yTop + (yBot - yTop) * 0.48;
+        const maxGap = W * 0.48;
+        const gap = Math.max(14, (row.d / 15000) * maxGap);
+        const cx = W * 0.5;
+        // Eriyik astenosfer mantosu
+        const mg = c.createLinearGradient(0, midY, 0, yBot);
+        mg.addColorStop(0, '#3C2214'); mg.addColorStop(0.55, '#6C2F12'); mg.addColorStop(1, '#261108');
+        c.fillStyle = mg;
+        roundRect(c, 16, yTop, W - 32, yBot - yTop, 10);
         c.fill();
-        c.globalAlpha = 1;
-      }
+        c.save();
+        roundRect(c, 16, yTop, W - 32, yBot - yTop, 10);
+        c.clip();
+        // Gökyüzü bandı
+        const sky = c.createLinearGradient(0, yTop, 0, midY);
+        sky.addColorStop(0, '#090F1A'); sky.addColorStop(1, '#1A2636');
+        c.fillStyle = sky; c.fillRect(16, yTop, W - 32, midY - yTop);
+        // Okyanus sırtı / yayılan deniz tabanı
+        const waterG = c.createLinearGradient(0, midY - 6, 0, midY + 26);
+        waterG.addColorStop(0, '#1B658E'); waterG.addColorStop(1, '#09243B');
+        c.fillStyle = waterG; c.fillRect(cx - gap / 2, midY - 2, gap, 28);
+        // Volkanik yarık parıltısı
+        const riftGlow = c.createRadialGradient(cx, midY + 28, 3, cx, midY + 28, Math.max(24, gap * 0.5));
+        riftGlow.addColorStop(0, `rgba(255,165,68,${(0.65 + 0.2 * Math.sin(t * 2.5 + ri)).toFixed(2)})`);
+        riftGlow.addColorStop(1, 'rgba(255,100,20,0)');
+        c.fillStyle = riftGlow; c.fillRect(cx - gap, midY - 6, gap * 2, yBot - midY + 6);
+        // Sol ve sağ dağlık kıta blokları
+        [-1, 1].forEach(side => {
+          const edge = cx + side * (gap / 2);
+          const far = side < 0 ? 14 : W - 14;
+          const bw = Math.abs(far - edge);
+          // Kayaç kabuk
+          c.beginPath();
+          c.moveTo(edge, midY + 34);
+          c.lineTo(edge, midY - 4);
+          c.lineTo(edge + side * Math.min(bw * 0.3, 46), midY - 26);
+          c.lineTo(edge + side * Math.min(bw * 0.55, 92), midY - 10);
+          c.lineTo(edge + side * Math.min(bw * 0.78, 138), midY - 22);
+          c.lineTo(far, midY - 2);
+          c.lineTo(far, midY + 34);
+          c.closePath();
+          const rg = c.createLinearGradient(0, midY - 26, 0, midY + 34);
+          rg.addColorStop(0, '#E8EEF5'); rg.addColorStop(0.32, '#7B6B58'); rg.addColorStop(0.65, '#4A3A2B'); rg.addColorStop(1, '#2D2118');
+          c.fillStyle = rg; c.fill();
+          c.strokeStyle = 'rgba(229,182,100,0.38)'; c.lineWidth = 1; c.stroke();
+          // Konveksiyon oku
+          const ax = cx + side * (gap * 0.25 + 16 + ((t * 18) % 28));
+          c.strokeStyle = 'rgba(244,178,94,0.68)'; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(ax - side * 12, midY + 46); c.lineTo(ax, midY + 46); c.lineTo(ax - side * 5, midY + 42); c.stroke();
+        });
+        c.restore();
+        // Etiket & km ölçüsü
+        pill(c, row.label, 24, row.y0 + 8, { align: 'left', fs: 10.5 });
+        pill(c, `${Math.round(row.d).toLocaleString(en ? 'en-US' : 'tr-TR')} km`, cx, midY + 12, { fs: 11.5, border: 'rgba(229,182,100,0.8)' });
+      });
+    });
+    bindRedraw(el, hq, '#hr');
+  }
+
+  // ---- 2. ÖNCELİKLİ: DİREKSİZ YÜKSELEN GÖKYÜZÜ (3-Modlu Atmosfer & Çekim Kubbesi) ----
+  function upgradeDireksiz(el) {
+    const fig = el.querySelector('.fig');
+    if (!fig) return;
+    fig.style.height = 'clamp(260px, 34vw, 330px)';
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const mode = activeSegIndex(el.querySelector('.seg') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 56, 17);
+      const cx = W * 0.5, earthR = Math.max(W * 0.62, H * 1.15), ey = H * 0.86 + earthR * 0.86;
+      const limbY = ey - earthR;
+
+      // Atmosferik Rayleigh parlaması
+      const atm = c.createRadialGradient(cx, ey, earthR * 0.96, cx, ey, earthR + 96);
+      atm.addColorStop(0, 'rgba(72,152,224,0.62)');
+      atm.addColorStop(0.45, 'rgba(229,182,100,0.18)');
+      atm.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = atm; c.beginPath(); c.arc(cx, ey, earthR + 96, Math.PI * 1.12, Math.PI * 1.88); c.fill();
+
+      // Dünya yayı
+      const eg = c.createRadialGradient(cx, ey - earthR * 0.4, earthR * 0.2, cx, ey, earthR);
+      eg.addColorStop(0, '#1D4D75'); eg.addColorStop(0.88, '#102C46'); eg.addColorStop(1, '#4C7A68');
+      c.fillStyle = eg; c.beginPath(); c.arc(cx, ey, earthR, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(cx, ey, earthR, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+
+      // Atmosfer katman yayları
+      [38, 76].forEach((off, i) => {
+        c.strokeStyle = `rgba(146,204,248,${(0.32 - i * 0.12).toFixed(2)})`;
+        c.lineWidth = 1.2;
+        c.setLineDash(i ? [6, 8] : []);
+        c.beginPath(); c.arc(cx, ey, earthR + off, Math.PI * 1.16, Math.PI * 1.84); c.stroke();
+      });
+      c.setLineDash([]);
 
       if (mode === 0) {
-        // Çadır + gömülü kazık
-        const tx = W * 0.36;
-        c.beginPath();
-        c.moveTo(tx - W * 0.18, gY);
-        c.lineTo(tx, gY - H * 0.22);
-        c.lineTo(tx + W * 0.18, gY);
-        c.closePath();
-        const tg = c.createLinearGradient(tx - W * 0.16, gY - H * 0.2, tx + W * 0.16, gY);
-        tg.addColorStop(0, '#DFD2BC');
-        tg.addColorStop(1, '#9A8870');
-        c.fillStyle = tg;
-        c.fill();
-        c.strokeStyle = 'rgba(229,182,100,0.45)';
-        c.lineWidth = 1.5;
-        c.stroke();
-
-        // Kazık (üstte görünen + altta gömülü)
-        const px = W * 0.68, pegTop = gY - H * 0.08, pegBot = gY + (H - gY) * 0.72;
-        c.beginPath();
-        c.moveTo(px - 7, pegTop);
-        c.lineTo(px + 7, pegTop);
-        c.lineTo(px + 4, pegBot - 16);
-        c.lineTo(px, pegBot);
-        c.lineTo(px - 4, pegBot - 16);
-        c.closePath();
-        const pg = c.createLinearGradient(px - 7, pegTop, px + 7, pegTop);
-        pg.addColorStop(0, '#A67A4B');
-        pg.addColorStop(0.5, '#E2B678');
-        pg.addColorStop(1, '#6E4B28');
-        c.fillStyle = pg;
-        c.fill();
-
-        // İp
-        c.beginPath();
-        c.moveTo(tx, gY - H * 0.21);
-        c.quadraticCurveTo((tx + px) / 2, gY - H * 0.09, px, pegTop + 8);
-        c.strokeStyle = '#E5B664';
-        c.lineWidth = 2;
-        c.stroke();
-
-        pill(c, en ? 'Tent' : 'Çadır', tx, gY - H * 0.27);
-        pill(c, en ? 'Peg' : 'Kazık', px, pegTop - 22);
-        pill(c, en ? 'Buried part (~2/3)' : 'Gömülü kısım', px - 78, gY + (H - gY) * 0.44);
+        // Direk yok — berrak yükselen kubbe, eski direk hayalet çizgileri kayboluyor
+        const fade = 0.08 + 0.06 * Math.sin(t * 1.6);
+        [-0.28, 0.28].forEach(u => {
+          const px = cx + W * u;
+          c.strokeStyle = `rgba(255,255,255,${fade.toFixed(2)})`;
+          c.setLineDash([4, 6]);
+          c.beginPath(); c.moveTo(px, limbY + 8); c.lineTo(px, limbY - 64); c.stroke();
+        });
+        c.setLineDash([]);
+        pill(c, en ? 'Sky raised without pillars' : 'Direksiz yükselen gök kubbe', cx, H * 0.20, { border: 'rgba(229,182,100,0.85)' });
+        pill(c, en ? 'Gravity holds atmosphere' : 'Açık & berrak atmosfer', cx, limbY - 18);
       } else if (mode === 1) {
-        // Everest + derin izostatik kök
-        const mx = W * 0.5, peakY = gY - H * 0.21, rootBot = gY + (H - gY) * 0.80;
-        const mg = c.createLinearGradient(mx, peakY, mx, rootBot);
-        mg.addColorStop(0, '#F5F7FA');
-        mg.addColorStop(0.20, '#8A94A2');
-        mg.addColorStop(0.32, '#5F5448');
-        mg.addColorStop(0.85, '#B85A26');
-        mg.addColorStop(1, '#F29D4B');
-        c.beginPath();
-        c.moveTo(mx - W * 0.23, gY);
-        c.lineTo(mx - W * 0.07, peakY + H * 0.08);
-        c.lineTo(mx, peakY);
-        c.lineTo(mx + W * 0.08, peakY + H * 0.09);
-        c.lineTo(mx + W * 0.23, gY);
-        c.quadraticCurveTo(mx + W * 0.14, rootBot * 0.86, mx, rootBot);
-        c.quadraticCurveTo(mx - W * 0.14, rootBot * 0.86, mx - W * 0.23, gY);
-        c.closePath();
-        c.fillStyle = mg;
-        c.fill();
-
-        // Kök parıltısı
-        const glow = c.createRadialGradient(mx, rootBot - 16, 4, mx, rootBot - 16, W * 0.18);
-        glow.addColorStop(0, 'rgba(242, 157, 75, 0.36)');
-        glow.addColorStop(1, 'rgba(242, 157, 75, 0)');
-        c.fillStyle = glow;
-        c.fillRect(0, gY, W, H - gY);
-
-        pill(c, en ? 'Everest ~9 km' : 'Everest (~9 km)', mx, peakY - 16);
-        pill(c, en ? 'Deep Root (70–125 km)' : 'Derin kök (70–125 km)', mx, rootBot - 22, { border: 'rgba(242,157,75,0.72)' });
+        // Görünmeyen direkler — dağlardan göğe yükselen saydam altın kuvvet sütunları
+        [-0.26, 0, 0.26].forEach((u, i) => {
+          const px = cx + W * u;
+          const dy = Math.abs(u) * 38;
+          const g = c.createLinearGradient(px, limbY + dy, px, H * 0.22);
+          g.addColorStop(0, 'rgba(229,182,100,0.52)');
+          g.addColorStop(0.6, `rgba(229,182,100,${(0.18 + 0.1 * Math.sin(t * 2 + i)).toFixed(2)})`);
+          g.addColorStop(1, 'rgba(136,214,244,0)');
+          c.fillStyle = g; c.fillRect(px - 10, H * 0.20, 20, limbY + dy - H * 0.20);
+          // Dağ zirvesi
+          c.fillStyle = '#5E5346';
+          c.beginPath(); c.moveTo(px - 24, limbY + dy + 10); c.lineTo(px, limbY + dy - 22); c.lineTo(px + 24, limbY + dy + 10); c.closePath(); c.fill();
+        });
+        pill(c, en ? 'Unseen pillars (classical reading)' : 'Görünmeyen direkler · dağ yorumu', cx, H * 0.16, { border: 'rgba(229,182,100,0.8)' });
       } else {
-        // Okyanus kabuğu (~5 km) vs Kıta/dağ kabuğu (~35-75 km)
-        const seaY = gY + 18;
-        c.fillStyle = 'rgba(32, 118, 158, 0.72)';
-        c.fillRect(0, gY, W * 0.44, 24);
-        c.fillStyle = '#3C4756';
-        c.fillRect(0, gY + 24, W * 0.44, 28);
-        c.beginPath();
-        c.moveTo(W * 0.44, gY);
-        c.lineTo(W * 0.62, gY - H * 0.18);
-        c.lineTo(W * 0.78, gY - H * 0.10);
-        c.lineTo(W, gY);
-        c.lineTo(W, gY + (H - gY) * 0.68);
-        c.lineTo(W * 0.44, gY + (H - gY) * 0.48);
-        c.closePath();
-        const cg = c.createLinearGradient(0, gY - H * 0.18, 0, gY + (H - gY) * 0.7);
-        cg.addColorStop(0, '#D4DCE6');
-        cg.addColorStop(0.32, '#6A5B4C');
-        cg.addColorStop(1, '#3B281E');
-        c.fillStyle = cg;
-        c.fill();
-        pill(c, en ? 'Oceanic crust (~5 km)' : 'Okyanus kabuğu (~5 km)', W * 0.22, seaY + 58);
-        pill(c, en ? 'Mountain crust (35–75 km)' : 'Dağ altı kabuk (35–75 km)', W * 0.72, gY + (H - gY) * 0.42);
+        // Çekim yorumu — Güneş, Dünya ve Ay çekim yörüngeleri
+        const gx = W * 0.22, gy = H * 0.34, dx = W * 0.62, dy = H * 0.42;
+        const sunG = c.createRadialGradient(gx, gy, 4, gx, gy, 36);
+        sunG.addColorStop(0, '#FFF5D0'); sunG.addColorStop(0.5, '#F2AE4C'); sunG.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sunG; c.beginPath(); c.arc(gx, gy, 36, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(dx, dy, 16, 0, 6.283); c.fillStyle = '#2B7BB4'; c.fill();
+        const ma = t * 1.1;
+        c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.arc(dx, dy, 46, 0, 6.283); c.stroke();
+        c.beginPath(); c.arc(dx + Math.cos(ma) * 46, dy + Math.sin(ma) * 46, 5, 0, 6.283); c.fillStyle = '#DCE0E8'; c.fill();
+        // Çekim bağı
+        c.setLineDash([5, 6]); c.strokeStyle = 'rgba(229,182,100,0.72)'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(gx + 24, gy + 4); c.lineTo(dx - 20, dy - 2); c.stroke(); c.setLineDash([]);
+        pill(c, en ? 'Gravitational equilibrium' : 'Çekim kanunu dengesi', cx, H * 0.14, { border: 'rgba(229,182,100,0.8)' });
+        pill(c, en ? 'Sun' : 'Güneş', gx, gy + 36, { fs: 10 });
+        pill(c, en ? 'Earth & Moon' : 'Dünya & Ay', dx, dy + 34, { fs: 10 });
       }
-
-      // Yüzey çizgisi
-      c.save();
-      c.setLineDash([6, 6]);
-      c.strokeStyle = 'rgba(229, 182, 100, 0.62)';
-      c.lineWidth = 1.25;
-      c.beginPath(); c.moveTo(0, gY); c.lineTo(W, gY); c.stroke();
-      c.restore();
-
-      // Sürgüye bağlı derinlik tarama çizgisi
-      const scanY = gY + dp * (H - gY - 12);
-      c.save();
-      c.strokeStyle = 'rgba(245, 210, 130, 0.88)';
-      c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(0, scanY); c.lineTo(W, scanY); c.stroke();
-      c.fillStyle = 'rgba(229, 182, 100, 0.08)';
-      c.fillRect(0, gY, W, Math.max(0, scanY - gY));
-      c.restore();
     });
-    slider.addEventListener('input', () => hq && hq.trigger());
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq);
   }
 
-  // ---- 2. BERZAH (İki deniz & CTD sonda) ----
+  // ---- 3. YÖRÜNGE (3 Modlu Hacimli Orrery & Helisel Solar Apex) ----
+  function upgradeYorunge(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    fig.style.height = 'clamp(250px, 32vw, 310px)';
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 54, 19);
+      const cx = W * 0.5, cy = H * 0.5;
+      if (m === 0) {
+        c.beginPath(); c.arc(cx, cy, 18, 0, 6.283); c.fillStyle = '#2B7BB4'; c.fill();
+        [54, 96].forEach((r, i) => {
+          c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.stroke();
+          const a = t * (i ? 0.55 : 1.1);
+          c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, i ? 12 : 6, 0, 6.283);
+          c.fillStyle = i ? '#F5BD58' : '#E2E6EE'; c.fill();
+        });
+        pill(c, en ? 'Geocentric view' : 'Dünya merkezli (eski görüş)', cx, 26);
+      } else if (m === 1) {
+        const sg = c.createRadialGradient(cx, cy, 4, cx, cy, 34);
+        sg.addColorStop(0, '#FFF5D0'); sg.addColorStop(0.5, '#F2AE4C'); sg.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sg; c.beginPath(); c.arc(cx, cy, 34, 0, 6.283); c.fill();
+        [62, 102].forEach((rx, i) => {
+          const ry = rx * 0.58;
+          c.strokeStyle = 'rgba(229,182,100,0.34)'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.stroke();
+          const a = t * (i ? 0.5 : 0.9);
+          c.beginPath(); c.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, i ? 8 : 6, 0, 6.283);
+          c.fillStyle = i ? '#D48A5A' : '#3C91C8'; c.fill();
+        });
+        pill(c, en ? 'Heliocentric view' : 'Güneş merkezli model', cx, 26);
+      } else {
+        // Solar Apex: helisel yörüngede Vega'ya doğru ilerleyen Güneş
+        for (let p = 0; p < 3; p++) {
+          const r = 18 + p * 16;
+          c.strokeStyle = `rgba(${p === 0 ? '136,214,244' : '229,182,100'},${0.5 - p * 0.1})`;
+          c.lineWidth = 1.4; c.beginPath();
+          for (let x = 24; x < W - 40; x += 6) {
+            const ph = x * 0.045 - t * 2.6 + p * 2.1;
+            const y = cy + (W - x) * 0.10 - 16 + Math.sin(ph) * r;
+            if (x === 24) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+        const sx = W * 0.72, sy = cy - 12;
+        const sg = c.createRadialGradient(sx, sy, 3, sx, sy, 28);
+        sg.addColorStop(0, '#FFF5D0'); sg.addColorStop(0.5, '#F2AE4C'); sg.addColorStop(1, 'rgba(242,174,76,0)');
+        c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 28, 0, 6.283); c.fill();
+        pill(c, en ? 'Solar Apex → Vega' : 'Güneş de yol alır · Solar Apex', cx, 26, { border: 'rgba(229,182,100,0.85)' });
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  // ---- 4. PULSAR (Dönen Işık Demeti + Canlı Osiloskop) ----
+  function upgradePulsar(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#ps'), pb = el.querySelector('#pb');
+    if (!fig || !sl) return;
+    let ang = 0, lastT = 0, running = true;
+    if (pb) pb.addEventListener('click', () => { running = !running; });
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const dt = Math.min(0.05, Math.max(0.005, lastT ? t - lastT : 0.016));
+      lastT = t;
+      const spd = +(sl.value || 2);
+      if (running && !redMotion()) ang += dt * spd * 2.2;
+      drawStars(c, W, H, t, 46, 23);
+      const cx = W * 0.34, cy = H * 0.44;
+      // Çift demet
+      for (let s = 0; s < 2; s++) {
+        const a = ang + s * Math.PI;
+        const g = c.createLinearGradient(cx, cy, cx + Math.cos(a) * W * 0.44, cy + Math.sin(a) * W * 0.44);
+        g.addColorStop(0, 'rgba(255,245,215,0.85)'); g.addColorStop(0.5, 'rgba(136,214,244,0.28)'); g.addColorStop(1, 'rgba(136,214,244,0)');
+        c.strokeStyle = g; c.lineWidth = 14; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * W * 0.44, cy + Math.sin(a) * W * 0.44); c.stroke();
+      }
+      c.beginPath(); c.arc(cx, cy, 13, 0, 6.283); c.fillStyle = '#F6FAFF'; c.fill();
+      // Canlı radyo vuruş grafiği
+      const gx = W * 0.56, gw = W * 0.38, gy = H * 0.72;
+      c.strokeStyle = 'rgba(229,182,100,0.88)'; c.lineWidth = 1.6;
+      c.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80, ph = (u * 5 - t * spd * 1.1) % 1;
+        const spike = Math.exp(-Math.pow((ph + 1) % 1 - 0.5, 2) / 0.004) * 38;
+        const px = gx + u * gw, py = gy - spike + Math.sin(u * 40 + t * 8) * 2;
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.stroke();
+      pill(c, isEn() ? 'Radio pulse signal' : 'Düzenli radyo vuruşu', gx + gw * 0.5, H * 0.84, { fs: 10.5 });
+    });
+    bindRedraw(el, hq, '#ps');
+  }
+
+  // ---- 5. DALGA (0–1000m Batimetri & İç Dalga Dalış Kesiti) ----
+  function upgradeDalga(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#dr');
+    if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const en = isEn(), dep = +sl.value || 0;
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1D7DA8'); g.addColorStop(0.22, '#0E4870'); g.addColorStop(0.55, '#071F36'); g.addColorStop(1, '#02060D');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      // Işık süzmeleri üst kısımda
+      for (let i = 0; i < 6; i++) {
+        const gx = W * (0.12 + i * 0.14);
+        const rg = c.createLinearGradient(gx, 0, gx + 40, H * 0.42);
+        rg.addColorStop(0, 'rgba(215,248,255,0.22)'); rg.addColorStop(1, 'rgba(215,248,255,0)');
+        c.fillStyle = rg; c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx + 26, 0); c.lineTo(gx + 76, H * 0.42); c.lineTo(gx + 16, H * 0.42); c.closePath(); c.fill();
+      }
+      // 200-600m İç dalga
+      c.beginPath();
+      for (let x = 0; x <= W; x += 12) {
+        const y = H * 0.44 + Math.sin(x * 0.022 - t * 1.4) * 14;
+        if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.strokeStyle = 'rgba(229,182,100,0.72)'; c.lineWidth = 2.2; c.stroke();
+      // Derinlik biyolüminesans noktaları (1000m)
+      for (let i = 0; i < 14; i++) {
+        const bx = W * (0.08 + ((i * 37) % 84) * 0.01), by = H * (0.72 + ((i * 19) % 24) * 0.01);
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.8 + i));
+        c.fillStyle = `rgba(112,232,226,${a.toFixed(2)})`;
+        c.beginPath(); c.arc(bx, by, 2.2, 0, 6.283); c.fill();
+      }
+      // Sürgü derinlik işaretçisi
+      const py = 18 + (dep / 1000) * (H - 36);
+      c.strokeStyle = 'rgba(245,212,130,0.92)'; c.lineWidth = 1.6; c.setLineDash([6, 5]);
+      c.beginPath(); c.moveTo(0, py); c.lineTo(W, py); c.stroke(); c.setLineDash([]);
+      pill(c, `${dep} m`, W - 20, py, { align: 'right', border: 'rgba(229,182,100,0.9)' });
+      pill(c, en ? 'Internal waves' : 'İç dalgalar', W * 0.24, H * 0.44 - 22);
+      pill(c, en ? '1000 m · midnight zone' : '1000 m · tam karanlık', W * 0.24, H * 0.86);
+    });
+    bindRedraw(el, hq, '#dr');
+  }
+
+  // ---- 6. TAVAN & GERİ DÖNDÜREN ----
+  function upgradeTavan(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const sel = activeSegIndex(el.querySelector('#tvs') || el);
+      const en = isEn();
+      drawStars(c, W, H, t, 48, 29);
+      const cx = W * 0.5, cy = H * 0.54, R = Math.min(W, H) * 0.23;
+      const eg = c.createRadialGradient(cx - 8, cy - 8, 6, cx, cy, R);
+      eg.addColorStop(0, '#3C92CC'); eg.addColorStop(0.7, '#1B4B75'); eg.addColorStop(1, '#091E32');
+      c.fillStyle = eg; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+      if (sel === 0) {
+        c.strokeStyle = 'rgba(136,204,248,0.6)'; c.lineWidth = 5;
+        c.beginPath(); c.arc(cx, cy, R + 16, 0, 6.283); c.stroke();
+        const p = (t * 0.65) % 1;
+        const mx = W * 0.84 - p * W * 0.25, my = H * 0.14 + p * H * 0.24;
+        c.strokeStyle = `rgba(255,224,148,${(1 - p).toFixed(2)})`; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(mx + 26, my - 22); c.lineTo(mx, my); c.stroke();
+        pill(c, en ? 'Meteor shield · atmosphere' : 'Atmosfer · meteor kalkanı', cx, 24);
+      } else if (sel === 1) {
+        c.strokeStyle = 'rgba(110,234,204,0.68)'; c.lineWidth = 6;
+        c.beginPath(); c.arc(cx, cy, R + 24, 0, 6.283); c.stroke();
+        pill(c, en ? 'Ozone UV filter' : 'Ozon tabakası · UV soğurumu', cx, 24);
+      } else {
+        for (let i = 0; i < 3; i++) {
+          c.strokeStyle = 'rgba(229,182,100,0.48)'; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(cx - (i + 1) * 28, cy, R + 32 + i * 18, R + 14 + i * 16, 0, 0, 6.283); c.stroke();
+          c.beginPath(); c.ellipse(cx + (i + 1) * 28, cy, R + 32 + i * 18, R + 14 + i * 16, 0, 0, 6.283); c.stroke();
+        }
+        pill(c, en ? 'Magnetosphere & Van Allen' : 'Manyetik alan · Van Allen', cx, 24);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGeriDonduren(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const sel = activeSegIndex(el.querySelector('#gds') || el);
+      const en = isEn();
+      const labels = en
+        ? ['Troposphere · rain cycle', 'Ozonosphere · UV absorption', 'Ionosphere · radio bounce', 'Magnetosphere · deflection']
+        : ['Troposfer · yağış dönüşü', 'Ozonosfer · UV soğurma', 'İyonosfer · radyo yansıması', 'Manyetosfer · parçacık saptırma'];
+      const bands = ['#163B5A', '#134A56', '#2A3350', '#161A2B'];
+      bands.forEach((col, i) => {
+        const y0 = H * (0.12 + (3 - i) * 0.21);
+        c.fillStyle = i === sel ? col : 'rgba(18,22,32,0.55)';
+        c.fillRect(0, y0, W, H * 0.21);
+        if (i === sel) {
+          c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 1.5;
+          c.strokeRect(2, y0 + 1, W - 4, H * 0.21 - 2);
+        }
+      });
+      // Animasyonlu geri dönüş yolu
+      const sy = H * (0.22 + (3 - sel) * 0.21);
+      c.strokeStyle = '#F2C168'; c.lineWidth = 2.4;
+      c.beginPath();
+      if (sel === 0) {
+        c.moveTo(W * 0.3, H * 0.92); c.quadraticCurveTo(W * 0.5, sy - 10, W * 0.7, H * 0.92);
+      } else {
+        c.moveTo(W * 0.16, H * 0.92); c.lineTo(W * 0.5, sy); c.lineTo(W * 0.84, H * 0.92);
+      }
+      c.stroke();
+      const p = (t * 0.45) % 1;
+      const dx = W * (0.16 + p * 0.68), dy = p < 0.5 ? H * 0.92 - (p * 2) * (H * 0.92 - sy) : sy + ((p - 0.5) * 2) * (H * 0.92 - sy);
+      c.beginPath(); c.arc(dx, dy, 5, 0, 6.283); c.fillStyle = '#FFF3CE'; c.fill();
+      pill(c, labels[sel], W * 0.5, 22, { border: 'rgba(229,182,100,0.85)' });
+    });
+    bindRedraw(el, hq);
+  }
+
+  // ---- 7. YÜKSELME, YUVARLAK, UÇLAR, AYRILMA, ZAMAN ----
+  function upgradeYukselme(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#ykr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const lvl = +sl.value || 0, en = isEn();
+      const bg = c.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#05070F'); bg.addColorStop(1, '#1C3F68');
+      c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      // Dağ profili
+      c.fillStyle = '#3C352E'; c.beginPath(); c.moveTo(0, H); c.lineTo(W * 0.25, H * 0.35); c.lineTo(W * 0.5, H); c.closePath(); c.fill();
+      // Hava yoğunluğu molekülleri
+      for (let i = 0; i < 42; i++) {
+        const y = H * (0.1 + Math.pow((i * 17 % 100) / 100, 0.55) * 0.85);
+        const x = (i * 59 % 100) * 0.01 * W + Math.sin(t + i) * 5;
+        c.fillStyle = 'rgba(180,224,252,0.55)'; c.beginPath(); c.arc(x, y, 2, 0, 6.283); c.fill();
+      }
+      // Yükseklik göstergesi & ciğer daralma halkası
+      const ay = H * (0.82 - lvl * 0.22);
+      const rLung = 34 - lvl * 6.5 + Math.sin(t * (2 + lvl)) * 2;
+      c.strokeStyle = 'rgba(229,182,100,0.9)'; c.lineWidth = 2.4;
+      c.beginPath(); c.arc(W * 0.72, ay, rLung, 0, 6.283); c.stroke();
+      const tags = en ? ['0–3000 m · comfortable', '3000–5000 m · laboured', '7500 m · severe hypoxia', 'Above · unconscious'] : ['0–3000 m · rahat', '3000–5000 m · nefes darlığı', '7500 m · ciddi oksijen eksiği', 'Üzeri · bilinç kaybı'];
+      pill(c, tags[lvl], W * 0.72, ay - rLung - 18, { border: 'rgba(229,182,100,0.85)' });
+    });
+    bindRedraw(el, hq, '#ykr');
+  }
+
+  function upgradeYuvarlak(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('#yvs') || el), en = isEn();
+      drawStars(c, W, H, t, 42, 43);
+      const cx = W * 0.5, cy = H * 0.52, R = Math.min(W * 0.24, H * 0.34);
+      // Küre & gece-gündüz sarması
+      const g = c.createRadialGradient(cx - R * 0.3, cy - R * 0.2, 6, cx, cy, R);
+      g.addColorStop(0, '#449ED2'); g.addColorStop(0.65, '#174870'); g.addColorStop(1, '#050E1A');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.68)'; c.lineWidth = 1.6;
+      const rx = Math.max(4, Math.abs(Math.sin(t * 0.6)) * R);
+      c.beginPath(); c.ellipse(cx, cy, rx, R, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
+      pill(c, tab === 0 ? (en ? 'Wrapping night & day' : 'Geceyi gündüze sarmak') : (tab === 1 ? (en ? 'Spherical / egg curvature' : 'Dehâ · küremsi yayılış') : (en ? 'Translation comparison' : 'Meal karşılaştırması')), cx, 24);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeUclar(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      drawStars(c, W, H, t, 40, 51);
+      const cx = W * 0.5, cy = H * 0.52, rx = Math.min(W, H) * 0.30, ry = m === 0 ? rx * 0.84 : rx;
+      c.fillStyle = '#184A74'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 1.8; c.stroke();
+      if (m === 0) {
+        c.strokeStyle = '#F2C66E'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + rx, cy); c.moveTo(cx, cy); c.lineTo(cx, cy - ry); c.stroke();
+        pill(c, '6378,5 km', cx + rx + 42, cy, { fs: 10.5 });
+        pill(c, '6357 km', cx, cy - ry - 18, { fs: 10.5 });
+      } else if (m === 1) {
+        for (let i = 0; i < 16; i++) {
+          const a = i * (6.283 / 16) + t * 0.2, p = (t * 0.4 + i * 0.1) % 1;
+          c.fillStyle = `rgba(229,182,100,${(1 - p).toFixed(2)})`;
+          c.beginPath(); c.arc(cx + Math.cos(a) * (rx + p * 42), cy + Math.sin(a) * (ry + p * 42), 2.4, 0, 6.283); c.fill();
+        }
+        pill(c, en ? 'Subtle mass escape' : 'Madde kaybı (temsilî)', cx, 24);
+      } else {
+        pill(c, en ? 'Ice melt & sea level' : 'Buzul erimesi & kıyı değişimi', cx, 24);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeAyrilma(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const m = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      drawStars(c, W, H, t, 50, 61);
+      const cx = W * 0.5, cy = H * 0.5;
+      const rad = m === 0 ? 34 + Math.sin(t * 2) * 3 : (m === 1 ? 82 + Math.sin(t * 1.4) * 14 : 118);
+      const g = c.createRadialGradient(cx, cy, 4, cx, cy, rad);
+      g.addColorStop(0, '#FFF5D0'); g.addColorStop(0.45, m === 2 ? 'rgba(218,162,88,0.45)' : '#E59D44'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, rad, 0, 6.283); c.fill();
+      if (m === 1) {
+        c.strokeStyle = 'rgba(244,216,154,0.68)'; c.lineWidth = 1.6;
+        for (let i = 0; i < 8; i++) {
+          const a = i * (Math.PI / 4) + t * 0.25;
+          c.beginPath(); c.moveTo(cx + Math.cos(a) * 16, cy + Math.sin(a) * 16); c.lineTo(cx + Math.cos(a) * (rad + 20), cy + Math.sin(a) * (rad + 20)); c.stroke();
+        }
+      }
+      pill(c, m === 0 ? (en ? 'Ratk · fused origin' : 'Ratk · bitişik başlangıç') : m === 1 ? (en ? 'Fatk · splitting apart' : 'Fatk · yarılıp ayrılma') : (en ? 'Duhân · cosmic smoke' : 'Duhân · gaz ve toz bulutu'), cx, 24);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeZaman(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#zmr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const fast = (+sl.value || 0) >= 100, en = isEn();
+      const R = Math.min(W * 0.16, H * 0.30);
+      const drawClock = (x, label, rate, col) => {
+        c.strokeStyle = col; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(x, H * 0.48, R, 0, 6.283); c.stroke();
+        const a = t * rate * 1.4 - Math.PI / 2;
+        c.beginPath(); c.moveTo(x, H * 0.48); c.lineTo(x + Math.cos(a) * R * 0.72, H * 0.48 + Math.sin(a) * R * 0.72); c.stroke();
+        pill(c, label, x, H * 0.48 + R + 22, { border: col });
+      };
+      drawClock(W * 0.32, en ? 'Earth · 100 days' : 'Dünya · 100 gün', 1, 'rgba(136,204,248,0.85)');
+      drawClock(W * 0.68, fast ? (en ? '0.87c · 50 days' : '0,87c · 50 gün') : (en ? 'At rest · 100 days' : 'Duran · 100 gün'), fast ? 0.5 : 1, 'rgba(229,182,100,0.92)');
+    });
+    bindRedraw(el, hq, '#zmr');
+  }
+
+  // ---- 8. GENİŞLEME, MENİ, PARMAK İZİ, ÇİFTLER, GİRİŞ, MEYDAN OKUMA ----
+  function upgradeGenisleme(el) {
+    const fig = el.querySelector('.fig'), sl = el.querySelector('#gr'); if (!fig || !sl) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const k = (+sl.value || 0) / 6;
+      const cx = W * 0.5, cy = H * 0.5;
+      const scale = 0.25 + k * 0.9;
+      for (let i = 0; i < 36; i++) {
+        const a = i * 2.39996 + t * 0.03, r = Math.sqrt(i / 36) * Math.min(W, H) * 0.46 * scale;
+        const col = k > 0.35 && i % 3 === 0 ? 'rgba(232,148,96,0.9)' : 'rgba(245,232,200,0.85)';
+        c.fillStyle = col; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.1 + k * 1.4, 0, 6.283); c.fill();
+      }
+      pill(c, isEn() ? `Expansion scale ${(scale * 100).toFixed(0)}%` : `Genişleme ölçeği %${(scale * 100).toFixed(0)}`, cx, 22);
+    });
+    bindRedraw(el, hq, '#gr');
+  }
+
+  function upgradeMeni(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const oz = el.querySelector('#mO') && el.querySelector('#mO').getAttribute('aria-pressed') === 'true';
+      const cx = W * 0.5, cy = H * 0.5;
+      for (let i = 0; i < (oz ? 1 : 34); i++) {
+        const a = i * 1.7 + t * 0.6, r = oz ? 0 : 28 + (i % 5) * 18;
+        const px = cx + Math.cos(a) * r * (oz ? 0 : 1.4), py = cy + Math.sin(a) * r * 0.8;
+        c.fillStyle = oz ? '#F5CE78' : 'rgba(196,222,238,0.68)';
+        c.beginPath(); c.arc(px, py, oz ? 9 : 3.2, 0, 6.283); c.fill();
+      }
+      if (oz) {
+        c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(cx, cy, 26 + Math.sin(t * 2) * 4, 0, 6.283); c.stroke();
+      }
+      pill(c, oz ? (isEn() ? 'Single selected essence' : 'Sülâle · seçilmiş tek öz') : (isEn() ? 'Mixed fluid suspension' : 'Karışık sıvı bileşenleri'), cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeParmakIzi(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const cx = W * 0.5, cy = H * 0.54;
+      for (let i = 1; i <= 10; i++) {
+        c.strokeStyle = `rgba(229,182,100,${(0.18 + (i % 2) * 0.16).toFixed(2)})`; c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(cx, cy, i * 9, i * 12.5, 0, Math.PI * 0.1, Math.PI * 1.9); c.stroke();
+      }
+      const sy = H * (0.16 + (0.5 + 0.5 * Math.sin(t * 1.4)) * 0.68);
+      c.strokeStyle = 'rgba(245,214,132,0.85)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx - 105, sy); c.lineTo(cx + 105, sy); c.stroke();
+      pill(c, isEn() ? 'Unique epidermal ridge scan' : 'Benân · benzersiz iz taraması', cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeCiftler(el) {
+    // 3 düz çizgi-adam SVG ikonunu altın minimalist sembollere çevir ve üstte canlı simetri sahnesi ekle
+    const svgs = el.querySelectorAll('.ib svg');
+    if (svgs[0]) svgs[0].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="4"/><ellipse cx="20" cy="11" rx="4" ry="7"/><ellipse cx="20" cy="29" rx="4" ry="7"/><ellipse cx="11" cy="20" rx="7" ry="4"/><ellipse cx="29" cy="20" rx="7" ry="4"/></svg>`;
+    if (svgs[1]) svgs[1].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c0 10 16 18 16 28M28 6c0 10-16 18-16 28"/><line x1="14" y1="14" x2="26" y2="14"/><line x1="14" y1="26" x2="26" y2="26"/></svg>`;
+    if (svgs[2]) svgs[2].outerHTML = `<svg class="mod-pair-emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="20" r="7"/><circle cx="26" cy="20" r="7"/><path d="M14 17v6M11 20h6M23 20h6"/></svg>`;
+    const wrap = createStageAbove(el, 'ciftler', false);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const i = activeSegIndex(el.querySelector('.i2') || el), en = isEn();
+      const cx = W * 0.5, cy = H * 0.52;
+      if (i === 0) {
+        for (let k = 0; k < 6; k++) {
+          const a = k * Math.PI / 3 + t * 0.15;
+          c.strokeStyle = 'rgba(229,182,100,0.68)'; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(cx + Math.cos(a) * 32, cy + Math.sin(a) * 32, 22, 11, a, 0, 6.283); c.stroke();
+        }
+        pill(c, en ? 'Botanical pairs' : 'Bitkilerde eşli yapı', cx, 22);
+      } else if (i === 1) {
+        c.lineWidth = 2;
+        for (let k = 0; k < 2; k++) {
+          c.strokeStyle = k ? 'rgba(136,214,244,0.8)' : 'rgba(229,182,100,0.85)';
+          c.beginPath();
+          for (let x = W * 0.2; x <= W * 0.8; x += 6) {
+            const y = cy + Math.sin(x * 0.032 - t * 2 + k * Math.PI) * 30;
+            if (x === W * 0.2) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+        pill(c, en ? 'Paired genetics (XY)' : 'İnsanda eşli yaratılış', cx, 22);
+      } else {
+        c.strokeStyle = 'rgba(229,182,100,0.7)'; c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(cx - 38, cy, 42, 22, 0.3, 0, 6.283); c.stroke();
+        c.strokeStyle = 'rgba(136,214,244,0.7)';
+        c.beginPath(); c.ellipse(cx + 38, cy, 42, 22, -0.3, 0, 6.283); c.stroke();
+        pill(c, en ? 'Matter & antimatter pairs' : 'Parçacık & karşıt parçacık çiftleri', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGiris(el) {
+    const wrap = createStageAbove(el, 'giris', false);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const cx = W * 0.5, cy = H * 0.52;
+      const expanded = [...el.querySelectorAll('.olcu button')].findIndex(b => b.getAttribute('aria-expanded') === 'true');
+      [34, 58, 82, 106].forEach((r, i) => {
+        c.strokeStyle = i === expanded ? 'rgba(245,212,130,0.95)' : 'rgba(229,182,100,0.28)';
+        c.lineWidth = i === expanded ? 2.4 : 1.1;
+        c.beginPath(); c.arc(cx, cy, r, t * 0.14 * (i % 2 ? -1 : 1), t * 0.14 * (i % 2 ? -1 : 1) + Math.PI * 1.65); c.stroke();
+      });
+      pill(c, isEn() ? 'Verification Astrolabe · 4 Criteria' : 'Ölçü & Usûl Usturlabı', cx, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeMeydanOkuma(el) {
+    const wrap = createStageAbove(el, 'meydan-okuma', true);
+    attachHqCanvas(wrap, (c, W, H, t) => {
+      const bars = 32;
+      for (let i = 0; i < bars; i++) {
+        const x = (i + 0.5) * (W / bars);
+        const h = 10 + Math.abs(Math.sin(t * 2.2 + i * 0.35)) * (H * 0.48);
+        c.fillStyle = `rgba(229,182,100,${(0.32 + (h / H) * 0.55).toFixed(2)})`;
+        roundRect(c, x - 3, H * 0.5 - h * 0.5, 6, h, 3); c.fill();
+      }
+    });
+  }
+
+  // ---- Önceki 12 Modül (iyileştirilmiş & çoklu sekme senkronlu) ----
+  function upgradeDagKazik(el) {
+    const fig = el.querySelector('.fig'), slider = el.querySelector('#kr'); if (!fig || !slider) return;
+    const hq = attachHqCanvas(fig, (c, W, H) => {
+      const mode = activeSegIndex(el.querySelector('#kz') || el), dp = (+slider.value || 0) / 100, gY = H * 0.36, en = isEn();
+      const sky = c.createLinearGradient(0, 0, 0, gY); sky.addColorStop(0, '#090C14'); sky.addColorStop(1, '#1A202D');
+      c.fillStyle = sky; c.fillRect(0, 0, W, gY);
+      const soil = c.createLinearGradient(0, gY, 0, H); soil.addColorStop(0, '#2B221A'); soil.addColorStop(0.55, '#1B1410'); soil.addColorStop(1, '#2D170E');
+      c.fillStyle = soil; c.fillRect(0, gY, W, H - gY);
+      const mx = W * 0.5, peakY = gY - H * 0.21, rootBot = gY + (H - gY) * 0.80;
+      if (mode === 0) {
+        const px = W * 0.68, pegTop = gY - H * 0.08, pegBot = gY + (H - gY) * 0.72;
+        c.fillStyle = '#C9B89E'; c.beginPath(); c.moveTo(W * 0.18, gY); c.lineTo(W * 0.36, gY - H * 0.22); c.lineTo(W * 0.54, gY); c.closePath(); c.fill();
+        c.fillStyle = '#B88450'; c.fillRect(px - 6, pegTop, 12, pegBot - pegTop);
+        c.strokeStyle = '#E5B664'; c.lineWidth = 2; c.beginPath(); c.moveTo(W * 0.36, gY - H * 0.21); c.lineTo(px, pegTop + 8); c.stroke();
+        pill(c, en ? 'Tent' : 'Çadır', W * 0.36, gY - H * 0.28);
+        pill(c, en ? 'Buried part (~2/3)' : 'Gömülü kısım', px - 74, gY + (H - gY) * 0.44);
+      } else {
+        const mg = c.createLinearGradient(mx, peakY, mx, rootBot);
+        mg.addColorStop(0, '#F5F7FA'); mg.addColorStop(0.28, '#6B5D50'); mg.addColorStop(1, '#F29D4B');
+        c.fillStyle = mg; c.beginPath(); c.moveTo(mx - W * 0.24, gY); c.lineTo(mx, peakY); c.lineTo(mx + W * 0.24, gY); c.quadraticCurveTo(mx + W * 0.12, rootBot * 0.85, mx, rootBot); c.quadraticCurveTo(mx - W * 0.12, rootBot * 0.85, mx - W * 0.24, gY); c.closePath(); c.fill();
+        pill(c, en ? 'Visible peak (~9 km)' : 'Görünen zirve (~9 km)', mx, peakY - 14);
+        pill(c, en ? 'Deep root (70–125 km)' : 'Derin kök (70–125 km)', mx, rootBot - 22);
+      }
+      const scanY = gY + dp * (H - gY - 12);
+      c.strokeStyle = 'rgba(245,210,130,0.88)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, scanY); c.lineTo(W, scanY); c.stroke();
+    });
+    bindRedraw(el, hq, '#kr');
+  }
+
   function upgradeBerzah(el) {
-    const fig = el.querySelector('.fig');
-    const probe = el.querySelector('#probe');
-    if (!fig || !probe) return;
+    const fig = el.querySelector('.fig'), probe = el.querySelector('#probe'); if (!fig || !probe) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
       const isStrait = el.querySelector('#bBogaz') && el.querySelector('#bBogaz').getAttribute('aria-pressed') === 'true';
-      const px = (+probe.value || 38) / 100;
-      const surf = H * 0.14, floor = H * 0.86;
-      const en = isEn();
-
-      // Sağ/alt tuzlu deniz (derin safir)
-      const deepG = c.createLinearGradient(0, surf, 0, floor);
-      deepG.addColorStop(0, '#0D456E');
-      deepG.addColorStop(0.55, '#092B48');
-      deepG.addColorStop(1, '#041526');
-      c.fillStyle = deepG;
-      c.fillRect(0, surf, W, floor - surf);
-
-      // Sol/üst tatlı veya az tuzlu su (aydınlık turkuaz)
-      const boundY = xNorm => isStrait
-        ? surf + (floor - surf) * (0.44 + 0.07 * Math.sin(xNorm * 5.0 + t * 0.7))
-        : surf + (floor - surf) * (xNorm < 0.28 ? 0.98 : Math.max(0.24, 0.98 - (xNorm - 0.28) * 1.18));
-
-      c.beginPath();
-      c.moveTo(0, surf);
-      c.lineTo(W, surf);
-      for (let i = 40; i >= 0; i--) {
-        const u = i / 40;
-        c.lineTo(u * W, boundY(u) + Math.sin(u * 12 + t * 1.5) * 4);
-      }
-      c.closePath();
-      const topG = c.createLinearGradient(0, surf, W * 0.85, floor * 0.75);
-      topG.addColorStop(0, 'rgba(66, 184, 170, 0.92)');
-      topG.addColorStop(0.65, 'rgba(42, 148, 142, 0.76)');
-      topG.addColorStop(1, 'rgba(32, 118, 138, 0.42)');
-      c.fillStyle = topG;
-      c.fill();
-
-      // Haloklin parlak sınır çizgisi
-      c.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const u = i / 60;
-        const y = boundY(u) + Math.sin(u * 12 + t * 1.5) * 4;
-        if (i === 0) c.moveTo(u * W, y); else c.lineTo(u * W, y);
-      }
-      c.strokeStyle = 'rgba(229, 200, 140, 0.85)';
-      c.lineWidth = 2.4;
-      c.setLineDash([7, 5]);
-      c.stroke();
-      c.setLineDash([]);
-
-      // Işık hüzmeleri
-      for (let i = 0; i < 6; i++) {
-        const gx = W * (0.08 + i * 0.14);
-        const rg = c.createLinearGradient(gx, surf, gx + 48, floor * 0.65);
-        rg.addColorStop(0, 'rgba(220, 250, 246, 0.13)');
-        rg.addColorStop(1, 'rgba(220, 250, 246, 0)');
-        c.fillStyle = rg;
-        c.beginPath();
-        c.moveTo(gx, surf); c.lineTo(gx + 34, surf); c.lineTo(gx + 96, floor * 0.7); c.lineTo(gx + 22, floor * 0.7);
-        c.closePath(); c.fill();
-      }
-
-      // Deniz tabanı / eşik
-      c.beginPath();
-      c.moveTo(0, floor);
-      if (isStrait) {
-        c.lineTo(W * 0.35, floor);
-        c.quadraticCurveTo(W * 0.5, floor - 42, W * 0.65, floor);
-        c.lineTo(W, floor);
-      } else {
-        c.lineTo(W * 0.25, floor - 14);
-        c.quadraticCurveTo(W * 0.5, floor + 4, W, floor);
-      }
-      c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-      c.fillStyle = '#382B20';
-      c.fill();
-
-      // Dikey CTD sonda hattı
+      const px = (+probe.value || 38) / 100, surf = H * 0.14, floor = H * 0.86, en = isEn();
+      const deepG = c.createLinearGradient(0, surf, 0, floor); deepG.addColorStop(0, '#0D456E'); deepG.addColorStop(1, '#041526');
+      c.fillStyle = deepG; c.fillRect(0, surf, W, floor - surf);
+      const boundY = u => isStrait ? surf + (floor - surf) * (0.44 + 0.06 * Math.sin(u * 5 + t * 0.7)) : surf + (floor - surf) * (u < 0.28 ? 0.98 : Math.max(0.24, 0.98 - (u - 0.28) * 1.18));
+      c.beginPath(); c.moveTo(0, surf); c.lineTo(W, surf);
+      for (let i = 40; i >= 0; i--) { const u = i / 40; c.lineTo(u * W, boundY(u) + Math.sin(u * 12 + t * 1.5) * 4); }
+      c.closePath(); c.fillStyle = 'rgba(54,174,162,0.84)'; c.fill();
+      c.strokeStyle = 'rgba(229,200,140,0.88)'; c.lineWidth = 2.2; c.setLineDash([7, 5]);
+      c.beginPath(); for (let i = 0; i <= 50; i++) { const u = i / 50; const y = boundY(u); if (!i) c.moveTo(u * W, y); else c.lineTo(u * W, y); } c.stroke(); c.setLineDash([]);
       const sx = Math.max(24, Math.min(W - 24, px * W));
-      const sy = boundY(px);
-      c.strokeStyle = 'rgba(245, 241, 234, 0.9)';
-      c.lineWidth = 1.6;
-      c.beginPath(); c.moveTo(sx, surf); c.lineTo(sx, floor); c.stroke();
-      [surf + 10, sy, floor - 10].forEach((dy, k) => {
-        c.beginPath(); c.arc(sx, dy, k === 1 ? 6 : 4.5, 0, 6.283);
-        c.fillStyle = k === 1 ? '#E5B664' : '#F4F1EA';
-        c.fill();
-        c.strokeStyle = '#090B10'; c.lineWidth = 1.5; c.stroke();
-      });
-
-      pill(c, isStrait ? (en ? 'Atlantic outflow' : 'Atlantik · üst akıntı') : (en ? 'Fresh river water' : 'Tatlı nehir suyu'), W * 0.16, surf + 28, { align: 'left', border: 'rgba(94,200,184,0.6)' });
-      pill(c, isStrait ? (en ? 'Mediterranean saline' : 'Akdeniz · tuzlu alt akıntı') : (en ? 'Salty sea water' : 'Tuzlu deniz suyu'), W * 0.84, floor - 28, { align: 'right', border: 'rgba(110,168,218,0.6)' });
-      pill(c, en ? 'Halocline boundary' : 'Berzah · yoğunluk sınırı', W * 0.52, boundY(0.52), { border: 'rgba(229,182,100,0.75)' });
+      c.strokeStyle = '#F4F1EA'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(sx, surf); c.lineTo(sx, floor); c.stroke();
+      pill(c, isStrait ? (en ? 'Atlantic' : 'Atlantik · üst') : (en ? 'Fresh river' : 'Tatlı nehir'), W * 0.14, surf + 26, { align: 'left' });
+      pill(c, en ? 'Halocline barrier' : 'Berzah · yoğunluk sınırı', W * 0.52, boundY(0.52));
+      pill(c, isStrait ? (en ? 'Mediterranean' : 'Akdeniz · alt') : (en ? 'Salty sea' : 'Tuzlu deniz'), W * 0.86, floor - 26, { align: 'right' });
     });
-    probe.addEventListener('input', () => hq && hq.trigger());
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq, '#probe');
   }
 
-  // ---- 3. EMBRİYO (5 evre — cam optik odak) ----
   function upgradeEmbriyo(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const focus = [[0.14, 0.62, 2.2], [0.27, 0.54, 1.9], [0.55, 0.50, 1.85], [0.78, 0.45, 1.8], [0.78, 0.46, 1.65]];
-    const img = document.createElement('img');
-    img.className = 'mod-emb-img';
-    img.src = (typeof KRESIM !== 'undefined' && KRESIM.embriyo) ? KRESIM.embriyo : `${kmRoot()}gorseller/konu/embriyo.webp`;
-    img.alt = '';
+    const fig = el.querySelector('.fig'); if (!fig) return;
     fig.classList.add('is-hq', 'mod-emb-wrap');
+    const img = document.createElement('img'); img.className = 'mod-emb-img'; img.alt = '';
     fig.insertBefore(img, fig.firstChild);
-
     const update = () => {
-      const i = activeSegIndex(el.querySelector('#es') || el);
-      const [fx, fy, sc] = focus[Math.min(i, focus.length - 1)];
-      img.style.transformOrigin = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
-      img.style.transform = `scale(${sc})`;
-      img.style.filter = i === 3 ? 'contrast(1.14) saturate(0.85) brightness(1.06)' : 'contrast(1.05) brightness(1.02)';
+      const i = Math.min(4, activeSegIndex(el.querySelector('#es') || el));
+      const src = i === 0 ? `${kmRoot()}gorseller/konu/embriyo.webp` : `${kmRoot()}gorseller/adim/embriyo-${i + 1}.webp`;
+      if (img.getAttribute('data-src') !== src) {
+        img.style.opacity = '0.25';
+        img.setAttribute('data-src', src);
+        const preload = new Image();
+        preload.onload = () => { img.src = src; img.style.opacity = '1'; };
+        preload.onerror = () => { img.src = `${kmRoot()}gorseller/konu/embriyo.webp`; img.style.opacity = '1'; };
+        preload.src = src;
+      }
     };
     update();
-    el.addEventListener('click', () => setTimeout(update, 15));
+    el.addEventListener('click', () => setTimeout(update, 18));
   }
 
-  // ---- 4. PETROL (5 evreli havza kesiti) ----
   function upgradePetrol(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
+    const fig = el.querySelector('.fig'); if (!fig) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const step = activeSegIndex(el.querySelector('#ps') || el);
-      const en = isEn();
+      const step = activeSegIndex(el.querySelector('#ps') || el), en = isEn();
       const topY = H * 0.25;
-      // Üst atmosfer
-      const sky = c.createLinearGradient(0, 0, 0, topY);
-      sky.addColorStop(0, '#090D14'); sky.addColorStop(1, '#1A2426');
-      c.fillStyle = sky; c.fillRect(0, 0, W, topY);
-
-      // Tabakalar
-      const layers = ['#2F4028', '#3F3325', '#2E2620', '#1E1A18', '#151212'];
-      for (let i = 0; i < 5; i++) {
-        const y = topY + (H - topY) * (i / 5);
-        c.beginPath(); c.moveTo(0, y);
-        for (let x = 0; x <= W; x += 24) {
-          const arch = step >= 3 ? -Math.exp(-Math.pow((x - W * 0.5) / (W * 0.26), 2)) * (i === 2 ? 28 : 16) : 0;
-          c.lineTo(x, y + arch + Math.sin(x * 0.012 + i) * 3);
-        }
-        c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-        c.fillStyle = i === 0 && step >= 2 ? '#4D3D2B' : layers[i];
-        c.fill();
-      }
-
-      if (step === 0) {
-        // Organik yeşil havza + su
-        c.fillStyle = 'rgba(54, 134, 130, 0.55)';
-        c.fillRect(W * 0.12, topY - 4, W * 0.76, 20);
-        for (let i = 0; i < 24; i++) {
-          const x = W * (0.14 + (i * 0.031) % 0.72), y = topY + 6 + Math.sin(t * 1.4 + i) * 4;
-          c.beginPath(); c.arc(x, y, 2.5 + (i % 3), 0, 6.283);
-          c.fillStyle = 'rgba(130, 210, 145, 0.85)'; c.fill();
-        }
-        pill(c, en ? 'Algae & organic matter' : 'Alg ve organik madde', W * 0.5, topY + 46);
-      } else if (step <= 2) {
-        // Çürüme ve sıkışma
-        for (let i = 0; i < 28; i++) {
-          const x = W * (0.16 + ((i * 73) % 100) * 0.0068);
-          const y = H * (step === 1 ? 0.52 : 0.64) + Math.sin(i * 1.7 + t) * 5;
-          c.beginPath(); c.arc(x, y, 3.2, 0, 6.283);
-          c.fillStyle = step === 1 ? 'rgba(155, 132, 82, 0.75)' : 'rgba(229, 178, 92, 0.72)';
-          c.fill();
-        }
-        pill(c, step === 1 ? (en ? 'Decay & lipid remains' : 'Milyonlarca yıllık çürüme') : (en ? 'Pressure & shale formation' : 'Basınç altında kayaç ve petrol'), W * 0.5, H * 0.42);
+      ['#2F4028', '#3F3325', '#2E2620', '#1A1614'].forEach((col, i) => { c.fillStyle = col; c.fillRect(0, topY + (H - topY) * i / 4, W, (H - topY) / 4); });
+      if (step >= 3) {
+        const rx = W * 0.5, ry = H * 0.56;
+        c.fillStyle = '#140E08'; c.beginPath(); c.moveTo(W * 0.26, ry + 26); c.quadraticCurveTo(rx, ry - 36, W * 0.74, ry + 26); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(229,182,100,0.65)'; c.lineWidth = 4; c.stroke();
+        pill(c, en ? 'Anticlinal oil trap' : 'Geçirimsiz kapak & petrol', rx, ry + 48);
       } else {
-        // Göç ve antiklinal rezervuar
-        const rx = W * 0.5, ry = H * 0.54;
-        // Geçirimsiz kapak kayaç
-        c.beginPath();
-        c.moveTo(W * 0.2, ry + 32);
-        c.quadraticCurveTo(rx, ry - 48, W * 0.8, ry + 32);
-        c.strokeStyle = 'rgba(218, 206, 184, 0.55)';
-        c.lineWidth = 7; c.stroke();
-
-        // Petrol havuzu
-        c.beginPath();
-        c.moveTo(W * 0.28, ry + 26);
-        c.quadraticCurveTo(rx, ry - 32, W * 0.72, ry + 26);
-        c.closePath();
-        const og = c.createLinearGradient(0, ry - 26, 0, ry + 28);
-        og.addColorStop(0, '#E5B25C');
-        og.addColorStop(0.28, '#2C1B0E');
-        og.addColorStop(1, '#050404');
-        c.fillStyle = og; c.fill();
-
-        // Göç eden damlalar
-        if (step === 3) {
-          for (let i = 0; i < 12; i++) {
-            const p = ((t * 0.28 + i * 0.17) % 1);
-            const dx = W * (0.25 + (i % 6) * 0.1);
-            const dy = H * 0.88 - p * (H * 0.36);
-            c.beginPath(); c.arc(dx, dy, 3.6, 0, 6.283);
-            c.fillStyle = 'rgba(229, 178, 92, 0.85)'; c.fill();
-          }
+        for (let i = 0; i < 20; i++) {
+          c.fillStyle = step === 0 ? 'rgba(130,210,145,0.85)' : 'rgba(229,178,92,0.75)';
+          c.beginPath(); c.arc(W * (0.14 + (i * 0.036) % 0.72), topY + 24 + step * 30 + Math.sin(t + i) * 5, 3, 0, 6.283); c.fill();
         }
-        pill(c, en ? 'Impermeable cap rock' : 'Geçirimsiz kapak kayaç', rx, ry - 48);
-        pill(c, en ? 'Crude oil reservoir' : 'Petrol rezervi', rx, ry + 48, { border: 'rgba(229,182,100,0.8)' });
+        pill(c, step === 0 ? (en ? 'Organic matter' : 'Alg ve organik madde') : (en ? 'Decay & pressure' : 'Çürüme ve basınç'), W * 0.5, 24);
       }
     });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
+    bindRedraw(el, hq);
   }
 
-  // ---- 5. RÜZGÂR (Polen & bulut tohumlama rüzgâr tüneli) ----
   function upgradeRuzgar(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
+    const fig = el.querySelector('.fig'); if (!fig) return;
     const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const tab = activeSegIndex(el);
-      const en = isEn();
-      // Akış çizgileri
-      for (let i = 0; i < 7; i++) {
-        const y0 = H * (0.18 + i * 0.11);
-        c.beginPath();
-        for (let x = 0; x <= W; x += 20) {
-          const y = y0 + Math.sin(x * 0.012 - t * 1.8 + i) * 12;
-          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
-        }
-        c.strokeStyle = tab === 0 ? 'rgba(229, 182, 100, 0.24)' : 'rgba(138, 194, 232, 0.24)';
-        c.lineWidth = 1.4;
-        c.stroke();
-      }
-      // Polen veya su zerrecikleri
-      const count = 38;
-      for (let i = 0; i < count; i++) {
-        const u = ((t * (0.16 + (i % 5) * 0.03) + i * 0.07) % 1);
-        const x = u * W;
-        const y = H * (0.16 + ((i * 29) % 70) * 0.01) + Math.sin(x * 0.015 - t * 2 + i) * 10;
-        const r = tab === 0 ? 2.4 + (i % 3) * 1.1 : 3.2 + (i % 4) * 1.2;
-        c.beginPath(); c.arc(x, y, r, 0, 6.283);
-        c.fillStyle = tab === 0 ? 'rgba(244, 200, 110, 0.85)' : 'rgba(170, 224, 248, 0.78)';
-        c.fill();
-      }
-      pill(c, tab === 0 ? (en ? 'Pollen-bearing wind' : 'Polen taşıyan aşılayıcı rüzgâr') : (en ? 'Cloud condensation nuclei' : 'Su damlacığı çekirdekleri'), W * 0.5, H * 0.14);
-      pill(c, tab === 0 ? (en ? 'Donor blossom' : 'Erkek çiçek') : (en ? 'Micro-droplet' : 'Yoğunlaşma çekirdeği'), W * 0.2, H * 0.82);
-      pill(c, tab === 0 ? (en ? 'Pollination target' : 'Dişi çiçek / tozlaşma') : (en ? 'Raincloud formation' : 'Yağmur bulutu'), W * 0.8, H * 0.82);
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 6. BULUT (Kümülonimbus kesiti) ----
-  function upgradeBulut(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const step = activeSegIndex(el);
-      const seaY = H * 0.84;
-      c.fillStyle = '#0B243B'; c.fillRect(0, seaY, W, H - seaY);
-      // Hacimli fırtına bulutu
-      const cx = W * 0.5;
-      const puffs = [[0, -68, 92], [-72, -32, 68], [76, -26, 70], [-42, 16, 62], [44, 18, 60], [-108, -72, 54], [112, -70, 56]];
-      puffs.forEach(([ox, oy, r]) => {
-        const pg = c.createRadialGradient(cx + ox - 12, H * 0.44 + oy - 12, 8, cx + ox, H * 0.44 + oy, r);
-        pg.addColorStop(0, 'rgba(225, 232, 240, 0.88)');
-        pg.addColorStop(0.65, 'rgba(84, 98, 118, 0.82)');
-        pg.addColorStop(1, 'rgba(28, 36, 52, 0)');
-        c.fillStyle = pg;
-        c.beginPath(); c.arc(cx + ox, H * 0.44 + oy, r, 0, 6.283); c.fill();
-      });
-      // Yağmur / dolu
-      for (let i = 0; i < 24; i++) {
-        const rx = cx - 96 + ((i * 19) % 192);
-        const ry = H * 0.58 + ((t * 95 + i * 29) % (seaY - H * 0.56));
-        c.strokeStyle = 'rgba(170, 214, 242, 0.58)'; c.lineWidth = 1.4;
-        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 4, ry + 14); c.stroke();
-      }
-      // Sıcak şimşek parıltısı
-      const flash = Math.pow(Math.max(0, Math.sin(t * 2.2)), 14);
-      if (flash > 0.1 || step >= 2) {
-        c.strokeStyle = `rgba(248, 214, 128, ${Math.max(0.42, flash)})`;
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.moveTo(cx, H * 0.48); c.lineTo(cx - 18, H * 0.58); c.lineTo(cx + 12, H * 0.65); c.lineTo(cx - 8, H * 0.78);
-        c.stroke();
-      }
-      pill(c, en ? 'Cumulonimbus anvil' : 'Yığılmış kümülonimbus', cx, H * 0.14);
-      pill(c, en ? 'Rain & hail column' : 'Yağmur ve dolu sütunu', cx, seaY + 22);
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 7. YERALTI SULARI ----
-  function upgradeYeralti(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const tab = activeSegIndex(el);
-      const gY = H * 0.42;
-      // Kireçtaşı dağ ve vadi
-      c.beginPath(); c.moveTo(0, gY + 18); c.lineTo(W * 0.34, gY + 18);
-      c.lineTo(W * 0.60, gY - H * 0.24); c.lineTo(W * 0.85, gY - H * 0.08); c.lineTo(W, gY + 6);
-      c.lineTo(W, H); c.lineTo(0, H); c.closePath();
-      const rock = c.createLinearGradient(0, gY - H * 0.2, 0, H);
-      rock.addColorStop(0, '#968B78'); rock.addColorStop(0.35, '#594E40'); rock.addColorStop(1, '#26201A');
-      c.fillStyle = rock; c.fill();
-      // Okyanus
-      c.fillStyle = 'rgba(20, 96, 138, 0.85)';
-      c.fillRect(0, gY + 14, W * 0.34, H * 0.24);
-      // Akifer katmanı
-      c.beginPath();
-      c.moveTo(W * 0.32, H * 0.64);
-      c.quadraticCurveTo(W * 0.62, H * 0.56, W * 0.94, H * 0.72);
-      c.strokeStyle = 'rgba(84, 210, 218, 0.85)';
-      c.lineWidth = 14; c.lineCap = 'round'; c.stroke();
-      // Yağmur damlaları (Palissy & Zümer 21)
-      if (tab >= 2) {
-        for (let i = 0; i < 16; i++) {
-          const rx = W * (0.48 + (i * 0.025));
-          const ry = (t * 80 + i * 24) % (gY + 10);
-          c.strokeStyle = 'rgba(146, 218, 244, 0.68)'; c.lineWidth = 1.6;
-          c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 12); c.stroke();
-        }
-      }
-      pill(c, en ? 'Ocean' : 'Okyanus', W * 0.16, gY + 34);
-      pill(c, en ? 'Subterranean aquifer' : 'Yeraltı akiferi / kaynak', W * 0.64, H * 0.65, { border: 'rgba(84,210,218,0.7)' });
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 8. ACI (Deri histolojisi & sinir uçları) ----
-  function upgradeAci(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    const hq = attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Epidermis, Dermis, Subkütan
-      const bands = [
-        [0, H * 0.24, '#2A221B', en ? 'Epidermis' : 'Üst katman (epidermis)'],
-        [H * 0.24, H * 0.50, '#1B1615', en ? 'Dermis & nociceptors' : 'Orta katman & sinir uçları'],
-        [H * 0.74, H * 0.26, '#141112', en ? 'Subcutaneous' : 'Alt katman']
-      ];
-      bands.forEach(([y, h, col, label]) => {
-        c.fillStyle = col; c.fillRect(0, y, W, h);
-        c.strokeStyle = 'rgba(229,182,100,0.22)'; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
-        pill(c, label, W * 0.88, y + h / 2, { align: 'right', fs: 11 });
-      });
-      // Altın sinir uçları
+      const tab = activeSegIndex(el), en = isEn();
       for (let i = 0; i < 6; i++) {
-        const bx = W * (0.12 + i * 0.11);
-        const pulse = 0.55 + 0.45 * Math.sin(t * 2.4 + i);
-        c.strokeStyle = `rgba(229, 182, 100, ${pulse})`;
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(bx, H * 0.92);
-        c.quadraticCurveTo(bx + (i % 2 ? 18 : -18), H * 0.58, bx, H * 0.26);
-        c.stroke();
-        c.beginPath(); c.arc(bx, H * 0.26, 4.5, 0, 6.283);
-        c.fillStyle = '#F5C978'; c.fill();
+        c.strokeStyle = tab === 0 ? 'rgba(229,182,100,0.28)' : 'rgba(136,204,242,0.28)'; c.lineWidth = 1.4;
+        c.beginPath(); for (let x = 0; x <= W; x += 18) { const y = H * (0.2 + i * 0.12) + Math.sin(x * 0.015 - t * 2 + i) * 10; if (!x) c.moveTo(x, y); else c.lineTo(x, y); } c.stroke();
       }
-    });
-    el.addEventListener('click', () => setTimeout(() => hq && hq.trigger(), 15));
-  }
-
-  // ---- 9. SUDAN (Hücre sitoplazması) ----
-  function upgradeSudan(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.34;
-      const g = c.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.1, cx, cy, R);
-      g.addColorStop(0, 'rgba(94, 214, 206, 0.72)');
-      g.addColorStop(0.7, 'rgba(26, 114, 134, 0.55)');
-      g.addColorStop(1, 'rgba(12, 46, 66, 0.85)');
-      c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fillStyle = g; c.fill();
-      c.strokeStyle = 'rgba(229, 198, 128, 0.72)'; c.lineWidth = 2; c.stroke();
-      // Çekirdek
-      c.beginPath(); c.arc(cx + Math.sin(t * 0.8) * 5, cy + Math.cos(t * 0.6) * 4, R * 0.28, 0, 6.283);
-      c.fillStyle = 'rgba(244, 200, 118, 0.45)'; c.fill();
-      c.strokeStyle = 'rgba(244, 200, 118, 0.85)'; c.lineWidth = 1.5; c.stroke();
-      pill(c, en ? 'Water 60–80% (source)' : '%60–80 su (kaynağa göre)', cx, H * 0.14);
-      pill(c, en ? 'Nucleus' : 'Çekirdek', cx, cy);
-    });
-  }
-
-  // ---- 10. GÜL (Kozmik gül bulutsusu) ----
-  function upgradeGul(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
-      for (let k = 0; k < 3; k++) {
-        const rr = R * (0.45 + k * 0.28) * (1 + 0.04 * Math.sin(t * 1.1 + k));
-        const g = c.createRadialGradient(cx, cy, rr * 0.1, cx, cy, rr);
-        g.addColorStop(0, k === 0 ? 'rgba(255, 224, 178, 0.9)' : 'rgba(214, 72, 68, 0.38)');
-        g.addColorStop(0.55, k === 0 ? 'rgba(218, 92, 66, 0.62)' : 'rgba(138, 36, 46, 0.22)');
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g;
-        c.beginPath(); c.arc(cx, cy, rr, 0, 6.283); c.fill();
+      for (let i = 0; i < 28; i++) {
+        c.fillStyle = tab === 0 ? 'rgba(244,200,110,0.88)' : 'rgba(170,224,248,0.82)';
+        c.beginPath(); c.arc(((t * 60 + i * 28) % W), H * (0.18 + (i * 19 % 68) * 0.01), 3, 0, 6.283); c.fill();
       }
-      c.beginPath(); c.arc(cx, cy, 4.5, 0, 6.283); c.fillStyle = '#FFF7E8'; c.fill();
+      pill(c, tab === 0 ? (en ? 'Pollen-bearing wind' : 'Polen taşıyan rüzgâr') : (en ? 'Condensation nuclei' : 'Su damlacığı çekirdekleri'), W * 0.5, 22);
     });
+    bindRedraw(el, hq);
   }
 
-  // ---- 11. KEVSER (Altın soy ağacı — yüksek kontrast) ----
-  function upgradeKevser(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Sol: kesik dal
-      c.strokeStyle = 'rgba(200, 140, 110, 0.65)';
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(W * 0.26, H * 0.84); c.lineTo(W * 0.26, H * 0.42); c.stroke();
-      c.beginPath(); c.moveTo(W * 0.21, H * 0.39); c.lineTo(W * 0.31, H * 0.45); c.strokeStyle = '#E08264'; c.lineWidth = 2.5; c.stroke();
-      pill(c, en ? 'Cut off (ebter)' : 'Soyu kesik (ebter)', W * 0.26, H * 0.22, { border: 'rgba(224,130,100,0.75)' });
-
-      // Sağ: bereketli altın dallar & ışık
-      const rx = W * 0.72, baseY = H * 0.84;
-      const drawBranch = (x, y, ang, len, depth) => {
-        if (!depth) return;
-        const nx = x + Math.cos(ang) * len, ny = y + Math.sin(ang) * len;
-        c.strokeStyle = `rgba(229, 182, 100, ${0.4 + depth * 0.14})`;
-        c.lineWidth = depth * 0.9;
-        c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke();
-        drawBranch(nx, ny, ang - 0.42, len * 0.72, depth - 1);
-        drawBranch(nx, ny, ang + 0.42, len * 0.72, depth - 1);
-      };
-      drawBranch(rx, baseY, -Math.PI / 2, H * 0.26, 4);
-      pill(c, en ? 'Kevser · abundance' : 'Kevser · bolluk ve hayır', rx, H * 0.22, { border: 'rgba(229,182,100,0.85)' });
-    });
-  }
-
-  // ---- 12. UYKU (Ses perdesi & sirkadiyen dalga) ----
-  function upgradeUyku(el) {
-    const fig = el.querySelector('.fig');
-    if (!fig) return;
-    attachHqCanvas(fig, (c, W, H, t) => {
-      const en = isEn();
-      // Dış ses dalgaları soldan sağa, altın perdeden geçince sönümlenir
-      const gateX = W * 0.56;
-      for (let k = 0; k < 2; k++) {
-        c.beginPath();
-        for (let x = 0; x <= W; x += 6) {
-          const damp = x > gateX ? Math.exp(-(x - gateX) * 0.025) : 1;
-          const y = H * 0.5 + Math.sin(x * 0.045 - t * 3.0 + k * 1.4) * (34 * damp);
-          if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  function upgradeBulut(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const step = activeSegIndex(el), en = isEn();
+      const cx = W * 0.5;
+      const spread = Math.max(0.45, 1 - step * 0.18);
+      [[0,-40,74],[-78*spread,-14,56],[78*spread,-12,58],[-40*spread,14,48],[42*spread,14,48]].forEach(([ox,oy,r]) => {
+        const pg = c.createRadialGradient(cx + ox, H * 0.44 + oy, 6, cx + ox, H * 0.44 + oy, r);
+        pg.addColorStop(0, 'rgba(225,232,240,0.88)'); pg.addColorStop(1, 'rgba(28,36,52,0)');
+        c.fillStyle = pg; c.beginPath(); c.arc(cx + ox, H * 0.44 + oy, r, 0, 6.283); c.fill();
+      });
+      if (step >= 2) {
+        for (let i = 0; i < 18; i++) {
+          c.strokeStyle = 'rgba(170,214,242,0.58)'; c.beginPath();
+          const rx = cx - 72 + (i * 9 % 144), ry = H * 0.54 + ((t * 90 + i * 24) % (H * 0.42));
+          c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 12); c.stroke();
         }
-        c.strokeStyle = k === 0 ? 'rgba(229, 182, 100, 0.85)' : 'rgba(130, 188, 224, 0.5)';
-        c.lineWidth = 2; c.stroke();
       }
-      c.strokeStyle = 'rgba(229, 182, 100, 0.65)';
-      c.setLineDash([5, 5]);
-      c.beginPath(); c.moveTo(gateX, 18); c.lineTo(gateX, H - 18); c.stroke();
-      c.setLineDash([]);
-      pill(c, en ? 'External sound' : 'Dış ses', W * 0.22, H * 0.16);
-      pill(c, en ? 'Acoustic veil' : 'İşitme perdesi', gateX, H * 0.16, { border: 'rgba(229,182,100,0.85)' });
-      pill(c, en ? 'Deep rest' : 'Derin sükûnet', W * 0.82, H * 0.16);
+      pill(c, en ? 'Cumulonimbus buildup' : 'Yığılmış kümülonimbus', cx, 22);
     });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeYeralti(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el), en = isEn(), gY = H * 0.42;
+      c.fillStyle = '#4E4438'; c.beginPath(); c.moveTo(0, gY + 18); c.lineTo(W * 0.34, gY + 18); c.lineTo(W * 0.62, gY - H * 0.24); c.lineTo(W, gY + 8); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(20,96,138,0.85)'; c.fillRect(0, gY + 14, W * 0.34, H * 0.24);
+      c.strokeStyle = 'rgba(84,210,218,0.88)'; c.lineWidth = 12; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(W * 0.34, H * 0.64); c.quadraticCurveTo(W * 0.62, H * 0.56, W * 0.92, H * 0.72); c.stroke();
+      if (tab >= 2) {
+        for (let i = 0; i < 14; i++) {
+          c.strokeStyle = 'rgba(146,218,244,0.72)'; c.lineWidth = 1.6;
+          const rx = W * (0.48 + i * 0.025), ry = (t * 80 + i * 24) % (gY + 8);
+          c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 2, ry + 11); c.stroke();
+        }
+      }
+      pill(c, tab < 2 ? (en ? 'Early ocean hypothesis' : 'Eski okyanus/girdap görüşü') : (en ? 'Rain-fed aquifer' : 'Yağmurla beslenen akifer'), W * 0.5, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeGul(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('#gus') || el), en = isEn();
+      drawStars(c, W, H, t, 46, 71);
+      const cx = W * 0.5, cy = H * 0.52;
+      if (tab === 0) {
+        const g = c.createRadialGradient(cx, cy, 8, cx, cy, Math.min(W, H) * 0.44);
+        g.addColorStop(0, 'rgba(255,212,158,0.88)'); g.addColorStop(0.55, 'rgba(208,68,54,0.48)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, W * 0.36, 46, 0, 0, 6.283); c.fill();
+        pill(c, en ? 'Sky rift reading' : 'Kıyamet sahnesi · kızıl yarılma', cx, 22);
+      } else if (tab === 1) {
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4 + t * 0.08;
+          c.fillStyle = 'rgba(218,76,66,0.30)';
+          c.beginPath(); c.ellipse(cx + Math.cos(a) * 38, cy + Math.sin(a) * 32, 46, 26, a, 0, 6.283); c.fill();
+        }
+        c.beginPath(); c.arc(cx, cy, 12, 0, 6.283); c.fillStyle = '#FFECC8'; c.fill();
+        pill(c, en ? 'Rosette Nebula (NGC 2237)' : 'Rosette Bulutsusu', cx, 22);
+      } else {
+        const f = [['#E86A42', 26], ['#F2F6FA', 8], ['#8CCDF2', 6], ['#040507', 14]];
+        f.forEach(([col, r], i) => {
+          const x = W * (0.2 + i * 0.2);
+          c.beginPath(); c.arc(x, cy, r, 0, 6.283); c.fillStyle = col; c.fill();
+          c.strokeStyle = 'rgba(229,182,100,0.7)'; c.lineWidth = 1.4; c.stroke();
+        });
+        pill(c, en ? 'Stellar evolution fates' : 'Yıldızların sonu: dev → cüce → nötron → karadelik', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeAci(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const idx = activeSegIndex(el.querySelector('#acb') || el), en = isEn();
+      [['#3A2C22', 0, H * 0.26], ['#241B16', H * 0.26, H * 0.48], ['#141112', H * 0.74, H * 0.26]].forEach(([col, y, h]) => {
+        c.fillStyle = col; c.fillRect(0, y, W, h);
+      });
+      const dmg = Math.max(0, Math.min(1, (idx - 1) * 0.28));
+      c.fillStyle = 'rgba(228,112,56,0.38)'; c.fillRect(0, 0, W, H * (0.1 + dmg * 0.68));
+      for (let i = 0; i < 6; i++) {
+        const bx = W * (0.12 + i * 0.14);
+        const intact = idx < 4;
+        c.strokeStyle = intact ? `rgba(229,182,100,${(0.6 + 0.35 * Math.sin(t * 2.4 + i)).toFixed(2)})` : 'rgba(130,120,115,0.35)';
+        c.lineWidth = 2; c.beginPath(); c.moveTo(bx, H * 0.92); c.quadraticCurveTo(bx + (i % 2 ? 14 : -14), H * 0.56, bx, H * 0.28); c.stroke();
+        c.beginPath(); c.arc(bx, H * 0.28, 4.5, 0, 6.283); c.fillStyle = intact ? '#F5C978' : '#554E4B'; c.fill();
+      }
+      pill(c, idx >= 4 ? (en ? 'Damaged nerves · reduced sensation' : 'Sinir uçları hasarlı · his azalır') : (en ? 'Active dermis nociceptors' : 'Duyarlı ağrı reseptörleri'), W * 0.5, 22);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeSudan(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      const cx = W * 0.5, cy = H * 0.52, R = Math.min(W, H) * 0.34;
+      if (tab === 0) {
+        const g = c.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
+        g.addColorStop(0, 'rgba(94,214,206,0.75)'); g.addColorStop(1, 'rgba(12,46,66,0.88)');
+        c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+        c.strokeStyle = 'rgba(229,198,128,0.75)'; c.lineWidth = 2; c.stroke();
+        pill(c, en ? 'Water 60–80% in cell' : 'Hücrede %60–80 su', cx, 22);
+      } else {
+        for (let i = 0; i < 18; i++) {
+          c.fillStyle = 'rgba(84,214,186,0.65)';
+          c.beginPath(); c.arc(W * (0.1 + i * 0.046), cy + Math.sin(t + i) * 26, 5 + (i % 3) * 3, 0, 6.283); c.fill();
+        }
+        pill(c, en ? 'Aquatic origin of life' : 'Suda ortaya çıkan yaşam', cx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeUyku(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    const hq = attachHqCanvas(fig, (c, W, H, t) => {
+      const tab = activeSegIndex(el.querySelector('.seg') || el), en = isEn();
+      const gateX = W * 0.54;
+      if (tab === 0) {
+        for (let k = 0; k < 2; k++) {
+          c.beginPath();
+          for (let x = 0; x <= W; x += 6) {
+            const damp = x > gateX ? Math.exp(-(x - gateX) * 0.025) : 1;
+            const y = H * 0.5 + Math.sin(x * 0.045 - t * 3 + k * 1.4) * (32 * damp);
+            if (!x) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.strokeStyle = k ? 'rgba(130,188,224,0.52)' : 'rgba(229,182,100,0.88)'; c.lineWidth = 2; c.stroke();
+        }
+        c.strokeStyle = 'rgba(229,182,100,0.7)'; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(gateX, 18); c.lineTo(gateX, H - 18); c.stroke(); c.setLineDash([]);
+        pill(c, en ? 'Acoustic veil (18:11)' : 'İşitme perdesi (18:11)', gateX, 22);
+      } else {
+        const rx = W * 0.5, ry = H * 0.52;
+        c.strokeStyle = 'rgba(229,182,100,0.75)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(rx, ry, 46, Math.PI * 0.15, Math.PI * 1.85); c.stroke();
+        pill(c, en ? 'Posture turns & circulation (18:18)' : 'Sağa sola çevrilme · dolaşım (18:18)', rx, 22);
+      }
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeKevser(el) {
+    const fig = el.querySelector('.fig'); if (!fig) return;
+    attachHqCanvas(fig, (c, W, H, t) => {
+      const en = isEn();
+      c.strokeStyle = 'rgba(200,140,110,0.68)'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(W * 0.26, H * 0.84); c.lineTo(W * 0.26, H * 0.42); c.stroke();
+      pill(c, en ? 'Cut off (ebter)' : 'Soyu kesik (ebter)', W * 0.26, 26);
+      const drawBranch = (x, y, a, l, d) => {
+        if (!d) return;
+        const nx = x + Math.cos(a) * l, ny = y + Math.sin(a) * l;
+        c.strokeStyle = `rgba(229,182,100,${(0.38 + d * 0.14).toFixed(2)})`; c.lineWidth = d * 0.9;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke();
+        drawBranch(nx, ny, a - 0.42 + Math.sin(t) * 0.02, l * 0.72, d - 1);
+        drawBranch(nx, ny, a + 0.42 - Math.sin(t) * 0.02, l * 0.72, d - 1);
+      };
+      drawBranch(W * 0.72, H * 0.84, -Math.PI / 2, H * 0.26, 4);
+      pill(c, en ? 'Kevser · abundance' : 'Kevser · bolluk ve hayır', W * 0.72, 26);
+    });
+  }
+
+  function upgradeAri(el) {
+    const wrap = createStageAbove(el, 'ari', true);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const en = isEn();
+      // Zarif altıgen petek ızgarası
+      const R = 16, dx = R * 1.5, dy = R * Math.sqrt(3);
+      c.strokeStyle = 'rgba(229,182,100,0.22)'; c.lineWidth = 1;
+      for (let gx = -1; gx < W / dx + 2; gx++) {
+        for (let gy = -1; gy < H / dy + 2; gy++) {
+          const cx = gx * dx, cy = gy * dy + (gx % 2 ? dy / 2 : 0);
+          c.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (Math.PI / 3) * k;
+            const px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+            if (!k) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.closePath(); c.stroke();
+        }
+      }
+      // 8-şekilli altın sallanma dansı izi
+      const mx = W * 0.5, my = H * 0.54, rx = Math.min(W * 0.24, 96), ry = H * 0.26;
+      c.strokeStyle = 'rgba(245,212,130,0.68)'; c.lineWidth = 2;
+      c.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * 6.283;
+        const x = mx + Math.sin(a) * rx, y = my + Math.sin(a * 2) * ry;
+        if (!i) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.stroke();
+      const px = mx + Math.sin(t * 1.5) * rx, py = my + Math.sin(t * 3.0) * ry;
+      c.beginPath(); c.arc(px, py, 4.5, 0, 6.283); c.fillStyle = '#FFF3CE'; c.fill();
+      pill(c, en ? 'Worker bee (fem.) · hex comb' : 'İşçi arı (dişi kip) · altıgen petek', mx, 20);
+    });
+    bindRedraw(el, hq);
+  }
+
+  function upgradeOnLob(el) {
+    const wrap = createStageAbove(el, 'on-lob', true);
+    const hq = attachHqCanvas(wrap, (c, W, H, t) => {
+      const en = isEn();
+      const btns = [...el.querySelectorAll('.seg button')];
+      const idx = Math.max(0, btns.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
+      const cx = W * 0.5, cy = H * 0.72, R = Math.min(W * 0.34, H * 0.58);
+      for (let i = 0; i < 5; i++) {
+        const a0 = Math.PI + (i * Math.PI) / 5 + 0.05;
+        const a1 = Math.PI + ((i + 1) * Math.PI) / 5 - 0.05;
+        c.strokeStyle = i === idx ? '#F5CE78' : 'rgba(229,182,100,0.30)';
+        c.lineWidth = i === idx ? 10 : 6;
+        c.lineCap = 'round';
+        c.beginPath(); c.arc(cx, cy, R, a0, a1); c.stroke();
+      }
+      const na = Math.PI + ((idx + 0.5) * Math.PI) / 5 + Math.sin(t * 1.6) * 0.02;
+      c.strokeStyle = '#FFF4D4'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(na) * (R - 14), cy + Math.sin(na) * (R - 14)); c.stroke();
+      c.beginPath(); c.arc(cx, cy, 5, 0, 6.283); c.fillStyle = '#E5B664'; c.fill();
+      pill(c, en ? `Criterion ${idx + 1} / 5 · Evaluation` : `Ölçüt ${idx + 1} / 5 · Yorum sınaması`, cx, 22);
+    });
+    bindRedraw(el, hq);
   }
 
   const UPGRADERS = {
+    'giris': upgradeGiris,
+    'meydan-okuma': upgradeMeydanOkuma,
+    'genisleme': upgradeGenisleme,
+    'ayrilma': upgradeAyrilma,
+    'yorunge': upgradeYorunge,
+    'direksiz': upgradeDireksiz,
+    'zaman': upgradeZaman,
+    'pulsar': upgradePulsar,
+    'gul': upgradeGul,
+    'yuvarlak': upgradeYuvarlak,
+    'tavan': upgradeTavan,
+    'geri-donduren': upgradeGeriDonduren,
+    'yukselme': upgradeYukselme,
     'dag-kazik': upgradeDagKazik,
-    'berzah': upgradeBerzah,
-    'embriyo': upgradeEmbriyo,
+    'dag-hareket': upgradeDagHareket,
+    'uclar': upgradeUclar,
     'petrol': upgradePetrol,
     'ruzgar': upgradeRuzgar,
     'bulut': upgradeBulut,
     'yeralti': upgradeYeralti,
-    'aci': upgradeAci,
+    'berzah': upgradeBerzah,
+    'dalga': upgradeDalga,
+    'embriyo': upgradeEmbriyo,
+    'meni': upgradeMeni,
     'sudan': upgradeSudan,
-    'gul': upgradeGul,
-    'kevser': upgradeKevser,
-    'uyku': upgradeUyku
+    'ciftler': upgradeCiftler,
+    'ari': upgradeAri,
+    'uyku': upgradeUyku,
+    'parmak-izi': upgradeParmakIzi,
+    'on-lob': upgradeOnLob,
+    'aci': upgradeAci,
+    'kevser': upgradeKevser
   };
 
   if (typeof O !== 'undefined' && typeof O.modAc === 'function') {
