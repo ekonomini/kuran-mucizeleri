@@ -3247,3 +3247,297 @@ h1, h2, h3 {
 .kom:hover .kat8-kom-cv {
   border-color: color-mix(in srgb, var(--gold) 52%, var(--line));
 }
+
+/* ================= SES MOTORU · mat obsidyen / altın ses denetimleri =================
+   #sesG (site sesleri) · #kariG (kârî seçici) · #kariP (popover) · .km-til (mushaf tilavet çubuğu)
+   Bulanık cam yok, neon yok; %96 opak sıcak obsidyen / temiz kitap kağıdı yüzeyler. */
+
+#sesG,
+#kariG {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel2) !important;
+  color: var(--soft);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+#sesG svg { width: 18px; height: 18px; }
+#kariG svg { width: 18px; height: 18px; }
+#sesG:hover,
+#kariG:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--gold) 50%, var(--line));
+}
+#sesG[aria-pressed="true"],
+#kariG[aria-expanded="true"] {
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  background: color-mix(in srgb, var(--gold) 11%, var(--panel2)) !important;
+}
+/* açık ses: altında 4px sakin altın nokta (parlama yok) */
+#sesG[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+#sesG:focus-visible,
+#kariG:focus-visible,
+.km-til button:focus-visible,
+.km-kari [role="radio"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  outline-offset: 2px;
+}
+:root[data-palet="parsomen"] #sesG,
+:root[data-palet="parsomen"] #kariG {
+  background: #ECE4D5 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+:root[data-palet="parsomen"] #sesG[aria-pressed="true"],
+:root[data-palet="parsomen"] #kariG[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--gold) 12%, #FBF8F1) !important;
+}
+
+/* ---- Kârî popover ---- */
+.km-kari {
+  position: fixed;
+  z-index: 70;
+  box-sizing: border-box;
+  padding: 14px 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 38%, var(--panel)), color-mix(in srgb, var(--panel) 97%, #07080C));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px -18px rgba(0, 0, 0, 0.85);
+  color: var(--ink);
+  font-family: var(--yz);
+  animation: kmKariIn 0.16s var(--ease-out) both;
+}
+.km-kari[hidden] { display: none; }
+:root[data-palet="parsomen"] .km-kari {
+  background: #FBF8F1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 32px -16px rgba(25, 22, 19, 0.24);
+}
+@keyframes kmKariIn {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.km-kari-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 4px 10px;
+  font: 600 0.74rem/1.3 var(--yz);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.km-kari-h::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.km-kari-l {
+  display: grid;
+  gap: 4px;
+}
+.km-kari [role="radio"] {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+}
+.km-kari [role="radio"]:hover {
+  background: color-mix(in srgb, var(--panel2) 70%, transparent);
+}
+.km-kari [role="radio"][aria-checked="true"] {
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--line));
+  background: color-mix(in srgb, var(--gold) 9%, var(--panel));
+}
+:root[data-palet="parsomen"] .km-kari [role="radio"][aria-checked="true"] {
+  background: color-mix(in srgb, var(--gold) 10%, #FBF8F1);
+}
+.km-kari-o {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 70%, transparent);
+  box-sizing: border-box;
+}
+[aria-checked="true"] > .km-kari-o { border-color: var(--gold); }
+[aria-checked="true"] > .km-kari-o::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.km-kari-t b {
+  display: block;
+  font: 600 0.95rem/1.25 var(--yz);
+  color: var(--ink);
+}
+.km-kari-t small {
+  display: block;
+  margin-top: 2px;
+  font: 400 0.8rem/1.3 var(--yz);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.km-kari-n {
+  margin: 10px 4px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 400 0.76rem/1.4 var(--yz);
+  color: var(--faint);
+}
+
+/* ---- .mushaf-kutu tilavet çubuğu ---- */
+.km-til {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 34em;
+  margin: 18px auto 0;
+  padding: 8px 10px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel2) 62%, var(--panel));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+:root[data-palet="parsomen"] .km-til {
+  background: #F4EFE6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.km-til-b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--onacc);
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.14s var(--ease-out);
+}
+.km-til-b:hover { background: color-mix(in srgb, var(--gold) 88%, #FFF6E0); }
+.km-til-b svg { width: 18px; height: 18px; }
+.km-til-m {
+  display: grid;
+  flex: none;
+  min-width: 0;
+  line-height: 1.2;
+}
+.km-til-d {
+  font: 600 0.92rem/1.2 var(--yz);
+  color: var(--ink);
+}
+.km-til-k {
+  font: 400 0.78rem/1.25 var(--yz);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.km-til-t {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  overflow: hidden;
+}
+.km-til-t i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+.km-til-n {
+  flex: none;
+  font: 600 0.8rem/1 var(--yz);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.km-til-n:empty { display: none; }
+.km-til.hatali .km-til-t { display: none; }
+.km-til.hatali .km-til-n {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--soft);
+  letter-spacing: 0;
+}
+.km-til-s {
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  font: 600 0.8rem/1 var(--yz);
+  cursor: pointer;
+  transition: color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+}
+.km-til-s:hover,
+.km-til-s[aria-expanded="true"] {
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 50%, var(--line));
+}
+
+/* Dar ekran: üst çubuk tek satırda kalsın (390 px'de taşma 0) — kârî seçimi mushaf çubuğunda */
+@media (max-width: 600px) {
+  #kariG { display: none !important; }
+  .km-til { gap: 9px; padding: 6px 8px 6px 6px; }
+  .km-til-b { width: 36px; height: 36px; }
+  .km-til-n { display: none; }
+}
+@media (max-width: 380px) {
+  .km-til-t { display: none; }
+  .km-til-m { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-kari { animation: none; }
+  .km-til-t i { transition: none; }
+  #sesG, #kariG, .km-til-b, .km-til-s, .km-kari [role="radio"] { transition: none; }
+}

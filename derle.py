@@ -29,7 +29,7 @@ CSP = (
     "style-src 'self' 'unsafe-inline'; "
     "font-src 'self' data:; "
     "img-src 'self' data: blob:; "
-    "media-src https://everyayah.com; "
+    "media-src 'self' https://everyayah.com blob: data:; "
     "connect-src 'self'; "
     "base-uri 'none'; "
     "form-action 'none'"
@@ -136,6 +136,18 @@ def copy_static_assets():
         "",
     ])
     yaz(os.path.join(yazi_dst, "yazi.css"), yazi_css_out)
+
+    # assets/ses — stüdyo akustik foley (.wav) dosyaları; eski dosyalar temizlenir
+    ses_src = os.path.join(TAS_ROOT, "ses")
+    ses_dst = os.path.join(ASSETS_DIR, "ses")
+    os.makedirs(ses_dst, exist_ok=True)
+    ses_files = sorted(fn for fn in os.listdir(ses_src) if fn.endswith(".wav")) if os.path.isdir(ses_src) else []
+    for fn in os.listdir(ses_dst):
+        fp = os.path.join(ses_dst, fn)
+        if os.path.isfile(fp) and fn not in ses_files:
+            os.remove(fp)
+    for fn in ses_files:
+        shutil.copy2(os.path.join(ses_src, fn), os.path.join(ses_dst, fn))
 
     # assets/kart
     kart_src = os.path.join(CACHE_ROOT, "assets", "kart")
@@ -387,6 +399,14 @@ def patch_app(lang):
     s = s.replace("italic 600 ${m?12:14}px Figtree,sans-serif", '600 ${m?12:14}px "Instrument Sans",sans-serif')
     s = s.replace("Figtree,sans-serif", '"Instrument Sans",sans-serif')
     s = s.replace("px Figtree", 'px "Instrument Sans"')
+    # 128 kbps stüdyo kâri seçimi (ses-motoru.js → window.KM_KARI_TABAN)
+    kari_eski = "'https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/'"
+    if kari_eski not in s:
+        raise RuntimeError(f"Tilavet taban adresi bulunamadı ({lang})")
+    s = s.replace(
+        kari_eski,
+        "(window.KM_KARI_TABAN?window.KM_KARI_TABAN():'https://everyayah.com/data/Husary_128kbps/')",
+    )
     return s
 
 
@@ -464,6 +484,7 @@ def main():
     ortak_diorama_css = oku(os.path.join(TAS_ROOT, "ortak-diorama.css"))
     ortak_moduller_css = oku(os.path.join(TAS_ROOT, "ortak-moduller.css"))
     kat8_madalyon_css = oku(os.path.join(TAS_ROOT, "kat8-madalyon.css"))
+    ses_motoru_css = oku(os.path.join(TAS_ROOT, "ses-motoru.css"))
 
     ortak_js_tr = oku(os.path.join(CACHE_ROOT, "tasarimlar", "ortak", "ortak.js"))
     tjs_tr = oku(os.path.join(TAS_ROOT, "6-sinematik-inis", "tasarim.js"))
@@ -473,6 +494,7 @@ def main():
     ortak_diorama_js = oku(os.path.join(TAS_ROOT, "ortak-diorama.js"))
     ortak_moduller_js = oku(os.path.join(TAS_ROOT, "ortak-moduller.js"))
     kat8_madalyon_js = oku(os.path.join(TAS_ROOT, "kat8-madalyon.js"))
+    ses_motoru_js = oku(os.path.join(TAS_ROOT, "ses-motoru.js"))
 
     en_ortak_pairs = parse_ingilizce_pairs()
     ortak_js_en = apply_pairs(ortak_js_tr, en_ortak_pairs, "ORTAK_EN")
@@ -506,6 +528,7 @@ def main():
             f"{ortak_diorama_js}\n"
             f"{ortak_moduller_js}\n"
             f"{kat8_madalyon_js}\n"
+            f"{ses_motoru_js}\n"
             f"hashGel();route();"
         )
         final_js = degis(app_js, "hashGel();route();", inject)
@@ -519,6 +542,7 @@ def main():
             ortak_diorama_css,
             ortak_moduller_css,
             kat8_madalyon_css,
+            ses_motoru_css,
         ])
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.js"), final_js)
         yaz(os.path.join(ASSETS_DIR, f"tasarim-{lang}.css"), final_css)
